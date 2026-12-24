@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:image/png;base64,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" />
+<title>趕橘 Hustle Orange — Tampermonkey 安裝教學｜YouTube 中文疊字幕</title>
+<style>
+  button, summary, a.btn { min-height: 44px; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+</style>
+<style>
+  :root{
+    --bg:#eef0f3; --surface:#ffffff; --surface2:#f6f7f9;
+    --ink:#16181d; --ink2:#4b5058; --line:#d9dde3;
+    --accent:#E89341; --accent-ink:#2a1a12; --accent-soft:#f7e3d7;
+    --warn-bg:#fdf0d3; --warn-ink:#5c4300; --warn-strong:#92400e;
+    --danger:#b91c1c;
+    --player:#101216; --player-line:#2a2e36;
+    --code-bg:#16181d; --code-ink:#f2f4f7;
+    --shadow:0 1px 2px rgba(16,18,22,.06), 0 10px 28px rgba(16,18,22,.07);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#101216; --surface:#1a1d23; --surface2:#21252d;
+      --ink:#f0f2f5; --ink2:#a9b0ba; --line:#2e333d;
+      --accent:#E89341; --accent-ink:#2a1a12; --accent-soft:#3a2115;
+      --warn-bg:#3a2f10; --warn-ink:#f5dfa8; --warn-strong:#E89341;
+      --danger:#f87171;
+      --player:#050607; --player-line:#262a31;
+      --code-bg:#050607; --code-ink:#f2f4f7;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"PingFang TC","PingFang SC","Microsoft JhengHei","Noto Sans TC","Hiragino Sans TC",system-ui,sans-serif;
+    font-size:18px; line-height:1.75;
+  }
+  main{max-width:760px; margin:0 auto; padding:28px 18px 56px}
+  h1{font-size:clamp(30px,6vw,42px); line-height:1.25; margin:0 0 14px; letter-spacing:.01em}
+  .lead{font-size:19px; color:var(--ink2); margin:0 0 8px}
+  .lead strong{color:var(--ink)}
+  .need{
+    display:flex; gap:10px; flex-wrap:wrap; margin:18px 0 26px;
+  }
+  .need span{
+    background:var(--surface); border:1px solid var(--line); border-radius:999px;
+    padding:6px 14px; font-size:16px; color:var(--ink2);
+  }
+  .need b{color:var(--ink); font-weight:700}
+
+  /* 成品預覽：播放器示意 */
+  .player{
+    background:var(--player); border-radius:16px; overflow:hidden;
+    box-shadow:var(--shadow); margin:0 0 10px;
+  }
+  .player-screen{
+    position:relative; aspect-ratio:16/8.2; display:flex; flex-direction:column;
+    align-items:center; justify-content:flex-end; padding:0 16px 26px; gap:8px;
+    background:
+      radial-gradient(120% 90% at 50% 0%, #2b3444 0%, #171b23 55%, #0c0e12 100%);
+  }
+  .player-screen::before{
+    content:""; position:absolute; inset:0;
+    background:repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,.015) 3px 4px);
+  }
+  .play{
+    position:absolute; top:34%; left:50%; transform:translate(-50%,-50%);
+    width:58px; height:58px; border-radius:50%;
+    background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.35);
+    display:grid; place-items:center;
+  }
+  .play::after{
+    content:""; margin-left:4px;
+    border-left:16px solid #fff; border-top:10px solid transparent; border-bottom:10px solid transparent;
+  }
+  .sub-zh, .sub-ko{position:relative; text-align:center; font-weight:700; line-height:1.4}
+  .sub-zh{
+    color:#fff; font-size:clamp(19px,4.6vw,26px);
+    background:rgba(199,80,31,.92); border-radius:8px; padding:3px 14px;
+  }
+  .sub-ko{
+    color:#e8eaee; font-size:clamp(15px,3.6vw,20px);
+    text-shadow:0 1px 3px rgba(0,0,0,.9), 0 0 8px rgba(0,0,0,.7);
+  }
+  .player-bar{
+    display:flex; align-items:center; gap:12px; padding:10px 16px;
+    border-top:1px solid var(--player-line); color:#c9ced6; font-size:14px;
+  }
+  .player-bar .track{flex:1; height:4px; border-radius:2px; background:#2c313a; position:relative}
+  .player-bar .track::after{content:""; position:absolute; left:0; top:0; bottom:0; width:38%; border-radius:2px; background:#e33}
+  .caption{font-size:16px; color:var(--ink2); margin:0 0 30px; text-align:center}
+  .caption b{color:var(--accent)}
+
+  /* 最容易卡的警告 */
+  .warn{
+    background:var(--warn-bg); color:var(--warn-ink);
+    border-radius:16px; padding:22px 22px 18px; margin:0 0 34px;
+  }
+  .warn h2{margin:0 0 8px; font-size:23px; line-height:1.4; color:var(--warn-strong)}
+  .warn p{margin:0 0 6px}
+  .warn strong{color:var(--warn-strong)}
+
+  h2.section{font-size:28px; margin:38px 0 6px; line-height:1.35}
+  .section-note{color:var(--ink2); margin:0 0 20px}
+
+  /* 步驟 */
+  .step{
+    background:var(--surface); border-radius:18px; box-shadow:var(--shadow);
+    padding:26px 24px 22px; margin:0 0 18px;
+  }
+  .step-head{display:flex; align-items:center; gap:16px; margin-bottom:12px}
+  .num{
+    flex:none; width:48px; height:48px; border-radius:50%;
+    background:var(--accent); color:var(--accent-ink);
+    display:grid; place-items:center; font-size:24px; font-weight:800;
+  }
+  .step.key .num{background:var(--danger); color:#fff}
+  .step h3{margin:0; font-size:24px; line-height:1.4}
+  .step p{margin:0 0 12px}
+  .step ol, .step ul{margin:0 0 12px; padding-left:1.4em}
+  .step li{margin-bottom:6px}
+  .step li::marker{color:var(--accent); font-weight:700}
+  .key-tag{
+    display:inline-block; background:var(--danger); color:#fff; font-size:15px; font-weight:700;
+    border-radius:999px; padding:2px 12px; margin-left:8px; vertical-align:3px; white-space:nowrap;
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--accent); color:var(--accent-ink); font-weight:700; font-size:18px;
+    text-decoration:none; border-radius:12px; padding:12px 22px; margin:4px 0 10px;
+  }
+  .btn:active{transform:translateY(1px)}
+  .small{font-size:16px; color:var(--ink2)}
+  code, .addr{
+    font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    font-size:.92em; background:var(--surface2); border:1px solid var(--line);
+    border-radius:7px; padding:1px 8px; word-break:break-all;
+  }
+  .addr-row{display:flex; gap:10px; flex-wrap:wrap; align-items:stretch; margin:6px 0 14px}
+  .addr-box{
+    flex:1 1 220px; display:flex; align-items:center;
+    background:var(--code-bg); color:var(--code-ink); border-radius:12px;
+    padding:12px 18px; font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    font-size:19px; letter-spacing:.02em;
+  }
+  .copy-btn{
+    border:1px solid var(--line); background:var(--surface2); color:var(--ink);
+    font:inherit; font-size:17px; font-weight:700; border-radius:12px;
+    padding:12px 20px; cursor:pointer;
+  }
+  .copy-btn.done{background:var(--accent-soft); border-color:var(--accent); color:var(--accent)}
+
+  /* 設定頁示意 */
+  .mock{
+    border:1px solid var(--line); border-radius:14px; overflow:hidden; margin:14px 0 6px;
+    background:var(--surface2);
+  }
+  .mock-bar{
+    display:flex; align-items:center; gap:8px; padding:10px 16px;
+    border-bottom:1px solid var(--line); font-size:15px; color:var(--ink2);
+    font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  .mock-bar i{width:11px;height:11px;border-radius:50%;background:var(--line);flex:none}
+  .mock-body{padding:16px}
+  .mock-title{font-weight:800; font-size:19px; margin-bottom:2px}
+  .mock-sub{color:var(--ink2); font-size:15px; margin-bottom:14px}
+  .mock-row{
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    background:var(--surface); border:2px solid var(--danger); border-radius:12px;
+    padding:14px 16px;
+  }
+  .mock-row .label{font-weight:700; font-size:18px; line-height:1.45}
+  .mock-row .label small{display:block; font-weight:400; color:var(--ink2); font-size:15px}
+  .toggle{
+    flex:none; width:58px; height:32px; border-radius:999px; background:var(--accent);
+    position:relative;
+  }
+  .toggle::after{
+    content:""; position:absolute; top:3px; right:3px; width:26px; height:26px;
+    border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.35);
+  }
+  .mock-note{font-size:15px; color:var(--ink2); margin:10px 2px 0}
+
+  .done-check{
+    background:var(--accent-soft); border-radius:12px; padding:14px 18px; margin-top:14px;
+  }
+  .done-check b{color:var(--accent)}
+
+  /* 實際踩過的路 */
+  .story{background:var(--surface); border-radius:18px; box-shadow:var(--shadow); padding:26px 24px 18px}
+  .story ol{list-style:none; margin:0; padding:0; counter-reset:s}
+  .story li{
+    counter-increment:s; position:relative; padding:0 0 20px 52px;
+  }
+  .story li::before{
+    content:counter(s); position:absolute; left:0; top:1px;
+    width:36px; height:36px; border-radius:50%;
+    background:var(--surface2); border:1px solid var(--line); color:var(--ink2);
+    display:grid; place-items:center; font-weight:800; font-size:17px;
+  }
+  .story li:not(:last-child)::after{
+    content:""; position:absolute; left:17.5px; top:42px; bottom:2px; width:1px; background:var(--line);
+  }
+  .story li.turning::before{background:var(--danger); border-color:var(--danger); color:#fff}
+  .story li p{margin:0}
+  .story .turning p b{color:var(--danger)}
+  .story .date{color:var(--ink2); font-size:16px; margin:0 0 18px}
+
+  /* FAQ */
+  details{
+    background:var(--surface); border-radius:14px; box-shadow:var(--shadow);
+    margin:0 0 12px; overflow:hidden;
+  }
+  summary{
+    cursor:pointer; font-weight:700; font-size:19px; line-height:1.5;
+    padding:18px 22px; list-style:none; display:flex; justify-content:space-between; gap:16px; align-items:center;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+"; font-size:26px; font-weight:400; color:var(--accent); flex:none; line-height:1}
+  details[open] summary::after{content:"−"}
+  .faq-body{padding:0 22px 20px}
+  .faq-body p{margin:0 0 10px}
+  .faq-body ol, .faq-body ul{margin:0 0 10px; padding-left:1.4em}
+  .faq-body li{margin-bottom:6px}
+
+  footer{margin-top:40px; color:var(--ink2); font-size:16px; text-align:center}
+  @media (max-width:520px){
+    main{padding:22px 14px 48px}
+    .step, .story{padding:22px 18px 18px}
+    .num{width:42px;height:42px;font-size:21px}
+    .step h3{font-size:22px}
+    .addr-box{font-size:17px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important}
+  }
+</style>
+<style>
+.langbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin:0 0 18px}
+.langbar button{min-height:44px;min-width:44px;padding:10px 16px;border-radius:999px;border:1px solid #d9c9bb;background:#fff;color:#4b5058;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.langbar button[aria-pressed="true"]{background:#E89341;border-color:#E89341;color:#2a1a12}
+.langbar button:focus-visible{outline:3px solid #E89341;outline-offset:2px}
+@media (max-width:520px){.langbar{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<main>
+<nav class="langbar" aria-label="Language / 語言 / Ngôn ngữ">
+<button type="button" data-lang="zh" aria-pressed="true">繁體中文</button>
+<button type="button" data-lang="en" aria-pressed="false">English</button>
+<button type="button" data-lang="vi" aria-pressed="false">Tiếng Việt</button>
+</nav>
+
+
+  <p style="display:flex;align-items:center;gap:10px;color:#E89341;font-weight:700;font-size:16px;letter-spacing:.04em;margin:0 0 10px"><img src="data:image/png;base64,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iUQYN368tzlFE/YVNma5RCFfwDQtfvWrX3DrrbfR0tKI5azeNTQ2EY3GeP+993jt1VdQjqXe1dNHR2cHv/71VUgpue7a35LJZGhoqOeYY47l0cf+DgqymQzfvug7APzokosplUq0tbZx/Q038r3vXsT6deu44MJvc/31N7L33rNJpdJMmzaNXXbZjYULP2JhcSF19XWYZecYGH8IeKgxGEaFboPJNgAqStIXZAiuDw/TmKv3GZyww9kDfjNCKkDYaK1dt5ZUfz8hw6DHuYJFMwyymQz77TeH8755PqVikUPmHcrfH3mYV3d+2U4IFfYhTn2pFEpJmpoaGTt2rCfup83QOOgg+2iWlStW8PTTTyGlZN9992PevEO555670Z2bTdwdvaViybkhPMuh8w5m/vz57DpzJpdc8mMAvvSlE7j7rju49CeXkslkGNPeTl0ySblcDg7fcISrESkdVApsB3BjUpWKBSMW/4ErZbYBCU/AKIUSOpphZwl98vHHlAslWka18Je/3M9uu+9OU1MznR2djB7dylFHHe3VcfY55/KlE75MsZgnHI6ydOkSzvrGmaQzOU788kn89LLLKZfL6JpGLB4nGo3aGzlaW9l551358MMP+Mml/0NXV5ezgmerRDcXUFrSPlBC16lLJpk1axZHHHEEr776CsVCkfHjx3PoYYcxceJkdtpxR5566imef/6ftAyzUWXgINT+6T8Fhrt483muBRzJxYQjrgsBygItgmGEAXjnnbfRQ3Z4t2yW+PnPLvcSNHVnha5QKHjWfnNzs1dfMplElu0DHTVN8y5udq92daVBQ0MDDz70EJ2dnUyfPoNnnn6KUMigXDaD8RphnzkUiUZ5/Ml/8MADD3DxD39gb0AxLQwjRDQRZ//953L55Vfw6aef8tRTJXShVepRvn9VMOQayX8QtOoryrdVv3zuV50BxoijaYItWzazaNEiQuEw8WScSCRKX18/5VKZcChENpelWCwSi8UIhUIDDl5ubW0jEouRzeUYP2ECUJnNmqZ5WURKKRoanGtdveQMZ7XQtznDOzOoYN/ns2njRvr6+rjs8itY9OkSnv3X8zQ2NPLJJx9TKBRQqpJHUB39/U9G9rYWKjeG4CO+3yvww5CKPvAxYvCqVBKpdIRhu2jPPfssvT29mJbJ8cd/ib322tsJuUoaGhp55+23OeqLR7Dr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" alt="趕橘 Hustle Orange icon" width="40" height="40" style="border-radius:9px">趕橘 Hustle Orange</p>
+  <h1>在 YouTube 上看中文疊字幕</h1>
+  <p class="lead">有些韓文影片的字幕是燒在畫面上的，YouTube 沒有中文可以選。這頁教你裝一個小工具，把<strong>中文翻譯疊在韓文字幕正上方</strong>，跟著影片一起跑。照著做大約 3 分鐘。</p>
+  <div class="need">
+    <span>需要 <b>電腦版 Chrome</b></span>
+    <span>手機可以看這頁，操作要在電腦上</span>
+    <span>不用註冊、不用付費</span>
+  </div>
+
+  <div class="player" role="img" aria-label="示意圖：影片播放中，中文翻譯顯示在燒錄韓文字幕的正上方">
+    <div class="player-screen">
+      <div class="play" aria-hidden="true"></div>
+      <div class="sub-zh">這是中文翻譯，會跟著影片跑</div>
+      <div class="sub-ko">이것은 영상에 박힌 한국어 자막</div>
+    </div>
+    <div class="player-bar" aria-hidden="true"><span>▶</span><div class="track"></div><span>4:12 / 11:03</span></div>
+  </div>
+  <p class="caption">裝好之後長這樣：<b>綠底白字是中文</b>，下面那行是影片原本的韓文。</p>
+
+  <div class="warn">
+    <h2>先講最容易卡的一步</h2>
+    <p>第 2 步有個開關叫<strong>「允許使用者指令碼」</strong>，Chrome 預設是關的。</p>
+    <p>沒打開它，字幕腳本<strong>完全不會跑</strong>——而且 Tampermonkey 選單還會顯示「腳本已啟用」，看起來一切正常，就是沒有中文字幕。十個卡住的人有九個卡在這裡，先記住它。</p>
+  </div>
+
+  <h2 class="section">照著做，四步</h2>
+  <p class="section-note">順序不要跳，尤其第 2 步要在裝腳本之前先開好。</p>
+
+  <section class="step">
+    <div class="step-head"><div class="num">1</div><h3>安裝 Tampermonkey</h3></div>
+    <p>Tampermonkey 是一個 Chrome 擴充功能，負責把字幕腳本掛到 YouTube 頁面上。先裝它：</p>
+    <a class="btn" href="https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo?hl=zh-TW" target="_blank" rel="noopener">開啟 Chrome 商店的 Tampermonkey 頁面</a>
+    <ol>
+      <li>點右上角的<strong>「加到 Chrome」</strong></li>
+      <li>跳出確認視窗，再點<strong>「新增擴充功能」</strong></li>
+      <li>裝好後，Chrome 右上角工具列會多一個 Tampermonkey 圖示（看不到的話點拼圖圖示把它釘出來）</li>
+    </ol>
+    <p class="small">商店裡認明名稱 Tampermonkey、開發者 tampermonkey.net，不要裝到名字很像的仿冒品。</p>
+  </section>
+
+  <section class="step key">
+    <div class="step-head"><div class="num">2</div><h3>打開「允許使用者指令碼」<span class="key-tag">最容易卡</span></h3></div>
+    <p>這是 Chrome 的安全開關，預設關閉。沒開，後面裝什麼都不會動。</p>
+    <p>先複製這串網址，貼到 Chrome <strong>最上方的網址列</strong>按 Enter（這種網址不能點連結直接開，一定要貼到網址列）：</p>
+    <div class="addr-row">
+      <div class="addr-box" id="extAddr">chrome://extensions</div>
+      <button class="copy-btn" id="copyBtn" type="button">複製網址</button>
+    </div>
+    <ol>
+      <li>在擴充功能列表裡找到 <strong>Tampermonkey</strong>，點它的<strong>「詳細資料」</strong></li>
+      <li>往下找<strong>「允許使用者指令碼」</strong>（Allow user scripts），把開關打開，變成下圖這樣</li>
+    </ol>
+    <div class="mock" role="img" aria-label="示意圖：Tampermonkey 詳細資料頁裡，「允許使用者指令碼」開關已打開">
+      <div class="mock-bar"><i></i><i></i><i></i><span>chrome://extensions</span></div>
+      <div class="mock-body">
+        <div class="mock-title">Tampermonkey</div>
+        <div class="mock-sub">詳細資料</div>
+        <div class="mock-row">
+          <div class="label">允許使用者指令碼<small>Allow user scripts</small></div>
+          <div class="toggle" aria-hidden="true"></div>
+        </div>
+        <p class="mock-note">開關打開、呈現彩色，就是對的。灰色＝還沒開。</p>
+      </div>
+    </div>
+    <div class="done-check"><b>檢查點：</b>開關是開的，就可以進下一步。之後不用再動它，開一次就好。</div>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><div class="num">3</div><h3>安裝字幕腳本</h3></div>
+    <p>字幕腳本是一個檔名結尾是 <code>.user.js</code> 的檔案，裡面裝著整支影片的中文和時間軸。拿到連結或檔案後，二選一：</p>
+    <p><strong>拿到檔案時（製作者給你 .user.js 檔）：</strong></p>
+    <ol>
+      <li>把 <code>.user.js</code> 檔直接<strong>拖進 Chrome 視窗</strong></li>
+      <li>Tampermonkey 跳出安裝頁，點<strong>「安裝」</strong>（舊版覆蓋會寫「重新安裝」）</li>
+    </ol>
+    <p><strong>拿到連結時（最簡單）：</strong></p>
+    <ol>
+      <li>直接點那個 <code>.user.js</code> 連結</li>
+      <li>Tampermonkey 會跳出安裝頁，點<strong>「安裝」</strong></li>
+      <li>如果之前裝過舊版，按鈕會寫<strong>「重新安裝」</strong>——一樣點下去，新版會直接覆蓋舊版，不用先刪</li>
+    </ol>
+    <p><strong>拿到一整段文字時（貼上版）：</strong></p>
+    <ol>
+      <li>點工具列的 Tampermonkey 圖示 → <strong>「新增腳本」</strong></li>
+      <li>把編輯器裡原本的範例文字全部刪掉，貼上拿到的整段文字</li>
+      <li>按 <code>Ctrl + S</code>（Mac 是 <code>⌘ + S</code>）存檔</li>
+    </ol>
+    <p class="small">一支腳本只對應一支影片。換一支影片，就是再裝一支新的，舊的不用刪，互不干擾。</p>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><div class="num">4</div><h3>回 YouTube，重新整理播放</h3></div>
+    <ol>
+      <li>打開那支影片的 YouTube 頁面</li>
+      <li>按<strong>重新整理</strong>（<code>F5</code> 或 <code>Ctrl + R</code>）——腳本是在頁面載入時掛上去的，沒重整不會出現</li>
+      <li>按播放，中文就會出現在韓文字幕正上方，跟著時間跑</li>
+    </ol>
+    <p>如果 YouTube 自己的自動字幕（CC）也開著，兩邊會疊在一起打架。點播放器右下角的 <strong>CC 按鈕把它關掉</strong>，只留中文就好。</p>
+    <div class="done-check"><b>成功長相：</b>就像這頁最上面那張圖，綠底白字的中文在韓文上方一句一句換。</div>
+  </section>
+
+  <h2 class="section">實際踩過的路</h2>
+  <p class="section-note">這不是假設情境，是第一次裝的時候真的走過的順序——包括卡住的那一段。</p>
+  <div class="story">
+    <p class="date">實測紀錄</p>
+    <ol>
+      <li><p>開 Tampermonkey 的「新增腳本」編輯器，把腳本貼上、存檔。</p></li>
+      <li><p>回到影片頁，點 Tampermonkey 選單，顯示腳本<strong>已啟用</strong>——但中文沒有出現。</p></li>
+      <li><p>檢查 YouTube 的字幕選單，確認只有自動 CC，沒有中文可選。問題不在影片那邊。</p></li>
+      <li class="turning"><p><b>轉折點：</b>打開 <code>chrome://extensions</code> → Tampermonkey 詳細資料，發現<strong>「允許使用者指令碼」是關的</strong>。把它打開。</p></li>
+      <li><p>回影片頁重新整理，中文出現，疊在韓文上方。</p></li>
+      <li><p>看的時候覺得字幕有延遲。後來查明是翻譯檔多了一行空白，整體錯位了一段——不是播放器的問題。修正後同步了。</p></li>
+      <li><p>複測，成果好。</p></li>
+    </ol>
+  </div>
+  <p class="section-note" style="margin-top:14px">所以這頁把第 2 步放在裝腳本之前：先開開關，就不用走第 2、3 步那段冤枉路。</p>
+
+  
+  <h2 class="section">不想裝擴充功能？自製播放頁</h2>
+  <p class="section-note">製作者也可以給你一個播放頁 HTML：開網頁就看，零安裝。</p>
+  <section class="step">
+    <p>自製播放頁（B 編輯直式版）把 YouTube 播放器內嵌在頁面裡，<b>中文字幕顯示在影片下方字幕條</b>，不疊在畫面上；暫停、拖進度自動同步，下方字幕稿點句跳轉、當前句高亮，還能調字級和開關字幕。手機也能開。</p>
+    <p class="small">取捨：播放頁離開 YouTube 本站，留言和推薦不在旁邊；想在本站看、或常看同一頻道，Tampermonkey 版比較順。給別人看選播放頁，自己看選 Tampermonkey。</p>
+    <p><b>開法注意：不要直接雙擊播放頁檔案。</b>直接開檔（file://）會被 YouTube 擋下嵌入播放，出現<b>錯誤 153</b>、畫面黑掉。把檔案丟給你的 AI，叫它跑 <code>cli.py serve</code> 起本機伺服器給你連結就好，你不用打指令。忘了也沒關係——播放頁會自己偵測並跳出引導卡。放到 https 網頁空間開也可以。</p>
+  </section>
+
+  <h2 class="section">常見問題</h2>
+  <p class="section-note">中文沒出現，先看第一題，照順序檢查。</p>
+
+  <details open>
+    <summary>中文沒出現，怎麼辦？</summary>
+    <div class="faq-body">
+      <p>照這個順序查，通常第一或第二項就是原因：</p>
+      <ol>
+        <li><strong>開關開了嗎？</strong>網址列貼上 <code>chrome://extensions</code> → Tampermonkey 詳細資料 → 「允許使用者指令碼」要是開的。選單顯示「已啟用」不算數，沒開這個開關就是不會跑。</li>
+        <li><strong>重整了嗎？</strong>開完開關、裝完腳本之後，影片頁要重新整理一次。</li>
+        <li><strong>影片對嗎？</strong>一支腳本只對應一支影片，開錯影片不會有字幕。確認你開的是腳本對應的那支。</li>
+        <li><strong>腳本啟用嗎？</strong>在影片頁點 Tampermonkey 圖示，確認這支腳本在列表裡、開關是開的。</li>
+        <li><strong>時間點對嗎？</strong>有些段落本來就沒人講話，字幕會暫時消失，往後播一點再看。</li>
+      </ol>
+    </div>
+  </details>
+
+  <details>
+    <summary>字幕慢半拍、或跟畫面對不上？</summary>
+    <div class="faq-body">
+      <p>先分清楚是哪一種：</p>
+      <ul>
+        <li><strong>每一句都剛好慢一句</strong>（說的是上一句的話）：這是翻譯檔錯位一段，播放器修不了，要換修正版腳本，點新版 <code>.user.js</code> 連結重新安裝覆蓋就好。</li>
+        <li><strong>整體慢零點幾秒</strong>：重新整理頁面再播一次，通常就對齊了。</li>
+        <li><strong>越播越偏</strong>：先暫停、拖回前面一點再播；還是不行就重整頁面。</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>畫面上有兩層字幕疊在一起？</summary>
+    <div class="faq-body">
+      <p>那是 YouTube 的自動字幕（CC）也開著。點播放器右下角的 <strong>CC 按鈕</strong>把它關掉，只留中文翻譯。燒在畫面上的韓文關不掉，那是影片的一部分，中文疊在它上方是正常的。</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>怎麼暫時停用、或徹底移除？</summary>
+    <div class="faq-body">
+      <ul>
+        <li><strong>暫時停用一支腳本：</strong>在影片頁點 Tampermonkey 圖示，把該腳本的開關關掉，再重整頁面。</li>
+        <li><strong>刪除一支腳本：</strong>Tampermonkey 圖示 → 「控制台」→ 找到腳本，點右邊的垃圾桶圖示。</li>
+        <li><strong>整個移除 Tampermonkey：</strong>網址列貼上 <code>chrome://extensions</code> → Tampermonkey → 「移除」。所有腳本會一起消失。</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>拿到新版腳本，要先刪舊的嗎？</summary>
+    <div class="faq-body">
+      <p>不用。直接點新版的 <code>.user.js</code> 連結，在安裝頁點「重新安裝」，新版會覆蓋舊版。裝完回影片頁重新整理就生效。</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>腳本是怎麼來的？verify 是什麼？</summary>
+    <div class="faq-body"><p>製作者用趕橘管線跑的：下載影片、OCR 燒錄韓文、套詞彙庫翻譯成繁中，再 verify 驗證韓中段數對齊、時間軸漂移 0.0，才輸出 <code>.user.js</code>。你拿到腳本直接裝就好，不用跑任何程式。想自己做字幕，看 <code>gemini-教學.html</code>。</p></div>
+  </details>
+
+  <details>
+    <summary>手機上能看嗎？</summary>
+    <div class="faq-body">
+      <p>這套做法是給電腦版 Chrome 的，手機的 YouTube App 掛不了腳本。手機可以先看這頁把步驟看懂，實際操作回到電腦上做。</p>
+    </div>
+  </details>
+
+  <footer>卡住的時候，先回頭看第 2 步的開關——多半是它。</footer>
+
+</main>
+<script>
+  (function () {
+    var btn = document.getElementById('copyBtn');
+    var addr = document.getElementById('extAddr').textContent.trim();
+    btn.addEventListener('click', function () {
+      function done() {
+        btn.textContent = (window.__hoCopy&&window.__hoCopy.done)||'已複製，貼到網址列按 Enter';
+        btn.classList.add('done');
+        setTimeout(function () {
+          btn.textContent = (window.__hoCopy&&window.__hoCopy.reset)||'複製網址';
+          btn.classList.remove('done');
+        }, 3200);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).then(done, function () { fallback(); });
+      } else {
+        fallback();
+      }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = addr;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      }
+    });
+  })();
+</script>
+<script>
+(function(){
+var DICT={en:{"。":".","趕橘 Hustle Orange — Tampermonkey 安裝教學｜YouTube 中文疊字幕": "趕橘 Hustle Orange — Tampermonkey install guide | Chinese subtitles overlaid on YouTube", "在 YouTube 上看中文疊字幕": "Watch Chinese subtitles overlaid on YouTube", "有些韓文影片的字幕是燒在畫面上的，YouTube 沒有中文可以選。這頁教你裝一個小工具，把": "In some Korean videos the subtitles are burned into the picture, and YouTube offers no Chinese to pick. This page teaches you to install a small tool that puts ", "中文翻譯疊在韓文字幕正上方": "the Chinese translation right above the Korean subtitles", "，跟著影片一起跑。照著做大約 3 分鐘。": ", running along with the video. Following along takes about 3 minutes.", "需要": "You need ", "電腦版 Chrome": "Chrome on a computer", "手機可以看這頁，操作要在電腦上": "You can read this page on your phone; the steps happen on a computer", "不用註冊、不用付費": "No sign-up, no payment", "這是中文翻譯，會跟著影片跑": "This is the Chinese translation, running with the video", "裝好之後長這樣：": "Once installed it looks like this: ", "綠底白字是中文": "white text on green is the Chinese", "，下面那行是影片原本的韓文。": ", and the line below is the video's original Korean.", "先講最容易卡的一步": "First, the step where people get stuck most", "第 2 步有個開關叫": "Step 2 has a switch called ", "「允許使用者指令碼」": "“Allow user scripts”", "，Chrome 預設是關的。": ", and Chrome ships with it off.", "沒打開它，字幕腳本": "Without turning it on, the subtitle script ", "完全不會跑": "will not run at all", "——而且 Tampermonkey 選單還會顯示「腳本已啟用」，看起來一切正常，就是沒有中文字幕。十個卡住的人有九個卡在這裡，先記住它。": " — and the Tampermonkey menu will still show “script enabled”, everything looks normal, except there are no Chinese subtitles. Nine out of ten people who get stuck are stuck right here, so remember it first.", "照著做，四步": "Follow along — four steps", "順序不要跳，尤其第 2 步要在裝腳本之前先開好。": "Do not skip the order; step 2 in particular must be turned on before installing the script.", "安裝 Tampermonkey": "Install Tampermonkey", "Tampermonkey 是一個 Chrome 擴充功能，負責把字幕腳本掛到 YouTube 頁面上。先裝它：": "Tampermonkey is a Chrome extension that hangs the subtitle script onto the YouTube page. Install it first:", "開啟 Chrome 商店的 Tampermonkey 頁面": "Open the Tampermonkey page in the Chrome Web Store", "點右上角的": "Click ", "「加到 Chrome」": "“Add to Chrome” in the top right", "跳出確認視窗，再點": "A confirmation dialog pops up; then click ", "「新增擴充功能」": "“Add extension”", "裝好後，Chrome 右上角工具列會多一個 Tampermonkey 圖示（看不到的話點拼圖圖示把它釘出來）": "Once installed, a Tampermonkey icon appears in Chrome's top-right toolbar (if you cannot see it, click the puzzle-piece icon and pin it)", "商店裡認明名稱 Tampermonkey、開發者 tampermonkey.net，不要裝到名字很像的仿冒品。": "In the store, check the name is Tampermonkey and the developer is tampermonkey.net — do not install a look-alike fake.", "打開「允許使用者指令碼」": "Turn on “Allow user scripts”", "最容易卡": "Easiest to get stuck", "這是 Chrome 的安全開關，預設關閉。沒開，後面裝什麼都不會動。": "This is a Chrome safety switch, off by default. Without it, nothing you install afterwards will move.", "先複製這串網址，貼到 Chrome": "First copy this address and paste it into Chrome's ", "最上方的網址列": "address bar at the very top", "按 Enter（這種網址不能點連結直接開，一定要貼到網址列）：": " and press Enter (this kind of address cannot be opened by clicking a link — it must be pasted into the address bar):", "複製網址": "Copy address", "在擴充功能列表裡找到": "In the extensions list, find ", "，點它的": ", and click its ", "「詳細資料」": "“Details”", "往下找": "Scroll down to find ", "（Allow user scripts），把開關打開，變成下圖這樣": " (Allow user scripts) and turn the switch on, like the picture below", "詳細資料": "Details", "允許使用者指令碼": "Allow user scripts", "開關打開、呈現彩色，就是對的。灰色＝還沒開。": "Switch on and colored means it is right. Gray = not on yet.", "檢查點：": "Checkpoint: ", "開關是開的，就可以進下一步。之後不用再動它，開一次就好。": "if the switch is on, move to the next step. You never need to touch it again — once is enough.", "安裝字幕腳本": "Install the subtitle script", "字幕腳本是一個檔名結尾是": "The subtitle script is a file whose name ends in ", "的檔案，裡面裝著整支影片的中文和時間軸。拿到連結或檔案後，二選一：": " file, holding the whole video's Chinese text and timestamps. Once you have the link or the file, pick one of two ways:", "拿到檔案時（製作者給你 .user.js 檔）：": "When you got a file (the creator gave you a .user.js file):", "把": "Drag the ", "檔直接": " file straight ", "拖進 Chrome 視窗": "into the Chrome window", "Tampermonkey 跳出安裝頁，點": "Tampermonkey pops up the install page; click ", "「安裝」": "“Install”", "（舊版覆蓋會寫「重新安裝」）": " (overwriting an old version says “Reinstall”)", "拿到連結時（最簡單）：": "When you got a link (the simplest):", "直接點那個": "Just click that ", "連結": " link", "Tampermonkey 會跳出安裝頁，點": "Tampermonkey pops up the install page; click ", "如果之前裝過舊版，按鈕會寫": "If you installed an old version before, the button says ", "「重新安裝」": "“Reinstall”", "——一樣點下去，新版會直接覆蓋舊版，不用先刪": " — click it just the same; the new version overwrites the old directly, no need to delete first", "拿到一整段文字時（貼上版）：": "When you got a whole block of text (paste version):", "點工具列的 Tampermonkey 圖示 →": "Click the Tampermonkey icon in the toolbar → ", "「新增腳本」": "“Add a new script”", "把編輯器裡原本的範例文字全部刪掉，貼上拿到的整段文字": "Delete all the sample text originally in the editor, and paste in the whole block you received", "按": "Press ", "（Mac 是": " (on Mac, ", "）存檔": ") to save", "一支腳本只對應一支影片。換一支影片，就是再裝一支新的，舊的不用刪，互不干擾。": "One script matches one video. A different video means installing a new script; the old one needs no deleting and they do not interfere.", "回 YouTube，重新整理播放": "Back to YouTube — refresh and play", "打開那支影片的 YouTube 頁面": "Open that video's YouTube page", "重新整理": "Refresh", "（": " (", "或": " or ", "）——腳本是在頁面載入時掛上去的，沒重整不會出現": ") — the script hangs on when the page loads; without refreshing it will not appear", "按播放，中文就會出現在韓文字幕正上方，跟著時間跑": "Press play, and the Chinese appears right above the Korean subtitles, running with the time", "如果 YouTube 自己的自動字幕（CC）也開著，兩邊會疊在一起打架。點播放器右下角的": "If YouTube's own auto captions (CC) are also on, the two will stack and fight. Click the ", "CC 按鈕把它關掉": "CC button at the player's bottom right to turn it off", "，只留中文就好。": ", keeping only the Chinese.", "成功長相：": "What success looks like: ", "就像這頁最上面那張圖，綠底白字的中文在韓文上方一句一句換。": "like the picture at the top of this page — white-on-green Chinese changing line by line above the Korean.", "實際踩過的路": "The road actually walked", "這不是假設情境，是第一次裝的時候真的走過的順序——包括卡住的那一段。": "This is not a hypothetical — it is the actual order of the first install, including the part where it got stuck.", "實測紀錄": "Real test log", "開 Tampermonkey 的「新增腳本」編輯器，把腳本貼上、存檔。": "Opened Tampermonkey's “Add a new script” editor, pasted the script, saved.", "回到影片頁，點 Tampermonkey 選單，顯示腳本": "Back on the video page, clicked the Tampermonkey menu — it showed the script ", "已啟用": "enabled", "——但中文沒有出現。": " — but no Chinese appeared.", "檢查 YouTube 的字幕選單，確認只有自動 CC，沒有中文可選。問題不在影片那邊。": "Checked YouTube's caption menu and confirmed only auto CC, no Chinese to pick. The problem was not on the video side.", "轉折點：": "The turning point: ", "打開": "Opened ", "→ Tampermonkey 詳細資料，發現": " → Tampermonkey details, and found ", "「允許使用者指令碼」是關的": "“Allow user scripts” was off", "。把它打開。": ". Turned it on.", "回影片頁重新整理，中文出現，疊在韓文上方。": "Back to the video page, refreshed — the Chinese appeared, overlaid above the Korean.", "看的時候覺得字幕有延遲。後來查明是翻譯檔多了一行空白，整體錯位了一段——不是播放器的問題。修正後同步了。": "While watching, the subtitles felt delayed. It later turned out the translation file had an extra blank line, shifting everything by one segment — not a player problem. After the fix, it was in sync.", "複測，成果好。": "Retested — the result was good.", "所以這頁把第 2 步放在裝腳本之前：先開開關，就不用走第 2、3 步那段冤枉路。": "That is why this page puts step 2 before installing the script: turn the switch on first, and you skip that detour in steps 2 and 3.", "不想裝擴充功能？自製播放頁": "Do not want an extension? The custom player page", "製作者也可以給你一個播放頁 HTML：開網頁就看，零安裝。": "The creator can also give you a player-page HTML: open the web page and watch, zero install.", "自製播放頁（B 編輯直式版）把 YouTube 播放器內嵌在頁面裡，": "The custom player page (B editorial portrait edition) embeds the YouTube player in the page, with ", "中文字幕顯示在影片下方字幕條": "the Chinese subtitles in a bar below the video", "，不疊在畫面上；暫停、拖進度自動同步，下方字幕稿點句跳轉、當前句高亮，還能調字級和開關字幕。手機也能開。": ", not overlaid on the picture; pausing and scrubbing stay in sync, clicking a transcript line below jumps to it, the current line is highlighted, and you can adjust font size and toggle subtitles. It opens on phones too.", "取捨：播放頁離開 YouTube 本站，留言和推薦不在旁邊；想在本站看、或常看同一頻道，Tampermonkey 版比較順。給別人看選播放頁，自己看選 Tampermonkey。": "The trade-off: the player page leaves YouTube itself, with no comments or recommendations alongside; if you want to watch on the site, or often watch the same channel, the Tampermonkey version is smoother. For sharing with others pick the player page; for yourself, Tampermonkey.", "開法注意：不要直接雙擊播放頁檔案。": "How to open it: do not double-click the player page file. ", "直接開檔（file://）會被 YouTube 擋下嵌入播放，出現": "Opening the file directly (file://) gets embedded playback blocked by YouTube, showing ", "錯誤 153": "error 153", "、畫面黑掉。把檔案丟給你的 AI，叫它跑": ", with a black picture. Throw the file to your AI and have it run ", "起本機伺服器給你連結就好，你不用打指令。忘了也沒關係——播放頁會自己偵測並跳出引導卡。放到 https 網頁空間開也可以。": " to start a local server and give you the link; you type no commands. Forgetting is fine too — the player page detects it itself and pops up a guide card. Putting it on https web space and opening it there also works.", "常見問題": "FAQ", "中文沒出現，先看第一題，照順序檢查。": "No Chinese appearing? Read the first question and check in order.", "中文沒出現，怎麼辦？": "No Chinese appears — what do I do?", "照這個順序查，通常第一或第二項就是原因：": "Check in this order; usually the first or second item is the cause:", "開關開了嗎？": "Is the switch on? ", "網址列貼上": "Paste ", "→ Tampermonkey 詳細資料 → 「允許使用者指令碼」要是開的。選單顯示「已啟用」不算數，沒開這個開關就是不會跑。": " into the address bar → Tampermonkey details → “Allow user scripts” must be on. The menu showing “enabled” does not count — without this switch it simply will not run.", "重整了嗎？": "Did you refresh? ", "開完開關、裝完腳本之後，影片頁要重新整理一次。": "After turning on the switch and installing the script, the video page needs one refresh.", "影片對嗎？": "Right video? ", "一支腳本只對應一支影片，開錯影片不會有字幕。確認你開的是腳本對應的那支。": "One script matches one video; the wrong video gets no subtitles. Confirm you opened the video the script belongs to.", "腳本啟用嗎？": "Is the script enabled? ", "在影片頁點 Tampermonkey 圖示，確認這支腳本在列表裡、開關是開的。": "On the video page, click the Tampermonkey icon and confirm this script is in the list with its switch on.", "時間點對嗎？": "Right moment? ", "有些段落本來就沒人講話，字幕會暫時消失，往後播一點再看。": "Some stretches genuinely have nobody talking, so subtitles disappear for a while — play a bit further and look again.", "字幕慢半拍、或跟畫面對不上？": "Subtitles half a beat late, or out of sync with the picture?", "先分清楚是哪一種：": "First tell which kind it is:", "每一句都剛好慢一句": "Every line is exactly one line late", "（說的是上一句的話）：這是翻譯檔錯位一段，播放器修不了，要換修正版腳本，點新版": " (it shows the previous line's words): the translation file is shifted by one segment, which the player cannot fix — switch to a corrected script by clicking the new ", "連結重新安裝覆蓋就好。": " link and reinstalling over it.", "整體慢零點幾秒": "Everything is a few tenths of a second late", "：重新整理頁面再播一次，通常就對齊了。": ": refresh the page and play again; it usually lines up.", "越播越偏": "It drifts further the longer it plays", "：先暫停、拖回前面一點再播；還是不行就重整頁面。": ": pause first, drag back a little, then play; if that still fails, refresh the page.", "畫面上有兩層字幕疊在一起？": "Two layers of subtitles stacked on the picture?", "那是 YouTube 的自動字幕（CC）也開著。點播放器右下角的": "That is YouTube's auto captions (CC) also being on. Click the ", "CC 按鈕": "CC button at the player's bottom right", "把它關掉，只留中文翻譯。燒在畫面上的韓文關不掉，那是影片的一部分，中文疊在它上方是正常的。": " to turn it off, keeping only the Chinese translation. The burned-in Korean cannot be turned off — it is part of the video, and the Chinese sitting above it is normal.", "怎麼暫時停用、或徹底移除？": "How do I pause it temporarily, or remove it completely?", "暫時停用一支腳本：": "Pause one script temporarily: ", "在影片頁點 Tampermonkey 圖示，把該腳本的開關關掉，再重整頁面。": "on the video page, click the Tampermonkey icon, turn that script's switch off, then refresh the page.", "刪除一支腳本：": "Delete one script: ", "Tampermonkey 圖示 → 「控制台」→ 找到腳本，點右邊的垃圾桶圖示。": "Tampermonkey icon → “Dashboard” → find the script and click the trash icon on the right.", "整個移除 Tampermonkey：": "Remove Tampermonkey entirely: ", "→ Tampermonkey → 「移除」。所有腳本會一起消失。": " → Tampermonkey → “Remove”. All scripts disappear together.", "拿到新版腳本，要先刪舊的嗎？": "Got a new version of the script — delete the old one first?", "不用。直接點新版的": "No need. Just click the new ", "連結，在安裝頁點「重新安裝」，新版會覆蓋舊版。裝完回影片頁重新整理就生效。": " link and click “Reinstall” on the install page; the new version overwrites the old. After installing, refresh the video page and it takes effect.", "腳本是怎麼來的？verify 是什麼？": "Where does the script come from? What is verify?", "製作者用趕橘管線跑的：下載影片、OCR 燒錄韓文、套詞彙庫翻譯成繁中，再 verify 驗證韓中段數對齊、時間軸漂移 0.0，才輸出": "The creator ran it through the 趕橘 pipeline: download the video, OCR the burned-in Korean, translate into Traditional Chinese with the glossaries applied, then verify that Korean and Chinese segment counts align and timestamp drift is 0.0, and only then output the ", "。你拿到腳本直接裝就好，不用跑任何程式。想自己做字幕，看": ". You just install the script you received — no programs to run. To make subtitles yourself, see ", "手機上能看嗎？": "Can I watch on my phone?", "這套做法是給電腦版 Chrome 的，手機的 YouTube App 掛不了腳本。手機可以先看這頁把步驟看懂，實際操作回到電腦上做。": "This approach is for Chrome on a computer; the YouTube app on a phone cannot hang scripts. Read this page on your phone to understand the steps first, then do the actual work back at a computer.", "卡住的時候，先回頭看第 2 步的開關——多半是它。": "When stuck, go back and check the switch in step 2 — it is usually that."},vi:{"。":".","趕橘 Hustle Orange — Tampermonkey 安裝教學｜YouTube 中文疊字幕": "趕橘 Hustle Orange — Hướng dẫn cài Tampermonkey | Phụ đề tiếng Trung chồng trên YouTube", "在 YouTube 上看中文疊字幕": "Xem phụ đề tiếng Trung chồng trên YouTube", "有些韓文影片的字幕是燒在畫面上的，YouTube 沒有中文可以選。這頁教你裝一個小工具，把": "Một số video tiếng Hàn có phụ đề cháy sẵn vào hình, YouTube không có tiếng Trung để chọn. Trang này dạy bạn cài một công cụ nhỏ, đưa ", "中文翻譯疊在韓文字幕正上方": "bản dịch tiếng Trung chồng ngay phía trên phụ đề tiếng Hàn", "，跟著影片一起跑。照著做大約 3 分鐘。": ", chạy theo video. Làm theo mất khoảng 3 phút.", "需要": "Cần ", "電腦版 Chrome": "Chrome trên máy tính", "手機可以看這頁，操作要在電腦上": "Điện thoại xem được trang này, thao tác thì làm trên máy tính", "不用註冊、不用付費": "Không cần đăng ký, không cần trả tiền", "這是中文翻譯，會跟著影片跑": "Đây là bản dịch tiếng Trung, sẽ chạy theo video", "裝好之後長這樣：": "Cài xong trông như thế này: ", "綠底白字是中文": "chữ trắng nền xanh là tiếng Trung", "，下面那行是影片原本的韓文。": ", dòng bên dưới là tiếng Hàn gốc của video.", "先講最容易卡的一步": "Nói trước bước dễ kẹt nhất", "第 2 步有個開關叫": "Bước 2 có một công tắc tên là ", "「允許使用者指令碼」": "“Allow user scripts”", "，Chrome 預設是關的。": ", Chrome mặc định tắt.", "沒打開它，字幕腳本": "Chưa bật nó thì script phụ đề ", "完全不會跑": "hoàn toàn không chạy", "——而且 Tampermonkey 選單還會顯示「腳本已啟用」，看起來一切正常，就是沒有中文字幕。十個卡住的人有九個卡在這裡，先記住它。": " — mà menu Tampermonkey vẫn hiện “script đã kích hoạt”, trông mọi thứ bình thường, chỉ là không có phụ đề tiếng Trung. Mười người kẹt thì chín người kẹt ở đây, nhớ nó trước đã.", "照著做，四步": "Làm theo, bốn bước", "順序不要跳，尤其第 2 步要在裝腳本之前先開好。": "Đừng nhảy thứ tự, nhất là bước 2 phải bật trước khi cài script.", "安裝 Tampermonkey": "Cài Tampermonkey", "Tampermonkey 是一個 Chrome 擴充功能，負責把字幕腳本掛到 YouTube 頁面上。先裝它：": "Tampermonkey là tiện ích mở rộng của Chrome, phụ trách treo script phụ đề lên trang YouTube. Cài nó trước:", "開啟 Chrome 商店的 Tampermonkey 頁面": "Mở trang Tampermonkey trong cửa hàng Chrome", "點右上角的": "Bấm ", "「加到 Chrome」": "“Thêm vào Chrome” ở góc trên bên phải", "跳出確認視窗，再點": "Hiện cửa sổ xác nhận, bấm tiếp ", "「新增擴充功能」": "“Thêm tiện ích”", "裝好後，Chrome 右上角工具列會多一個 Tampermonkey 圖示（看不到的話點拼圖圖示把它釘出來）": "Cài xong, thanh công cụ góc trên bên phải của Chrome có thêm biểu tượng Tampermonkey (không thấy thì bấm biểu tượng mảnh ghép rồi ghim nó ra)", "商店裡認明名稱 Tampermonkey、開發者 tampermonkey.net，不要裝到名字很像的仿冒品。": "Trong cửa hàng nhận đúng tên Tampermonkey, nhà phát triển tampermonkey.net, đừng cài phải hàng giả tên na ná.", "打開「允許使用者指令碼」": "Bật “Allow user scripts”", "最容易卡": "Dễ kẹt nhất", "這是 Chrome 的安全開關，預設關閉。沒開，後面裝什麼都不會動。": "Đây là công tắc an toàn của Chrome, mặc định tắt. Chưa bật thì phía sau cài gì cũng không nhúc nhích.", "先複製這串網址，貼到 Chrome": "Trước hết sao chép chuỗi địa chỉ này, dán vào ", "最上方的網址列": "thanh địa chỉ trên cùng của Chrome", "按 Enter（這種網址不能點連結直接開，一定要貼到網址列）：": " rồi nhấn Enter (loại địa chỉ này không bấm link mở thẳng được, nhất định phải dán vào thanh địa chỉ):", "複製網址": "Sao chép địa chỉ", "在擴充功能列表裡找到": "Trong danh sách tiện ích, tìm ", "，點它的": ", bấm vào ", "「詳細資料」": "“Chi tiết” của nó", "往下找": "Cuộn xuống tìm ", "（Allow user scripts），把開關打開，變成下圖這樣": " (Allow user scripts), bật công tắc lên, thành như hình dưới", "詳細資料": "Chi tiết", "允許使用者指令碼": "Allow user scripts", "開關打開、呈現彩色，就是對的。灰色＝還沒開。": "Công tắc bật, hiện màu là đúng. Màu xám = chưa bật.", "檢查點：": "Điểm kiểm tra: ", "開關是開的，就可以進下一步。之後不用再動它，開一次就好。": "công tắc đang bật thì sang bước tiếp được. Sau này không cần động vào nó nữa, bật một lần là đủ.", "安裝字幕腳本": "Cài script phụ đề", "字幕腳本是一個檔名結尾是": "Script phụ đề là một file mà tên kết thúc bằng ", "的檔案，裡面裝著整支影片的中文和時間軸。拿到連結或檔案後，二選一：": ", bên trong chứa toàn bộ tiếng Trung và mốc thời gian của video. Nhận được link hoặc file rồi thì chọn một trong hai cách:", "拿到檔案時（製作者給你 .user.js 檔）：": "Khi nhận được file (người làm đưa bạn file .user.js):", "把": "Kéo file ", "檔直接": " thẳng ", "拖進 Chrome 視窗": "vào cửa sổ Chrome", "Tampermonkey 跳出安裝頁，點": "Tampermonkey hiện trang cài đặt, bấm ", "「安裝」": "“Cài đặt”", "（舊版覆蓋會寫「重新安裝」）": " (ghi đè bản cũ sẽ ghi “Cài lại”)", "拿到連結時（最簡單）：": "Khi nhận được link (đơn giản nhất):", "直接點那個": "Bấm thẳng vào ", "連結": " link đó", "Tampermonkey 會跳出安裝頁，點": "Tampermonkey sẽ hiện trang cài đặt, bấm ", "如果之前裝過舊版，按鈕會寫": "Nếu trước đó đã cài bản cũ, nút sẽ ghi ", "「重新安裝」": "“Cài lại”", "——一樣點下去，新版會直接覆蓋舊版，不用先刪": " — cứ bấm vào, bản mới ghi đè thẳng lên bản cũ, không cần xóa trước", "拿到一整段文字時（貼上版）：": "Khi nhận được cả một đoạn chữ (bản dán):", "點工具列的 Tampermonkey 圖示 →": "Bấm biểu tượng Tampermonkey trên thanh công cụ → ", "「新增腳本」": "“Thêm script mới”", "把編輯器裡原本的範例文字全部刪掉，貼上拿到的整段文字": "Xóa hết chữ mẫu vốn có trong trình soạn thảo, dán toàn bộ đoạn chữ nhận được vào", "按": "Nhấn ", "（Mac 是": " (Mac là ", "）存檔": ") để lưu", "一支腳本只對應一支影片。換一支影片，就是再裝一支新的，舊的不用刪，互不干擾。": "Một script chỉ ứng với một video. Đổi video khác là cài thêm script mới, script cũ không cần xóa, không quấy nhau.", "回 YouTube，重新整理播放": "Quay lại YouTube, tải lại trang rồi phát", "打開那支影片的 YouTube 頁面": "Mở trang YouTube của video đó", "重新整理": "Tải lại trang", "（": " (", "或": " hoặc ", "）——腳本是在頁面載入時掛上去的，沒重整不會出現": ") — script treo lên lúc trang tải, không tải lại thì không hiện", "按播放，中文就會出現在韓文字幕正上方，跟著時間跑": "Bấm phát, tiếng Trung sẽ hiện ngay phía trên phụ đề tiếng Hàn, chạy theo thời gian", "如果 YouTube 自己的自動字幕（CC）也開著，兩邊會疊在一起打架。點播放器右下角的": "Nếu phụ đề tự động (CC) của chính YouTube cũng đang bật, hai bên sẽ chồng lên đánh nhau. Bấm ", "CC 按鈕把它關掉": "nút CC ở góc dưới bên phải trình phát để tắt nó", "，只留中文就好。": ", chỉ giữ tiếng Trung là được.", "成功長相：": "Thành công trông như thế này: ", "就像這頁最上面那張圖，綠底白字的中文在韓文上方一句一句換。": "giống hình trên cùng của trang này, tiếng Trung chữ trắng nền xanh đổi từng câu phía trên tiếng Hàn.", "實際踩過的路": "Con đường đã đi thật", "這不是假設情境，是第一次裝的時候真的走過的順序——包括卡住的那一段。": "Đây không phải tình huống giả định, mà là thứ tự thật sự đã đi lần đầu cài — kể cả đoạn bị kẹt.", "實測紀錄": "Nhật ký chạy thật", "開 Tampermonkey 的「新增腳本」編輯器，把腳本貼上、存檔。": "Mở trình soạn thảo “Thêm script mới” của Tampermonkey, dán script vào, lưu lại.", "回到影片頁，點 Tampermonkey 選單，顯示腳本": "Quay lại trang video, bấm menu Tampermonkey, hiện script ", "已啟用": "đã kích hoạt", "——但中文沒有出現。": " — nhưng tiếng Trung không hiện.", "檢查 YouTube 的字幕選單，確認只有自動 CC，沒有中文可選。問題不在影片那邊。": "Kiểm tra menu phụ đề của YouTube, xác nhận chỉ có CC tự động, không có tiếng Trung để chọn. Vấn đề không nằm phía video.", "轉折點：": "Bước ngoặt: ", "打開": "Mở ", "→ Tampermonkey 詳細資料，發現": " → chi tiết Tampermonkey, phát hiện ", "「允許使用者指令碼」是關的": "“Allow user scripts” đang tắt", "。把它打開。": ". Bật nó lên.", "回影片頁重新整理，中文出現，疊在韓文上方。": "Quay lại trang video tải lại, tiếng Trung hiện ra, chồng phía trên tiếng Hàn.", "看的時候覺得字幕有延遲。後來查明是翻譯檔多了一行空白，整體錯位了一段——不是播放器的問題。修正後同步了。": "Lúc xem thấy phụ đề có vẻ chậm. Sau tra rõ là file dịch thừa một dòng trống, lệch toàn bộ một đoạn — không phải vấn đề của trình phát. Sửa xong thì đồng bộ.", "複測，成果好。": "Chạy thử lại, kết quả tốt.", "所以這頁把第 2 步放在裝腳本之前：先開開關，就不用走第 2、3 步那段冤枉路。": "Vì vậy trang này đặt bước 2 trước khi cài script: bật công tắc trước thì khỏi đi đoạn đường vòng ở bước 2, 3.", "不想裝擴充功能？自製播放頁": "Không muốn cài tiện ích mở rộng? Trang phát tự chế", "製作者也可以給你一個播放頁 HTML：開網頁就看，零安裝。": "Người làm cũng có thể đưa bạn một trang phát HTML: mở trang web là xem, không cần cài gì.", "自製播放頁（B 編輯直式版）把 YouTube 播放器內嵌在頁面裡，": "Trang phát tự chế (bản B biên tập dọc) nhúng trình phát YouTube vào trang, ", "中文字幕顯示在影片下方字幕條": "phụ đề tiếng Trung hiện ở thanh phụ đề dưới video", "，不疊在畫面上；暫停、拖進度自動同步，下方字幕稿點句跳轉、當前句高亮，還能調字級和開關字幕。手機也能開。": ", không chồng lên hình; tạm dừng, kéo tiến độ tự đồng bộ, bản phụ đề phía dưới bấm câu nào nhảy tới câu đó, câu hiện tại tô sáng, còn chỉnh được cỡ chữ và bật tắt phụ đề. Điện thoại cũng mở được.", "取捨：播放頁離開 YouTube 本站，留言和推薦不在旁邊；想在本站看、或常看同一頻道，Tampermonkey 版比較順。給別人看選播放頁，自己看選 Tampermonkey。": "Đánh đổi: trang phát rời khỏi chính YouTube, bình luận và gợi ý không ở bên cạnh; muốn xem ngay trên trang, hoặc hay xem cùng một kênh, thì bản Tampermonkey thuận hơn. Cho người khác xem chọn trang phát, tự xem chọn Tampermonkey.", "開法注意：不要直接雙擊播放頁檔案。": "Lưu ý cách mở: đừng nhấp đúp thẳng vào file trang phát. ", "直接開檔（file://）會被 YouTube 擋下嵌入播放，出現": "Mở file thẳng (file://) sẽ bị YouTube chặn phát nhúng, hiện ", "錯誤 153": "lỗi 153", "、畫面黑掉。把檔案丟給你的 AI，叫它跑": ", hình đen thui. Ném file cho AI của bạn, bảo nó chạy ", "起本機伺服器給你連結就好，你不用打指令。忘了也沒關係——播放頁會自己偵測並跳出引導卡。放到 https 網頁空間開也可以。": " khởi động máy chủ tại máy đưa link cho bạn là được, bạn không phải gõ lệnh. Quên cũng không sao — trang phát tự phát hiện và hiện thẻ hướng dẫn. Đưa lên không gian web https rồi mở cũng được.", "常見問題": "Câu hỏi thường gặp", "中文沒出現，先看第一題，照順序檢查。": "Tiếng Trung không hiện, xem câu đầu tiên trước, kiểm tra theo thứ tự.", "中文沒出現，怎麼辦？": "Tiếng Trung không hiện, làm sao đây?", "照這個順序查，通常第一或第二項就是原因：": "Kiểm tra theo thứ tự này, thường mục đầu hoặc mục hai là nguyên nhân:", "開關開了嗎？": "Công tắc bật chưa? ", "網址列貼上": "Dán ", "→ Tampermonkey 詳細資料 → 「允許使用者指令碼」要是開的。選單顯示「已啟用」不算數，沒開這個開關就是不會跑。": " vào thanh địa chỉ → chi tiết Tampermonkey → “Allow user scripts” phải đang bật. Menu hiện “đã kích hoạt” không tính, chưa bật công tắc này là không chạy.", "重整了嗎？": "Tải lại trang chưa? ", "開完開關、裝完腳本之後，影片頁要重新整理一次。": "Bật công tắc xong, cài script xong, trang video phải tải lại một lần.", "影片對嗎？": "Đúng video chưa? ", "一支腳本只對應一支影片，開錯影片不會有字幕。確認你開的是腳本對應的那支。": "Một script chỉ ứng với một video, mở nhầm video sẽ không có phụ đề. Xác nhận bạn mở đúng video mà script ứng với.", "腳本啟用嗎？": "Script kích hoạt chưa? ", "在影片頁點 Tampermonkey 圖示，確認這支腳本在列表裡、開關是開的。": "Ở trang video bấm biểu tượng Tampermonkey, xác nhận script này có trong danh sách, công tắc đang bật.", "時間點對嗎？": "Đúng thời điểm chưa? ", "有些段落本來就沒人講話，字幕會暫時消失，往後播一點再看。": "Một số đoạn vốn không ai nói, phụ đề tạm biến mất, phát tiếp một chút rồi xem lại.", "字幕慢半拍、或跟畫面對不上？": "Phụ đề chậm nửa nhịp, hoặc không khớp với hình?", "先分清楚是哪一種：": "Phân biệt rõ là loại nào trước:", "每一句都剛好慢一句": "Mỗi câu đều vừa đúng chậm một câu", "（說的是上一句的話）：這是翻譯檔錯位一段，播放器修不了，要換修正版腳本，點新版": " (nói lời của câu trước): đây là file dịch lệch một đoạn, trình phát sửa không được, phải đổi script bản đã sửa, bấm ", "連結重新安裝覆蓋就好。": " link bản mới cài lại ghi đè là được.", "整體慢零點幾秒": "Toàn bộ chậm vài phần mười giây", "：重新整理頁面再播一次，通常就對齊了。": ": tải lại trang phát lại một lần, thường là khớp.", "越播越偏": "Càng phát càng lệch", "：先暫停、拖回前面一點再播；還是不行就重整頁面。": ": tạm dừng trước, kéo về phía trước một chút rồi phát; vẫn không được thì tải lại trang.", "畫面上有兩層字幕疊在一起？": "Trên hình có hai lớp phụ đề chồng nhau?", "那是 YouTube 的自動字幕（CC）也開著。點播放器右下角的": "Đó là phụ đề tự động (CC) của YouTube cũng đang bật. Bấm ", "CC 按鈕": "nút CC ở góc dưới bên phải trình phát", "把它關掉，只留中文翻譯。燒在畫面上的韓文關不掉，那是影片的一部分，中文疊在它上方是正常的。": " tắt nó đi, chỉ giữ bản dịch tiếng Trung. Tiếng Hàn cháy sẵn trên hình tắt không được, đó là một phần của video, tiếng Trung chồng phía trên nó là bình thường.", "怎麼暫時停用、或徹底移除？": "Tạm dừng thế nào, hoặc gỡ hẳn ra sao?", "暫時停用一支腳本：": "Tạm dừng một script: ", "在影片頁點 Tampermonkey 圖示，把該腳本的開關關掉，再重整頁面。": "ở trang video bấm biểu tượng Tampermonkey, tắt công tắc của script đó, rồi tải lại trang.", "刪除一支腳本：": "Xóa một script: ", "Tampermonkey 圖示 → 「控制台」→ 找到腳本，點右邊的垃圾桶圖示。": "biểu tượng Tampermonkey → “Bảng điều khiển” → tìm script, bấm biểu tượng thùng rác bên phải.", "整個移除 Tampermonkey：": "Gỡ toàn bộ Tampermonkey: ", "→ Tampermonkey → 「移除」。所有腳本會一起消失。": " → Tampermonkey → “Gỡ bỏ”. Mọi script biến mất cùng lúc.", "拿到新版腳本，要先刪舊的嗎？": "Nhận script bản mới, có phải xóa bản cũ trước không?", "不用。直接點新版的": "Không cần. Bấm thẳng vào ", "連結，在安裝頁點「重新安裝」，新版會覆蓋舊版。裝完回影片頁重新整理就生效。": " link bản mới, ở trang cài đặt bấm “Cài lại”, bản mới ghi đè bản cũ. Cài xong quay lại trang video tải lại là có hiệu lực.", "腳本是怎麼來的？verify 是什麼？": "Script từ đâu ra? verify là gì?", "製作者用趕橘管線跑的：下載影片、OCR 燒錄韓文、套詞彙庫翻譯成繁中，再 verify 驗證韓中段數對齊、時間軸漂移 0.0，才輸出": "Người làm chạy bằng quy trình 趕橘: tải video, OCR tiếng Hàn cháy sẵn, áp từ điển dịch sang tiếng Trung phồn thể, rồi verify kiểm chứng số đoạn Hàn-Trung khớp nhau, độ lệch mốc thời gian 0.0, mới xuất ", "。你拿到腳本直接裝就好，不用跑任何程式。想自己做字幕，看": ". Bạn nhận script cứ cài thẳng là được, không phải chạy chương trình nào. Muốn tự làm phụ đề, xem ", "手機上能看嗎？": "Điện thoại xem được không?", "這套做法是給電腦版 Chrome 的，手機的 YouTube App 掛不了腳本。手機可以先看這頁把步驟看懂，實際操作回到電腦上做。": "Cách này dành cho Chrome trên máy tính, app YouTube trên điện thoại treo script không được. Điện thoại xem trang này hiểu các bước trước, thao tác thật quay lại máy tính làm.", "卡住的時候，先回頭看第 2 步的開關——多半是它。": "Lúc kẹt, quay lại xem công tắc ở bước 2 trước — phần lớn là nó."}};
+var EXTRA={"attrs": {"en": {"示意圖：影片播放中，中文翻譯顯示在燒錄韓文字幕的正上方": "Illustration: video playing, Chinese translation shown right above the burned-in Korean subtitles", "示意圖：Tampermonkey 詳細資料頁裡，「允許使用者指令碼」開關已打開": "Illustration: on the Tampermonkey details page, the “Allow user scripts” switch is on"}, "vi": {"示意圖：影片播放中，中文翻譯顯示在燒錄韓文字幕的正上方": "Hình minh họa: video đang phát, bản dịch tiếng Trung hiện ngay phía trên phụ đề tiếng Hàn cháy sẵn", "示意圖：Tampermonkey 詳細資料頁裡，「允許使用者指令碼」開關已打開": "Hình minh họa: trong trang chi tiết Tampermonkey, công tắc “Allow user scripts” đã bật"}}, "opening": null};
+var nodes=[];
+var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+ if(!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;
+ var p=n.parentNode;
+ while(p){if(p.nodeType===1&&(p.tagName==='SCRIPT'||p.tagName==='STYLE'||p.classList.contains('langbar')))return NodeFilter.FILTER_REJECT;p=p.parentNode;}
+ return NodeFilter.FILTER_ACCEPT;}});
+while(walker.nextNode())nodes.push({n:walker.currentNode,orig:walker.currentNode.nodeValue});
+var attrs=[];
+document.querySelectorAll('[alt],[aria-label]').forEach(function(el){
+ ['alt','aria-label'].forEach(function(a){var v=el.getAttribute(a);if(v)attrs.push({el:el,a:a,orig:v});});});
+var titleOrig=document.title;
+window.__hoCopy={done:'已複製，貼到網址列按 Enter',reset:'複製網址'};
+var COPY={zh:{done:'已複製，貼到網址列按 Enter',reset:'複製網址'},
+en:{done:'Copied — paste it into the address bar and press Enter',reset:'Copy address'},
+vi:{done:'Đã sao chép — dán vào thanh địa chỉ rồi nhấn Enter',reset:'Sao chép địa chỉ'}};
+var OPENING=EXTRA.opening||null;
+function apply(lang){
+ document.documentElement.lang=(lang==='zh'?'zh-Hant':lang);
+ var d=DICT[lang];
+ document.title=(lang==='zh'||!d[titleOrig.trim()])?titleOrig:d[titleOrig.trim()];
+ nodes.forEach(function(it){
+  if(lang==='zh'){it.n.nodeValue=it.orig;return;}
+  var v=d[it.orig.trim()];
+  if(v===undefined)return;
+  if(/^\s/.test(it.orig)&&!/^\s/.test(v))v=' '+v;
+  if(/\s$/.test(it.orig)&&!/\s$/.test(v))v=v+' ';
+  it.n.nodeValue=v;});
+ attrs.forEach(function(it){
+  if(lang==='zh'){it.el.setAttribute(it.a,it.orig);return;}
+  var v=(EXTRA.attrs[lang]||{})[it.orig];
+  if(v)it.el.setAttribute(it.a,v);});
+ window.__hoCopy=COPY[lang]||COPY.zh;
+ document.querySelectorAll('.langbar button').forEach(function(b){
+  b.setAttribute('aria-pressed',b.dataset.lang===lang?'true':'false');});
+ try{localStorage.setItem('ho-lang',lang);}catch(e){}
+}
+document.querySelectorAll('.langbar button').forEach(function(b){
+ b.addEventListener('click',function(){apply(b.dataset.lang);});});
+if(OPENING){
+ var ob=document.getElementById('copyOpening');
+ if(ob)ob.addEventListener('click',function(){
+  var lang=document.documentElement.lang.indexOf('en')===0?'en':(document.documentElement.lang.indexOf('vi')===0?'vi':'zh');
+  var done=function(){ob.textContent=OPENING[lang].done;};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(OPENING[lang].text).then(done,function(){});}
+ });}
+var start='zh';
+try{var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='vi'||q==='zh')start=q;
+ else{var s=localStorage.getItem('ho-lang');if(s==='en'||s==='vi')start=s;}}catch(e){}
+if(start!=='zh')apply(start);
+})();
+</script>
+</body>
+</html>
