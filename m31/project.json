@@ -1,0 +1,7 @@
+{"version":1,"name":"趕橘播放頁（M31 組頁證明）",
+"brief":{"audience":"看韓文影片的觀眾","mainAction":"點歷史作品切換播放、看下方中文字幕","notDoing":["雙語對照","字幕開關"]},
+"direction":{"name":"趕橘暖奶油 × 柑橘","forbidden":["左色邊框"],"tokens":{"accent":"#E89341","bg":"#FDF4E6","ink":"#23201E","muted":"#675B51","radius":14,"smallSize":14,"structure":"#3D6E4E","surface":"#FFFFFF","textSize":16}},
+"gates":{"accentAreaMaxPct":10,"minFontPx":13,"narrativeDurationMs":[400,800],"strongPerSectionMax":1,"uiDurationMs":[140,240],"weakPerSectionMax":4},
+"responsive":{"states":["empty","loading"],"viewports":[390,1440]},
+"sections":[{"id":"player","skeleton":"hustle-player","density":"sparse","slots":{"title":"範例作品 A","videoId":"VIDEO_ID","history":[{"title":"範例作品 A","date":"2026-01-03","segments":5,"path":"player-a.html"},{"title":"範例作品 B","date":"2026-01-02","segments":3,"path":"player-b.html"},{"title":"範例作品 C","date":"2026-01-01","segments":3,"path":"player-c.html"}],"segments":[{"start":0,"text":"範例字幕 1 — 開場準備就緒！"},{"start":2.5,"text":"範例字幕 2 — 這一波團戰節奏拉滿。"}],"note":"歷史列讀 library.json、點卡切換播放頁；字幕在影片下方。"}}],
+"effects":[]}

@@ -62,11 +62,13 @@ The OCR model (about 13 MB) downloads automatically on the first run; after that
 
 | Path | How |
 |---|---|
-| **A. Gemini translates the SRT** (smoothest) | Paste the whole `.ko.srt` to Gemini, keep the numbering and timestamps, translate only the text; look up player names with `cli.py glossary search`. Import the result with `cli.py mount --ko-srt --zh-srt` to produce the Chinese script — if the segment counts don't match, it stops and tells you by how many |
+| **A. Gemini translates the SRT** (smoothest) | Paste the `.todo.txt` from oneclick to Gemini (proper nouns already applied from the glossary — no lookup), keep numbering and timestamps, translate only the remaining Korean. Import the result with `cli.py mount --ko-srt --zh-srt` to produce the Chinese script — if the segment counts don't match, it stops and tells you by how many |
 | **B. Translation file** | Write the translation one segment per line into `.zh.txt` and re-run oneclick; the alignment check blocks overall misalignment |
 | **C. Mac local translation** | `mac/` SubTranslate (Apple Translation), untested |
 
-The glossary lives in `glossary/`: League of Legends champion names, LCK player nicknames and real names, and everyday Korean terms. Use `cli.py glossary list|search|apply` to look up and apply them, so names don't get translated crooked.
+The glossary lives in `glossary/` (767 entries): champion names, LCK player nicknames and real names, everyday Korean terms. The CLI pre-applies proper nouns when writing `.todo.txt`, so translation needs no per-term lookup; `verify` checks for leftovers. `GEMINI.md` at the project root auto-loads the rules and frequent-term table into Gemini.
+
+Translation memory lives in `work/tm.json`: verified Korean→Chinese segment pairs are ingested automatically; the next `.todo.txt` prefills exact hits marked `[TM]` (no retranslation, `.zh.draft.txt` comes prefilled) and attaches `[TM~%]` reference translations for similar lines. Hit stats are in the file header; manage it with `cli.py tm list|search|stats|ingest`.
 
 ## How it works
 
@@ -82,6 +84,8 @@ YouTube link
 
 Measured (first 180 seconds of a sample video, ordinary desktop CPU): total time about 177 seconds, OCR trigger skipped 34% of frames; segment text similarity between 480p and 720p was 0.92 — switch to 720p for channels with small subtitles.
 
+Automated tests: 46 passing; glossary: 767 entries.
+
 Download speed comparison (2026-12-24, same 25-minute video, ≤480p/30fps video-only, same network): round 1 median was 82 s on both sides (v1 0.93 MB/s, v2 1.02 MB/s); round 2 ran 5 randomized interleaved runs each, failures recorded as-is:
 
 | Round 2 | Success | Median time | Mean time | Median speed |
@@ -93,7 +97,7 @@ Same success rate, speed gap within network variance — no winner; failures wer
 
 Download fallback chain (the mainline occasionally gets stream HTTP 403 — 3 of 5 measured runs succeeded — hence the fallbacks): 1) self-written Innertube mainline → 2) yt-dlp (only if already installed on the machine; called as an external tool, never imported, never auto-installed, not in requirements; same format conditions: ≤480p, fps≤30 preferred, video-only, mp4) → 3) headless browser + ffmpeg (opens the YouTube page, intercepts the googlevideo stream URLs the player itself requests, downloads and remuxes to mp4; the engine is the system Chromium/Chrome, the control layer is a self-written CDP client — no Playwright/Puppeteer dependency; unavailable if no browser is installed). `doctor` reports whether each fallback is present; missing fallbacks never block the mainline. On success the `--json` `method` field says which method worked; on total failure the error and `attempts` give each method's reason.
 
-Every step lives in a single CLI (`doctor` / `setup` / `calibrate` / `download` / `ocr` / `srt` / `glossary` / `mount` / `player` / `serve` / `oneclick` / `verify`), each supporting `--json`, exit 0 on success, and a clear reason on failure. The only manual steps are installing Tampermonkey (a browser action) and the translation itself.
+Every step lives in a single CLI (`doctor` / `setup` / `calibrate` / `download` / `ocr` / `srt` / `glossary` / `mount` / `player` / `serve` / `oneclick` / `verify` / `tm` / `library`), each supporting `--json`, exit 0 on success, and a clear reason on failure. The only manual steps are installing Tampermonkey (a browser action) and the translation itself.
 
 ## Project structure
 
@@ -110,6 +114,10 @@ github-intro.webp        intro animation WebP (the one at the top of the GitHub 
 github-intro-scenes.json intro animation copy source (edit copy here)
 index.html   sample player page (placeholder video + sample subtitles, for viewing the interface; use cli.py player for a real video)
 ```
+
+## History library
+
+Every player page built with `cli.py player` is registered automatically in `library.json` beside the player (video, title, date, segment count, thumbnail). The "歷史作品" (History) shelf at the top of the player lists finished ones; tap one to switch, and the current one is marked. Subtitles imported in the browser and player settings (display mode, font, subtitle shade, text size, focus view) persist in the browser's IndexedDB across reloads and restarts. Manage manually with `cli.py library list|add|remove`. A missing or corrupt history file just shows an empty state and never breaks playback.
 
 ## Known limitations
 

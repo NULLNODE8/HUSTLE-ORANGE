@@ -65,11 +65,13 @@ OCR 模型（約 13 MB）第一次跑自動下載，之後離線可跑。Windows
 
 | 路線 | 做法 |
 |---|---|
-| **A. Gemini 翻 SRT**（最順手） | 把 `.ko.srt` 整份貼給 Gemini，保留序號與時間軸、只翻文字；選手名用 `cli.py glossary search` 查。翻好用 `cli.py mount --ko-srt --zh-srt` 匯入產中文腳本，段數不符會擋下並講差幾段 |
+| **A. Gemini 翻 SRT**（最順手） | 把 oneclick 產出的 `.todo.txt` 整份貼給 Gemini（專名已自動套用詞彙庫，不用查表），保留序號與時間軸、只翻剩下的韓文。翻好用 `cli.py mount --ko-srt --zh-srt` 匯入產中文腳本，段數不符會擋下並講差幾段 |
 | **B. 翻譯檔** | 譯文一段一行寫進 `.zh.txt`，重跑 oneclick；對齊檢查會擋整體錯位 |
 | **C. Mac 本機翻譯** | `mac/` 的 SubTranslate（Apple Translation），未實測 |
 
-詞彙庫在 `glossary/`：英雄聯盟英雄名、LCK 選手暱稱與本名、韓國日常用語。用 `cli.py glossary list|search|apply` 查與套用，名字才不會翻歪。
+詞彙庫在 `glossary/`（767 條）：英雄名、LCK 選手暱稱與本名、韓國日常用語。產出 `.todo.txt` 時 CLI 自動套用專名，翻譯不用逐詞查；`verify` 檢查漏套。專案根目錄 `GEMINI.md` 讓 Gemini 開專案自動讀入規則與高頻專名表。
+
+翻譯記憶在 `work/tm.json`：`verify` 通過的韓中段落自動入庫，下次產 `.todo.txt` 時完全命中的段直接填譯文標 `[TM]`（不用重翻，`.zh.draft.txt` 已預填），高相似段附 `[TM~%]` 參考譯文。檔頭有命中統計；管理用 `cli.py tm list|search|stats|ingest`。同頻道影片做越多、命中越多。
 
 ## 怎麼運作
 
@@ -82,6 +84,8 @@ YouTube 連結
   → 翻譯（對齊檢查把關）
   → Tampermonkey 腳本 / SRT / ASS / 播放頁
 ```
+
+自動化測試 46 支全過；詞彙庫 767 條。
 
 實測（範例影片前 180 秒，一般電腦 CPU）：總耗時約 177 秒，OCR 觸發跳過 34% 的幀；480p 與 720p 段落文字相似度 0.92，字幕小的頻道再切 720p。
 
@@ -96,7 +100,7 @@ YouTube 連結
 
 下載備案鏈（主線偶發串流 HTTP 403，實測 5 跑成功 3，所以加備案）：① 自寫 Innertube 主線 → ② yt-dlp（只有機器上已裝才用，外部工具呼叫、不 import、不自動安裝、不在 requirements；格式條件同主線 ≤480p／fps≤30 優先／純影像／mp4）→ ③ 無頭瀏覽器＋ffmpeg（開 YouTube 頁攔播放器自己請求的 googlevideo 串流 URL，再下載並 remux 成 mp4；引擎用系統 Chromium/Chrome，控制層自寫 CDP，不依賴 Playwright/Puppeteer，系統沒裝瀏覽器時此備案不可用）。`doctor` 會顯示兩個備案有無，缺了不擋主線；成功時 `--json` 的 `method` 欄位講明用哪一案，全敗時錯誤與 `attempts` 逐案講失敗原因。
 
-全部步驟收在單一 CLI（`doctor` / `setup` / `calibrate` / `download` / `ocr` / `srt` / `glossary` / `mount` / `player` / `serve` / `oneclick` / `verify`），每支支援 `--json`，成功 exit 0、失敗講清楚原因。唯一手動步是 Tampermonkey 安裝（瀏覽器操作）與翻譯本身。
+全部步驟收在單一 CLI（`doctor` / `setup` / `calibrate` / `download` / `ocr` / `srt` / `glossary` / `mount` / `player` / `serve` / `oneclick` / `verify` / `tm` / `library`），每支支援 `--json`，成功 exit 0、失敗講清楚原因。唯一手動步是 Tampermonkey 安裝（瀏覽器操作）與翻譯本身。
 
 ## 專案結構
 
@@ -113,6 +117,10 @@ github-intro.webp        介紹動畫 WebP（GitHub 說明頂部那支）
 github-intro-scenes.json 介紹動畫文案正本（改文案改這裡）
 index.html   範例播放頁（佔位影片＋範例字幕，看介面用；真影片用 cli.py player 產）
 ```
+
+## 歷史層
+
+每次用 `cli.py player` 產播放頁，會自動登記進播放頁同目錄的 `library.json`（影片、標題、日期、段數、封面）。開播放器最上方「歷史作品」列就能看到之前做好的，點一筆直接切換過去；目前這支會標示。瀏覽器匯入的字幕與播放器設定（顯示模式、字體、字幕深淺、字級、專注觀看）存在瀏覽器 IndexedDB，重整與重開瀏覽器都保存。手動管理：`cli.py library list|add|remove`。歷史檔壞掉或不存在時面板顯示空狀態，不影響播放。
 
 ## 已知限制
 

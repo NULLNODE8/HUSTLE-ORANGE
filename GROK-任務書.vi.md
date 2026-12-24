@@ -39,9 +39,9 @@ Chạy theo thứ tự, bước nào kiểm chứng xong mới sang bước ti�
    .venv/bin/python app/cli.py oneclick <link-video> --json
    Tải hình 480p/30fps không kèm tiếng → cắt khung hình ở hai dải phụ đề (2fps) → OCR tại máy
    → gộp các khoảng thời gian → .user.js tiếng Hàn + .srt tiếng Hàn (trong work/oneclick/)
-2. Trước khi dịch, tra từ điển bằng CLI (bốn bảng: tướng / biệt danh tuyển thủ / tên thật tuyển thủ / thuật ngữ tiếng Hàn, khỏi mở CSV bằng tay):
-   .venv/bin/python app/cli.py glossary list --json
-   .venv/bin/python app/cli.py glossary search <từ-tiếng-Hàn> --json
+2. Không cần tra bảng thuật ngữ trước khi dịch: .todo.txt từ oneclick
+   đã áp dụng sẵn tên riêng (xem quy tắc dịch bên dưới); dịch phần
+   tiếng Hàn còn lại trong mỗi dòng.
    Dịch toàn bộ SRT tiếng Hàn sang tiếng Trung phồn thể, ghi lại thành SRT cùng định dạng:
    - Giữ nguyên mốc thời gian và số thứ tự, chỉ dịch phần chữ, một đoạn ứng một đoạn
    - Biệt danh tuyển thủ đổi thành ID tiếng Anh, tướng đổi thành tên tiếng Trung, tên đội giữ nguyên tiếng Anh
@@ -57,6 +57,21 @@ Chạy theo thứ tự, bước nào kiểm chứng xong mới sang bước ti�
    (chạy nền thường trực, đưa cho người dùng url mà nó trả về; đã có trang phát rồi thì cli.py serve <file>)
    Đừng bảo người dùng nhấp đúp mở file, file:// sẽ bị YouTube chặn (lỗi 153,
    màn hình đen); thẻ hướng dẫn trên trang phát chỉ là phương án dự phòng.
+
+Quy tắc dịch + tên riêng thường gặp (không cần tra bảng thuật ngữ):
+- Bảng thuật ngữ đầy đủ (767 mục) đã được CLI tự áp dụng khi tạo
+  .todo.txt (biệt danh→ID tiếng Anh, tên thật→tiếng Trung, tướng→tiếng
+  Trung, tên đội). Đừng chạy glossary search từng từ, đừng mở CSV.
+- Bộ nhớ dịch (TM): đầu file .todo.txt có thống kê trúng; đoạn đánh dấu
+  [TM] đã điền sẵn — chép nguyên, đừng dịch lại; dòng [TM~%] kèm bản dịch
+  tham khảo của câu gần giống để sửa theo. File .zh.draft.txt đã điền sẵn
+  đoạn trúng, điền chỗ trống rồi đổi tên thành .zh.txt. Verify đạt sẽ tự
+  ghi vào work/tm.json.
+- Dịch phần tiếng Hàn còn lại trong mỗi dòng .todo.txt; giữ nguyên
+  ID/tên đã áp dụng; phần sau || là bản gốc, chỉ để đối chiếu.
+- Bảng dưới chỉ là đối chiếu thường gặp (59 mục); verify sẽ kiểm tra
+  tên riêng chưa áp dụng — chỉ sửa chỗ nó báo.
+기인→Kiin · 캐니언→Canyon · 제카→Zeka · 구마유시→Gumayusi · 라이프→Life · 커리어→Career · 김기인→金基仁 (Kiin) · 김건부→金建敷 (Canyon) · 김건우→金建宇 (Zeka) · 이민형→李珉炯 (Gumayusi) · 김정민→金正敏 (Life) · 오형석→Career · 페이커→Faker · 쵸비→Chovy · 룰러→Ruler · 오너→Oner · 도란→Doran · 페이즈→Peyz · 케리아→Keria · 이상혁→李相赫 (Faker) · 정지훈→鄭志勳 (Chovy) · 박재혁→朴載赫 (Ruler) · 문현준→文炫竣 (Oner) · 최현준→崔玄準 (Doran) · 김수환→金修奐 (Peyz) · 류민석→柳岷析 (Keria) · 한화생명→Hanwha Life (HLE) · 월즈→世界賽 · 우승→冠軍 · 결승→決賽 · 선수→選手 · 감독→教練 · 코치→教練 · 팀→隊伍 · 경기→比賽 · 세트→局/組 · 탑→上路 · 정글→打野 · 미드→中路 · 원딜→AD · 서폿→輔助 · 한타→團戰 · 바론→巴龍 · 전령→先鋒 · 포탑→防禦塔 · 점멸→閃現 · 궁→大絕 · 킬→擊殺 · 데스→死亡 · 어시→助攻 · 솔킬→單殺 · 로밍→遊走 · 시야→視野 · 와드→眼 · 밴픽→BP · 승률→勝率 · 팬→粉絲 · 응원→應援 · 해설→解說
 
 Giới hạn cứng:
 - Không tải video lên bất kỳ trang web nào, OCR chạy tại máy

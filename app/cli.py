@@ -12,6 +12,8 @@ instead of hand-typing brew/venv/ffmpeg/http.server commands):
   glossary  list/search/apply the name & term tables
   mount     segments/SRT + optional translation -> Tampermonkey .user.js
   player    segments/SRT + translation -> standalone player page HTML
+  library   list/add/remove player history (library.json next to player)
+  tm        list/search/stats/ingest translation memory (work/tm.json)
   serve     serve the player page on localhost (avoids YouTube error 153)
   oneclick  YouTube link -> Korean .user.js + SRT, fully automatic;
             Chinese version too when <id>.zh.txt already exists
@@ -37,7 +39,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import calibrate as calibrate_mod  # noqa: E402
 import doctor as doctor_mod  # noqa: E402
 import glossary as glossary_mod  # noqa: E402
+import library as library_mod  # noqa: E402
 import serve as serve_mod  # noqa: E402
+import tm as tm_mod  # noqa: E402
 from core import Segment, write_ass, write_srt  # noqa: E402
 from download import DownloadError, download, download_with_report  # noqa: E402
 from from_srt import parse_srt  # noqa: E402
@@ -134,9 +138,13 @@ def cmd_ocr(args):
         fail(args, t(args.lang, "ocr_failed", e=e))
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     save_segments(segments, args.out + ".segments.json")
+    gstats = glossary_mod.write_todo(
+        segments, args.out + ".todo.txt",
+        os.path.basename(args.out) + ".zh.txt", lang=args.lang,
+        tm_path=args.tm, draft_path=args.out + ".zh.draft.txt")
     emit(args, {"command": "ocr",
                 "segments_json": os.path.abspath(args.out + ".segments.json"),
-                "segments": len(segments), **stats},
+                "segments": len(segments), **gstats, **stats},
          t(args.lang, "ocr_done_msg", out=args.out, n=len(segments),
            calls=stats["ocr_calls"], frames=stats["total_frames"],
            skip=f"{stats['skip_ratio']:.0%}", workers=stats["workers"],
@@ -277,6 +285,7 @@ def cmd_oneclick(args):
                frames=stats["total_frames"],
                skip=f"{stats['skip_ratio']:.0%}")]
     zh_path = prefix + ".zh.txt"
+    gstats: dict = {}
     if os.path.exists(zh_path):
         with open(zh_path, encoding="utf-8") as f:
             texts = f.read().splitlines()
@@ -292,26 +301,40 @@ def cmd_oneclick(args):
         human.append(t(args.lang, "zh_done", path=prefix + ".zh.user.js"))
     else:
         todo = prefix + ".todo.txt"
-        with open(todo, "w", encoding="utf-8") as f:
-            f.write(t(args.lang, "todo_header",
-                      name=os.path.basename(zh_path)))
-            for i, s in enumerate(segments):
-                f.write(f"{i}\t{s.start:.1f}-{s.end:.1f}\t{s.text}\n")
+        gstats = glossary_mod.write_todo(
+            segments, todo, os.path.basename(zh_path), lang=args.lang,
+            tm_path=args.tm,
+            draft_path=prefix + ".zh.draft.txt")
         outputs.append(todo)
         human.append(t(args.lang, "todo_pending", path=todo))
+        human.append(t(args.lang, "todo_glossary",
+                       n=gstats["glossary_applied"],
+                       lines=gstats["glossary_lines"]))
     human.append(install_steps(args.lang))
     human.append(t(args.lang, "script_path",
                    path=os.path.abspath(prefix + ".ko.user.js")))
     emit(args, {"command": "oneclick", "video_id": vid,
                 "downloaded": downloaded, "segments": len(segments),
-                "outputs": [os.path.abspath(p) for p in outputs], **stats},
+                "outputs": [os.path.abspath(p) for p in outputs],
+                **gstats, **stats},
          "\n".join(human))
 
 
 # ------------------------------------------------------------------ verify
+
+def _check_leftover(args, texts, checks, problems):
+    left = glossary_mod.leftover_proper(texts)
+    checks["glossary_leftover"] = left
+    if left:
+        problems.append(t(args.lang, "verify_leftover_proper",
+                          terms=", ".join(
+                              f"{x['source']}→{x['target']}×{x['count']}"
+                              for x in left[:10])))
+
 def cmd_verify(args):
     checks: dict = {}
     problems: list[str] = []
+    tm_pairs: list[tuple[str, str]] = []
     if args.segments and args.texts:
         segments = load_segments(args.segments)
         with open(args.texts, encoding="utf-8") as f:
@@ -325,6 +348,8 @@ def cmd_verify(args):
         except AlignmentError as e:
             checks["alignment"] = "fail"
             problems.append(str(e))
+        _check_leftover(args, texts, checks, problems)
+        tm_pairs = [(seg.text, txt) for seg, txt in zip(segments, texts)]
     if args.ko_srt:
         with open(args.ko_srt, encoding="utf-8-sig") as f:
             ko = parse_srt(f.read())
@@ -340,6 +365,9 @@ def cmd_verify(args):
                 checks["segment_count"] = "ok"
                 checks["timestamp_drift_sec"] = max(
                     (abs(z[0] - k[0]) for z, k in zip(zh, ko)), default=0.0)
+            _check_leftover(args, [z[2] for z in zh], checks, problems)
+            if len(zh) == len(ko):
+                tm_pairs = [(k[2], z[2]) for k, z in zip(ko, zh)]
     if args.script:
         with open(args.script, encoding="utf-8") as f:
             src = f.read()
@@ -391,6 +419,12 @@ def cmd_verify(args):
         for p in problems:
             print(t(args.lang, "problem_prefix", msg=p), file=sys.stderr)
         sys.exit(1)
+    if tm_pairs and not args.no_tm:
+        try:  # verified pairs grow the translation memory
+            checks["tm_ingest"] = tm_mod.add_pairs(
+                tm_pairs, source=args.video_id or "", path=args.tm)
+        except OSError:
+            pass  # TM must never fail a passing verify
     emit(args, {"command": "verify", "checks": checks},
          "verify ok: " + ", ".join(f"{k}={v}" for k, v in checks.items()))
 
@@ -516,13 +550,21 @@ def cmd_player(args):
     else:
         fail(args, t(args.lang, "player_needs"), 2)
     try:
+        history = library_mod.load(library_mod.library_path_for(args.out))
         n = write_player(segments, texts, args.video_id,
                          args.title or args.video_id, args.out,
-                         allow_blank=True, check=check)
+                         allow_blank=True, check=check, history=history or None)
     except Exception as e:
         fail(args, t(args.lang, "player_failed", e=e), 2)
     result = {"command": "player", "path": os.path.abspath(args.out),
               "segments": n}
+    try:  # history layer: register into library.json beside the player
+        entry = library_mod.add(
+            library_mod.library_path_for(args.out), args.video_id,
+            args.title or args.video_id, n, args.out)
+        result["library"] = entry
+    except OSError:
+        pass  # history must never block delivering the player page
     if args.serve:
         # Chain straight into serve: agent delivers a localhost link,
         # user never double-clicks into error 153.
@@ -540,6 +582,86 @@ def cmd_player(args):
         return
     emit(args, result,
          t(args.lang, "player_done", n=n, path=args.out))
+
+
+# ----------------------------------------------------------------- library
+def cmd_library(args):
+    path = args.library or os.path.join("work", library_mod.FILENAME)
+    if args.action == "list":
+        items = library_mod.load(path)
+        human = "\n".join(
+            f"{it.get('date','')}  {it.get('title','')}  "
+            f"({it.get('segments','?')} 段)  {it.get('path','')}"
+            for it in items) or t(args.lang, "library_empty")
+        emit(args, {"command": "library", "action": "list",
+                    "path": os.path.abspath(path), "items": items}, human)
+    elif args.action == "add":
+        if not args.video_id or not args.player:
+            fail(args, t(args.lang, "library_add_needs"), 2)
+        lib = args.library or library_mod.library_path_for(args.player)
+        entry = library_mod.add(lib, args.video_id,
+                                args.title or args.video_id,
+                                args.segments or 0, args.player)
+        emit(args, {"command": "library", "action": "add",
+                    "path": os.path.abspath(lib), "entry": entry},
+             t(args.lang, "library_added", title=entry["title"]))
+    elif args.action == "remove":
+        if not args.key:
+            fail(args, t(args.lang, "library_remove_needs"), 2)
+        ok = library_mod.remove(path, args.key)
+        emit(args, {"command": "library", "action": "remove",
+                    "path": os.path.abspath(path), "removed": ok},
+             t(args.lang, "library_removed" if ok else "library_not_found",
+               key=args.key))
+
+
+# ---------------------------------------------------------------------- tm
+def cmd_tm(args):
+    if args.action == "list":
+        entries = sorted(tm_mod.load(args.tm).values(),
+                         key=lambda e: e.get("date", ""), reverse=True)
+        human = "\n".join(
+            f"{e.get('date','')}  {e['ko']} → {e['zh']}"
+            f"  ({e.get('source','')}, ×{e.get('count',1)})"
+            for e in entries[:50]) or t(args.lang, "tm_empty")
+        emit(args, {"command": "tm", "action": "list",
+                    "path": os.path.abspath(args.tm),
+                    "entries": entries}, human)
+    elif args.action == "search":
+        hits = tm_mod.search(args.term or "", path=args.tm)
+        emit(args, {"command": "tm", "action": "search",
+                    "term": args.term, "hits": hits},
+             "\n".join(f"{h['ko']} → {h['zh']}" for h in hits)
+             or t(args.lang, "glossary_no_hits", term=args.term))
+    elif args.action == "stats":
+        st = tm_mod.stats(args.tm)
+        emit(args, {"command": "tm", "action": "stats", **st},
+             t(args.lang, "tm_stats_msg", entries=st["entries"],
+               sources=", ".join(f"{k}:{v}"
+                                 for k, v in st["sources"].items())
+               or "-", uses=st["total_uses"]))
+    elif args.action == "ingest":
+        if args.segments and args.texts:
+            segments = load_segments(args.segments)
+            with open(args.texts, encoding="utf-8") as f:
+                texts = f.read().splitlines()
+            pairs = [(seg.text, txt)
+                     for seg, txt in zip(segments, texts)]
+        elif args.ko_srt and args.zh_srt:
+            with open(args.ko_srt, encoding="utf-8-sig") as f:
+                ko = parse_srt(f.read())
+            with open(args.zh_srt, encoding="utf-8-sig") as f:
+                zh = parse_srt(f.read())
+            if len(zh) != len(ko):
+                fail(args, t(args.lang, "verify_count_mismatch",
+                             zh=len(zh), ko=len(ko)), 2)
+            pairs = [(k[2], z[2]) for k, z in zip(ko, zh)]
+        else:
+            fail(args, t(args.lang, "tm_ingest_needs"), 2)
+        result = tm_mod.add_pairs(pairs, source=args.source or "",
+                                  path=args.tm)
+        emit(args, {"command": "tm", "action": "ingest", **result},
+             t(args.lang, "tm_ingested_msg", **result))
 
 
 # ------------------------------------------------------------------- serve
@@ -596,6 +718,8 @@ def build_parser(lang: str = "zh") -> argparse.ArgumentParser:
     p.add_argument("--no-trigger", action="store_true",
                    help=t(lang, "help_no_trigger"))
     p.add_argument("--strips", default=None, help=t(lang, "help_strips"))
+    p.add_argument("--tm", default=tm_mod.DEFAULT_PATH,
+                   help=t(lang, "help_tm_path"))
     p.set_defaults(fn=cmd_ocr)
 
     p = sub.add_parser("srt", parents=[common], help=t(lang, "help_srt"))
@@ -634,6 +758,8 @@ def build_parser(lang: str = "zh") -> argparse.ArgumentParser:
     p.add_argument("--no-check-certificates", action="store_true",
                    help=t(lang, "help_no_check_cert"))
     p.add_argument("--strips", default=None, help=t(lang, "help_strips"))
+    p.add_argument("--tm", default=tm_mod.DEFAULT_PATH,
+                   help=t(lang, "help_tm_path"))
     p.set_defaults(fn=cmd_oneclick)
 
     p = sub.add_parser("verify", parents=[common],
@@ -645,6 +771,10 @@ def build_parser(lang: str = "zh") -> argparse.ArgumentParser:
     p.add_argument("--script", default=None, help=t(lang, "help_script_path"))
     p.add_argument("--player", default=None)
     p.add_argument("--allow-blank", action="store_true")
+    p.add_argument("--tm", default=tm_mod.DEFAULT_PATH,
+                   help=t(lang, "help_tm_path"))
+    p.add_argument("--no-tm", action="store_true", help=t(lang, "help_no_tm"))
+    p.add_argument("--video-id", default=None, help=t(lang, "help_tm_source"))
     p.set_defaults(fn=cmd_verify)
 
     p = sub.add_parser("doctor", parents=[common],
@@ -694,6 +824,31 @@ def build_parser(lang: str = "zh") -> argparse.ArgumentParser:
     p.add_argument("--port", type=int, default=8000)
     p.add_argument("--open", action="store_true", help=t(lang, "help_open_flag"))
     p.set_defaults(fn=cmd_player)
+
+    p = sub.add_parser("library", parents=[common],
+                       help=t(lang, "help_library"))
+    p.add_argument("action", choices=["list", "add", "remove"])
+    p.add_argument("key", nargs="?", default=None,
+                   help=t(lang, "help_library_key"))
+    p.add_argument("--library", default=None,
+                   help=t(lang, "help_library_path"))
+    p.add_argument("--video-id", default=None)
+    p.add_argument("--title", default=None)
+    p.add_argument("--segments", type=int, default=None)
+    p.add_argument("--player", default=None, help=t(lang, "help_out_html"))
+    p.set_defaults(fn=cmd_library)
+
+    p = sub.add_parser("tm", parents=[common], help=t(lang, "help_tm"))
+    p.add_argument("action", choices=["list", "search", "stats", "ingest"])
+    p.add_argument("term", nargs="?", default=None, help=t(lang, "help_term"))
+    p.add_argument("--tm", default=tm_mod.DEFAULT_PATH,
+                   help=t(lang, "help_tm_path"))
+    p.add_argument("--segments", default=None)
+    p.add_argument("--texts", default=None, help=t(lang, "help_texts"))
+    p.add_argument("--ko-srt", default=None)
+    p.add_argument("--zh-srt", default=None)
+    p.add_argument("--source", default=None, help=t(lang, "help_tm_source"))
+    p.set_defaults(fn=cmd_tm)
 
     p = sub.add_parser("serve", parents=[common], help=t(lang, "help_serve"))
     p.add_argument("file", help=t(lang, "help_serve_file"))

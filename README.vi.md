@@ -62,11 +62,13 @@ Model OCR (khoảng 13 MB) lần chạy đầu tự tải về, sau đó chạy 
 
 | Đường | Cách làm |
 |---|---|
-| **A. Gemini dịch SRT** (mượt nhất) | Dán nguyên file `.ko.srt` cho Gemini, giữ nguyên số thứ tự và mốc thời gian, chỉ dịch chữ; tên tuyển thủ tra bằng `cli.py glossary search`. Dịch xong dùng `cli.py mount --ko-srt --zh-srt` nhập vào để ra script tiếng Trung, số đoạn lệch là nó chặn lại và báo lệch mấy đoạn |
+| **A. Gemini dịch SRT** (mượt nhất) | Dán file `.todo.txt` từ oneclick cho Gemini (tên riêng đã tự áp dụng từ bảng thuật ngữ, khỏi tra), giữ số thứ tự và mốc thời gian, chỉ dịch phần tiếng Hàn còn lại. Dịch xong dùng `cli.py mount --ko-srt --zh-srt` nhập vào để ra script tiếng Trung, số đoạn lệch là nó chặn lại và báo lệch mấy đoạn |
 | **B. File dịch** | Viết bản dịch mỗi đoạn một dòng vào `.zh.txt`, chạy lại oneclick; kiểm tra căn chỉnh sẽ chặn lệch toàn cục |
 | **C. Dịch nội bộ trên Mac** | SubTranslate trong `mac/` (Apple Translation), chưa kiểm chứng |
 
-Bảng thuật ngữ nằm ở `glossary/`: tên tướng Liên Minh Huyền Thoại, biệt danh và tên thật tuyển thủ LCK, từ ngữ tiếng Hàn hằng ngày. Dùng `cli.py glossary list|search|apply` để tra và áp dụng, tên mới không bị dịch lệch.
+Bảng thuật ngữ nằm ở `glossary/` (767 mục): tên tướng, biệt danh và tên thật tuyển thủ LCK, từ tiếng Hàn hằng ngày. CLI tự áp dụng tên riêng khi tạo `.todo.txt`, dịch không cần tra từng từ; `verify` kiểm tra chỗ sót. `GEMINI.md` ở thư mục gốc giúp Gemini tự đọc quy tắc và bảng tên thường gặp.
+
+Bộ nhớ dịch nằm ở `work/tm.json`: các cặp đoạn Hàn→Trung đã verify đạt tự ghi vào; file `.todo.txt` lần sau điền sẵn đoạn trúng hẳn, đánh dấu `[TM]` (không dịch lại, `.zh.draft.txt` đã điền sẵn) và kèm bản dịch tham khảo `[TM~%]` cho câu gần giống. Thống kê trúng ở đầu file; quản lý bằng `cli.py tm list|search|stats|ingest`.
 
 ## Cách hoạt động
 
@@ -79,6 +81,8 @@ Link YouTube
   → dịch (kiểm tra căn chỉnh gác cổng)
   → script Tampermonkey / SRT / ASS / trang phát
 ```
+
+Kiểm thử tự động: 46 bài đều đạt; bảng thuật ngữ: 767 mục.
 
 Đo thực tế (180 giây đầu của video mẫu, CPU máy thường): tổng thời gian khoảng 177 giây, cơ chế kích hoạt OCR bỏ qua 34% khung hình; độ giống nhau của chữ theo đoạn giữa 480p và 720p là 0.92, kênh phụ đề nhỏ thì chuyển 720p.
 
@@ -93,7 +97,7 @@ So sánh tốc độ tải (2026-12-24, cùng một video 25 phút, ≤480p/30fp
 
 Tỷ lệ thành công như nhau, chênh lệch tốc độ trong sai số dao động mạng — không phân thắng bại; thất bại chủ yếu do YouTube trả 403 từng lúc. Vì vậy v2 thêm chuỗi dự phòng để biến tỷ lệ thành công của một cách thành của cả chuỗi.
 
-Mọi bước gom trong một CLI duy nhất (`doctor` / `setup` / `calibrate` / `download` / `ocr` / `srt` / `glossary` / `mount` / `player` / `serve` / `oneclick` / `verify`), lệnh nào cũng hỗ trợ `--json`, thành công exit 0, thất bại nói rõ lý do. Bước thủ công duy nhất là cài Tampermonkey (thao tác trình duyệt) và chính việc dịch.
+Mọi bước gom trong một CLI duy nhất (`doctor` / `setup` / `calibrate` / `download` / `ocr` / `srt` / `glossary` / `mount` / `player` / `serve` / `oneclick` / `verify` / `tm` / `library`), lệnh nào cũng hỗ trợ `--json`, thành công exit 0, thất bại nói rõ lý do. Bước thủ công duy nhất là cài Tampermonkey (thao tác trình duyệt) và chính việc dịch.
 
 ## Cấu trúc dự án
 
@@ -110,6 +114,10 @@ github-intro.webp        hoạt hình giới thiệu WebP (bản ở đầu tran
 github-intro-scenes.json bản gốc lời thoại hoạt hình giới thiệu (sửa lời ở đây)
 index.html   trang phát mẫu (video giữ chỗ + phụ đề mẫu, để xem giao diện; video thật dùng cli.py player sinh)
 ```
+
+## Thư viện lịch sử
+
+Mỗi trang phát tạo bằng `cli.py player` sẽ tự ghi vào `library.json` cùng thư mục với trang phát (video, tiêu đề, ngày, số đoạn, ảnh bìa). Hàng "歷史作品" (Lịch sử) ở trên cùng của trình phát liệt kê các trang đã làm; bấm một mục để chuyển qua, trang hiện tại được đánh dấu. Phụ đề nhập trong trình duyệt và cài đặt trình phát (chế độ hiển thị, phông chữ, độ sáng phụ đề, cỡ chữ, xem tập trung) được lưu trong IndexedDB của trình duyệt, giữ nguyên khi tải lại và mở lại trình duyệt. Quản lý thủ công: `cli.py library list|add|remove`. File lịch sử hỏng hoặc không có thì bảng hiện trạng thái trống, không ảnh hưởng phát.
 
 ## Hạn chế đã biết
 

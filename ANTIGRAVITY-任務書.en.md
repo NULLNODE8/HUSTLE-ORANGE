@@ -43,9 +43,9 @@ Run in order, verifying each step before the next:
    .venv/bin/python app/cli.py oneclick <video-link> --json
    Downloads 480p/30fps video only → extracts frames from the dual subtitle bands (2fps) → local OCR
    → merges time ranges → Korean .user.js + Korean .srt (under work/oneclick/)
-2. Before translating, look up the glossaries through the CLI (four tables: heroes / player nicknames / player real names / Korean terms — no need to open the CSVs by hand):
-   .venv/bin/python app/cli.py glossary list --json
-   .venv/bin/python app/cli.py glossary search <Korean-term> --json
+2. No glossary lookup before translating: the .todo.txt from oneclick
+   already has proper nouns applied (see translation rules below);
+   translate the remaining Korean in each line.
    Translate the whole Korean SRT into Traditional Chinese and write it back as an SRT in the same format:
    - Keep the timestamps and numbering exactly as they are; translate only the text, one segment to one segment
    - Replace player nicknames with their English IDs, heroes with their Chinese names, and keep team names in English
@@ -61,6 +61,22 @@ Run in order, verifying each step before the next:
    (runs in the background; give the user the url it returns; if a player page already exists, use cli.py serve <file>)
    Do not tell the user to double-click the file: file:// is blocked by YouTube (error 153,
    black screen); the guide card on the player page is only a fallback.
+
+Translation rules + frequent proper nouns (no glossary lookup):
+- The full glossary (767 entries) is already applied by the CLI when it
+  writes .todo.txt (player nicknames→English IDs, real names→Chinese,
+  heroes→Chinese, team names). Do not run glossary search per term and
+  do not open the CSVs by hand.
+- Translation memory (TM): the .todo.txt header shows hit stats;
+  segments marked [TM] are prefilled — copy as-is, do not retranslate;
+  [TM~%] lines carry a similar-sentence reference to adapt.
+  .zh.draft.txt comes prefilled with hits; fill the blanks and rename
+  to .zh.txt. A passing verify auto-ingests into work/tm.json.
+- Translate the remaining Korean in each .todo.txt line; keep applied
+  IDs/names as-is; text after || is the Korean original, reference only.
+- The table below is only a frequent-term reference (59 entries);
+  verify checks for unapplied proper nouns — fix only what it reports.
+기인→Kiin · 캐니언→Canyon · 제카→Zeka · 구마유시→Gumayusi · 라이프→Life · 커리어→Career · 김기인→金基仁 (Kiin) · 김건부→金建敷 (Canyon) · 김건우→金建宇 (Zeka) · 이민형→李珉炯 (Gumayusi) · 김정민→金正敏 (Life) · 오형석→Career · 페이커→Faker · 쵸비→Chovy · 룰러→Ruler · 오너→Oner · 도란→Doran · 페이즈→Peyz · 케리아→Keria · 이상혁→李相赫 (Faker) · 정지훈→鄭志勳 (Chovy) · 박재혁→朴載赫 (Ruler) · 문현준→文炫竣 (Oner) · 최현준→崔玄準 (Doran) · 김수환→金修奐 (Peyz) · 류민석→柳岷析 (Keria) · 한화생명→Hanwha Life (HLE) · 월즈→世界賽 · 우승→冠軍 · 결승→決賽 · 선수→選手 · 감독→教練 · 코치→教練 · 팀→隊伍 · 경기→比賽 · 세트→局/組 · 탑→上路 · 정글→打野 · 미드→中路 · 원딜→AD · 서폿→輔助 · 한타→團戰 · 바론→巴龍 · 전령→先鋒 · 포탑→防禦塔 · 점멸→閃現 · 궁→大絕 · 킬→擊殺 · 데스→死亡 · 어시→助攻 · 솔킬→單殺 · 로밍→遊走 · 시야→視野 · 와드→眼 · 밴픽→BP · 승률→勝率 · 팬→粉絲 · 응원→應援 · 해설→解說
 
 Red lines:
 - Do not upload the video to any website; OCR runs locally

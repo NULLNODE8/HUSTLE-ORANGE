@@ -36,10 +36,8 @@ oneclick/verify，每支加 --json 讀結果、看 exit code，非 0 就停下�
    .venv/bin/python app/cli.py oneclick <影片連結> --json
    下載 480p/30fps 純影像 → 雙字幕帶抽幀（2fps）→ 本機 OCR
    → 合併時間段 → 韓文 .user.js＋韓文 .srt（work/oneclick/ 下）
-2. 翻譯前先用 CLI 查詞彙庫（英雄／選手暱稱／選手本名／韓國用語
-   四表，不用手開 CSV）：
-   .venv/bin/python app/cli.py glossary list --json
-   .venv/bin/python app/cli.py glossary search <韓文詞> --json
+2. 翻譯不用查詞彙庫：oneclick 產出的 .todo.txt 已自動套用專名
+   （見下方翻譯規則），直接翻每段剩下的韓文。
    把韓文 SRT 整批翻譯成繁體中文，寫回同格式 SRT：
    - 時間軸和序號原樣保留，只翻文字，一段對一段
    - 選手暱稱換英文 ID，英雄換中文名，隊名保留英文
@@ -56,6 +54,20 @@ oneclick/verify，每支加 --json 讀結果、看 exit code，非 0 就停下�
    （背景常駐，讀它回傳的 url 給使用者；已有播放頁就 cli.py serve <檔>）
    不要叫使用者直接雙擊開檔，file:// 會被 YouTube 擋（錯誤 153，
    黑畫面）；播放頁的引導卡只是備援。
+
+翻譯規則＋高頻專名表（不用查詞彙庫）：
+- 完整詞庫（767 條）已由 CLI 在產出 .todo.txt 時自動套用專名
+  （選手暱稱→英文 ID、本名→中文名、英雄→中文名、隊名），
+  翻譯時不要逐詞跑 glossary search，也不要手開 CSV。
+- 翻譯記憶 TM：.todo.txt 檔頭有命中統計；標 [TM] 的段已填好譯文，
+  直接抄進譯文檔、不要重翻；附 [TM~%] 的是相似句參考譯文，參考改寫。
+  .zh.draft.txt 已預填命中段，補完空白段改名 .zh.txt 即可。
+  verify 通過會自動入庫（work/tm.json），下支同頻道影片命中更多。
+- 直接翻 .todo.txt 每段剩下的韓文；已套用的 ID／中文名原樣保留；
+  行尾 || 後是韓文原文，僅供對照、不要翻進去。
+- 下表只是高頻對照（59 條），遇到表外專名照已套用結果走；
+  verify 會檢查譯文有沒有漏套專名，報錯再修那幾處就好。
+기인→Kiin · 캐니언→Canyon · 제카→Zeka · 구마유시→Gumayusi · 라이프→Life · 커리어→Career · 김기인→金基仁 (Kiin) · 김건부→金建敷 (Canyon) · 김건우→金建宇 (Zeka) · 이민형→李珉炯 (Gumayusi) · 김정민→金正敏 (Life) · 오형석→Career · 페이커→Faker · 쵸비→Chovy · 룰러→Ruler · 오너→Oner · 도란→Doran · 페이즈→Peyz · 케리아→Keria · 이상혁→李相赫 (Faker) · 정지훈→鄭志勳 (Chovy) · 박재혁→朴載赫 (Ruler) · 문현준→文炫竣 (Oner) · 최현준→崔玄準 (Doran) · 김수환→金修奐 (Peyz) · 류민석→柳岷析 (Keria) · 한화생명→Hanwha Life (HLE) · 월즈→世界賽 · 우승→冠軍 · 결승→決賽 · 선수→選手 · 감독→教練 · 코치→教練 · 팀→隊伍 · 경기→比賽 · 세트→局/組 · 탑→上路 · 정글→打野 · 미드→中路 · 원딜→AD · 서폿→輔助 · 한타→團戰 · 바론→巴龍 · 전령→先鋒 · 포탑→防禦塔 · 점멸→閃現 · 궁→大絕 · 킬→擊殺 · 데스→死亡 · 어시→助攻 · 솔킬→單殺 · 로밍→遊走 · 시야→視野 · 와드→眼 · 밴픽→BP · 승률→勝率 · 팬→粉絲 · 응원→應援 · 해설→解說
 
 紅線：
 - 不上傳影片到任何網站，OCR 在本機跑

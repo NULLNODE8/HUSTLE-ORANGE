@@ -23,6 +23,7 @@ from core import write_ass, write_srt  # noqa: E402
 from download import download  # noqa: E402
 from mount import AlignmentError, validate_alignment, write_userscript  # noqa: E402
 from pipeline import run, save_segments  # noqa: E402
+import glossary as glossary_mod  # noqa: E402
 
 
 def video_id_from_url(url: str) -> str:
@@ -91,13 +92,11 @@ def main():
               f"{prefix}.zh.ass")
     else:
         todo = prefix + ".todo.txt"
-        with open(todo, "w", encoding="utf-8") as f:
-            f.write("# 待翻譯：把每段韓文翻成中文，一段一行寫進 "
-                    f"{os.path.basename(zh_path)}（空行要保留），"
-                    "再重跑 oneclick 就會產中文版。\n")
-            for i, s in enumerate(segments):
-                f.write(f"{i}\t{s.start:.1f}-{s.end:.1f}\t{s.text}\n")
-        print(f"尚無翻譯檔，待翻清單：{todo}（韓文版已可直接用）")
+        g = glossary_mod.write_todo(segments, todo,
+                                    os.path.basename(zh_path))
+        print(f"尚無翻譯檔，待翻清單：{todo}（韓文版已可直接用；"
+              f"專名已自動套用 {g['glossary_applied']} 處，"
+              "翻譯不用查詞彙庫）")
 
     print(INSTALL_STEPS)
     print(f"腳本路徑：{os.path.abspath(prefix + '.ko.user.js')}")

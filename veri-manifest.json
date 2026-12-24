@@ -1,1 +1,39 @@
-{"canvas":"veri-canvas.html","project":"hustle-orange-v2","veri":{"nodes":["node:hustle-innertube-downloader","node:hustle-ocr-pipeline","node:hustle-strip-calibrate","node:hustle-translation-align","node:hustle-local-serve","node:hustle-intro-scenes"],"query":"node veri.mjs list hustle-orange / node veri.mjs get <uid>","refs":[{"grade":"A","note":"player page, already registered; v2 references only","registry":"NEBULA","uid":"fx:subtitle-editorial-player"}],"registry":"veri-skeleton-core (hustle-orange-nodes.mjs)","status":"candidate grade B, not in default, capacity E4"}}
+{
+ "canvas": "veri-canvas.html",
+ "project": "hustle-orange-v2",
+ "veri": {
+  "nodes": [
+   "node:hustle-innertube-downloader",
+   "node:hustle-ocr-pipeline",
+   "node:hustle-strip-calibrate",
+   "node:hustle-translation-align",
+   "node:hustle-local-serve",
+   "node:hustle-intro-scenes",
+   "node:hustle-history-library",
+   "node:hustle-translation-memory",
+   "node:hustle-player-archive-shelf",
+   "node:hustle-player-masthead",
+   "node:hustle-player-stage",
+   "node:hustle-player-subtitle-bar",
+   "node:hustle-player-control-bar",
+   "node:hustle-player-transcript"
+  ],
+  "query": "node veri.mjs list hustle-orange / node veri.mjs get <uid>",
+  "refs": [
+   {
+    "grade": "A",
+    "note": "player latest 2026-12-24 supplied, decoupled app/player_template/ + 6 BLOCK candidate, fx A",
+    "registry": "NEBULA",
+    "uid": "fx:subtitle-editorial-player"
+   }
+  ],
+  "registry": "veri-skeleton-core (hustle-orange-nodes.mjs)",
+  "status": "candidate grade B, not in default, capacity E4"
+ },
+ "m31": {
+  "skeleton": "hustle-player",
+  "project": "m31/project.json",
+  "compiled": "m31/player-m31.html",
+  "note": "candidate branch composes media/list/nav/button; editor size budget -1043 bytes pre-existing margin"
+ }
+}
