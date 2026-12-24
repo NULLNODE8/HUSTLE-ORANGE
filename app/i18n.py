@@ -147,9 +147,9 @@ MESSAGES: dict[str, dict[str, str]] = {
         "vi": "đường dẫn file .user.js",
     },
     "help_doctor": {
-        "zh": "檢查環境（python/.venv/ffmpeg/yt-dlp/套件）",
-        "en": "check the environment (python/.venv/ffmpeg/yt-dlp/packages)",
-        "vi": "kiểm tra môi trường (python/.venv/ffmpeg/yt-dlp/gói thư viện)",
+        "zh": "檢查環境（python/.venv/ffmpeg/套件）",
+        "en": "check the environment (python/.venv/ffmpeg/packages)",
+        "vi": "kiểm tra môi trường (python/.venv/ffmpeg/gói thư viện)",
     },
     "help_root": {
         "zh": "專案根目錄（預設自動偵測）",
@@ -425,9 +425,9 @@ MESSAGES: dict[str, dict[str, str]] = {
         "vi": "máy chủ tại máy đã chạy, mở link này xem trang phát: {url}\n(Ctrl+C để dừng; chỉ gắn 127.0.0.1, chỉ phục vụ thư mục chứa trang phát)",
     },
     "downloaded_msg": {
-        "zh": "downloaded {path} ({mb} MB, <={height}p, prefer fps<=30, no audio)",
-        "en": "downloaded {path} ({mb} MB, <={height}p, prefer fps<=30, no audio)",
-        "vi": "đã tải {path} ({mb} MB, <={height}p, ưu tiên fps<=30, không tiếng)",
+        "zh": "downloaded {path} ({mb} MB, <={height}p, prefer fps<=30, no audio, method={method})",
+        "en": "downloaded {path} ({mb} MB, <={height}p, prefer fps<=30, no audio, method={method})",
+        "vi": "đã tải {path} ({mb} MB, <={height}p, ưu tiên fps<=30, không tiếng, method={method})",
     },
     "ocr_done_msg": {
         "zh": "wrote {out}.segments.json ({n} segments); OCR {calls}/{frames} frames (skipped {skip}), workers={workers}, extract {extract}s, OCR {ocr}s, total {total}s",
@@ -440,9 +440,9 @@ MESSAGES: dict[str, dict[str, str]] = {
         "vi": "đã ghi {paths} ({n} đoạn)",
     },
     "mounted_msg": {
-        "zh": "mounted ({lang}): {paths} ({n} segments)",
-        "en": "mounted ({lang}): {paths} ({n} segments)",
-        "vi": "đã gắn ({lang}): {paths} ({n} đoạn)",
+        "zh": "mounted ({sub_lang}): {paths} ({n} segments)",
+        "en": "mounted ({sub_lang}): {paths} ({n} segments)",
+        "vi": "đã gắn ({sub_lang}): {paths} ({n} đoạn)",
     },
     # ---------------------------------------------------------- doctor
     "fix_python": {
@@ -463,13 +463,6 @@ MESSAGES: dict[str, dict[str, str]] = {
         "zh": "跑 cli.py setup（沒系統 ffmpeg 會用 imageio-ffmpeg 內附的）",
         "en": "run cli.py setup (falls back to the imageio-ffmpeg bundled binary)",
         "vi": "chạy cli.py setup (không có ffmpeg hệ thống thì dùng bản đi kèm imageio-ffmpeg)",
-    },
-    "ytdlp_missing": {"zh": "找不到 yt-dlp", "en": "yt-dlp not found",
-                      "vi": "không tìm thấy yt-dlp"},
-    "fix_ytdlp": {
-        "zh": "跑 cli.py setup（requirements.txt 含 yt-dlp）",
-        "en": "run cli.py setup (requirements.txt includes yt-dlp)",
-        "vi": "chạy cli.py setup (requirements.txt có sẵn yt-dlp)",
     },
     "pkg_not_yet": {"zh": ".venv 不存在，還沒裝",
                     "en": ".venv does not exist, not installed yet",
@@ -513,6 +506,36 @@ MESSAGES: dict[str, dict[str, str]] = {
         "zh": "imageio-ffmpeg 內附 ffmpeg 連結進 .venv/bin/ffmpeg",
         "en": "linked the imageio-ffmpeg bundled ffmpeg into .venv/bin/ffmpeg",
         "vi": "đã liên kết ffmpeg đi kèm imageio-ffmpeg vào .venv/bin/ffmpeg",
+    },
+    "ytdlp_found": {
+        "zh": "已安裝（{path}），主線下載失敗時自動改用",
+        "en": "installed ({path}); used automatically if the mainline download fails",
+        "vi": "đã cài ({path}); tự dùng khi tải chính thất bại",
+    },
+    "ytdlp_missing_optional": {
+        "zh": "未安裝（可選備案，不影響主線下載）",
+        "en": "not installed (optional fallback; mainline download unaffected)",
+        "vi": "chưa cài (phương án dự phòng tùy chọn; không ảnh hưởng tải chính)",
+    },
+    "fix_ytdlp_optional": {
+        "zh": "可選：自己裝 yt-dlp（pip install yt-dlp 或 brew install yt-dlp），主線失敗時自動改用；setup 不會幫裝",
+        "en": "optional: install yt-dlp yourself (pip install yt-dlp or brew install yt-dlp); used automatically if the mainline fails; setup will not install it",
+        "vi": "tùy chọn: tự cài yt-dlp (pip install yt-dlp hoặc brew install yt-dlp); tự dùng khi tải chính thất bại; setup không cài hộ",
+    },
+    "browser_found": {
+        "zh": "已找到系統瀏覽器（{path}），主線與 yt-dlp 都失敗時自動改用無頭瀏覽器攔串流",
+        "en": "system browser found ({path}); headless-browser stream interception is used automatically if mainline and yt-dlp both fail",
+        "vi": "đã thấy trình duyệt hệ thống ({path}); tự dùng trình duyệt headless chặn luồng khi tải chính và yt-dlp đều thất bại",
+    },
+    "browser_missing_optional": {
+        "zh": "找不到系統 Chrome/Chromium（可選備案不可用，不影響主線下載）",
+        "en": "no system Chrome/Chromium found (optional fallback unavailable; mainline download unaffected)",
+        "vi": "không thấy Chrome/Chromium hệ thống (dự phòng tùy chọn không dùng được; không ảnh hưởng tải chính)",
+    },
+    "fix_browser_optional": {
+        "zh": "可選：安裝 Chrome 或 Chromium（或設 HUSTLE_ORANGE_BROWSER 指到瀏覽器執行檔），主線與 yt-dlp 都失敗時自動改用",
+        "en": "optional: install Chrome or Chromium (or set HUSTLE_ORANGE_BROWSER to the browser executable); used automatically if mainline and yt-dlp both fail",
+        "vi": "tùy chọn: cài Chrome hoặc Chromium (hoặc đặt HUSTLE_ORANGE_BROWSER trỏ tới file trình duyệt); tự dùng khi tải chính và yt-dlp đều thất bại",
     },
     # ----------------------------------------------------------- serve
     "player_missing": {"zh": "播放頁檔案不存在：{path}",

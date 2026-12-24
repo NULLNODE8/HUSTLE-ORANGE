@@ -2,9 +2,10 @@
 
 Subcommands (every step of the workflow lives here; agents run these
 instead of hand-typing brew/venv/ffmpeg/http.server commands):
-  doctor    check python/.venv/ffmpeg/yt-dlp/OCR packages, say what to fix
+  doctor    check python/.venv/ffmpeg/OCR packages, say what to fix
   setup     auto-fix the environment (.venv, pip, imageio-ffmpeg fallback)
-  download  YouTube link -> 480p/30fps video-only file
+  download  YouTube link -> 480p/30fps video-only file (fallback chain:
+            innertube -> yt-dlp if installed -> headless browser)
   calibrate one frame + strip-box overlay for a new channel
   ocr       video -> subtitle segments.json (strip frames + local OCR)
   srt       segments.json -> SRT/ASS (Korean, or translated with --texts)
@@ -38,7 +39,7 @@ import doctor as doctor_mod  # noqa: E402
 import glossary as glossary_mod  # noqa: E402
 import serve as serve_mod  # noqa: E402
 from core import Segment, write_ass, write_srt  # noqa: E402
-from download import download  # noqa: E402
+from download import DownloadError, download, download_with_report  # noqa: E402
 from from_srt import parse_srt  # noqa: E402
 from mount import AlignmentError, validate_alignment, write_userscript  # noqa: E402
 from i18n import LANGS, normalize, t  # noqa: E402
@@ -52,9 +53,10 @@ def emit(args, result: dict, human: str):
         print(human)
 
 
-def fail(args, message: str, code: int = 1):
+def fail(args, message: str, code: int = 1, extra: dict | None = None):
     if getattr(args, "json", False):
-        print(json.dumps({"ok": False, "error": message}, ensure_ascii=False))
+        print(json.dumps({"ok": False, "error": message, **(extra or {})},
+                         ensure_ascii=False))
     print(t(getattr(args, "lang", "zh"), "error_prefix", msg=message),
           file=sys.stderr)
     sys.exit(code)
@@ -89,18 +91,32 @@ def install_steps(lang: str) -> str:
 
 
 # ---------------------------------------------------------------- download
-def cmd_download(args):
+def _download_or_fail(args, url, out, height, section=None):
+    """Run the download fallback chain; on failure exit with the
+    per-method attempts in --json. Returns the report dict."""
     try:
-        path = download(args.url, args.out, height=args.height,
-                        section=args.section,
-                        no_check_certificates=args.no_check_certificates)
+        return download_with_report(
+            url, out, height=height, section=section,
+            no_check_certificates=args.no_check_certificates)
+    except DownloadError as e:
+        fail(args, t(args.lang, "download_failed", e=e),
+             extra={"attempts": e.attempts})
     except Exception as e:
         fail(args, t(args.lang, "download_failed", e=e))
+
+
+def cmd_download(args):
+    report = _download_or_fail(args, args.url, args.out, args.height,
+                               section=args.section)
+    path = report["path"]
     size = os.path.getsize(path)
     emit(args, {"command": "download", "path": os.path.abspath(path),
-                "bytes": size, "height_cap": args.height, "fps_cap": 30},
+                "bytes": size, "height_cap": args.height, "fps_cap": 30,
+                "method": report["method"],
+                "attempts": report["attempts"]},
          t(args.lang, "downloaded_msg", path=path,
-           mb=f"{size/1e6:.1f}", height=args.height))
+           mb=f"{size/1e6:.1f}", height=args.height,
+           method=report["method"]))
 
 
 # --------------------------------------------------------------------- ocr
@@ -215,7 +231,7 @@ def cmd_mount(args):
     emit(args, {"command": "mount", "lang": lang,
                 "outputs": [os.path.abspath(p) for p in outputs],
                 "segments": len(segments), "timestamp_drift_sec": drift},
-         t(args.lang, "mounted_msg", lang=lang,
+         t(args.lang, "mounted_msg", sub_lang=lang,
            paths=", ".join(outputs), n=len(segments))
          + "\n" + install_steps(args.lang))
 
@@ -231,15 +247,16 @@ def cmd_oneclick(args):
     video = args.video
     downloaded = None
     if not video:
-        try:
-            video = download(args.url, prefix + ".mp4", height=args.height,
-                             no_check_certificates=args.no_check_certificates)
-        except Exception as e:
-            fail(args, t(args.lang, "download_failed", e=e))
+        report = _download_or_fail(args, args.url, prefix + ".mp4",
+                                   args.height)
+        video = report["path"]
         downloaded = {"path": os.path.abspath(video),
-                      "bytes": os.path.getsize(video)}
+                      "bytes": os.path.getsize(video),
+                      "method": report["method"],
+                      "attempts": report["attempts"]}
         progress_fn(args)(f"downloaded: {video} "
-                          f"({downloaded['bytes']/1e6:.1f} MB)")
+                          f"({downloaded['bytes']/1e6:.1f} MB, "
+                          f"method={report['method']})")
     stats: dict = {}
     try:
         segments = run(video, prefix + "-frames", duration=args.duration,
@@ -381,7 +398,8 @@ def cmd_verify(args):
 # ------------------------------------------------------------------ doctor
 def cmd_doctor(args):
     checks = doctor_mod.check(args.root, args.lang)
-    missing = [c["name"] for c in checks if not c["ok"]]
+    missing = [c["name"] for c in checks
+               if not c["ok"] and not c.get("optional")]
     if missing:
         if args.json:
             print(json.dumps({"ok": False, "command": "doctor",

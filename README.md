@@ -1,4 +1,4 @@
-<p align="center">**繁體中文** | [English](README.en.md) | [Tiếng Việt](README.vi.md)</p>
+<p align="center"><strong>繁體中文</strong> | <a href="README.en.md">English</a> | <a href="README.vi.md">Tiếng Việt</a></p>
 
 <p align="center">
   <img src="icon/hustle-orange-128.png" width="128" alt="趕橘 Hustle Orange">
@@ -19,6 +19,9 @@
 </p>
 
 ---
+
+> **v2**：下載器改為自寫 Innertube 模組（純標準庫）當主線，不依賴第三方下載工具；主線失敗時自動走備案鏈（見下「下載備案鏈」）。其餘功能與舊版相同。
+> 已接 VERI 白模型登記（candidate，`veri-manifest.json`＋`veri-canvas.html`；播放頁引用 `fx:subtitle-editorial-player`）。
 
 官方字幕還沒上、只有自動 CC 的時候，燒錄在畫面上的韓文字幕其實是剪輯寫好的原文——讀它，比讀自動辨識準。
 
@@ -72,7 +75,7 @@ OCR 模型（約 13 MB）第一次跑自動下載，之後離線可跑。Windows
 
 ```
 YouTube 連結
-  → yt-dlp 下載 480p 純影像（只抽 2fps，不需要音訊和 60fps）
+  → 自寫下載器下載 480p 純影像（只抽 2fps，不需要音訊和 60fps）
   → ffmpeg 每 0.5 秒抽一幀，裁兩條字幕帶（對話帶 / [括號說明] 帶）
   → 本機韓文 OCR（RapidOCR PP-OCRv5，只辨識不偵測；畫面沒變的幀跳過）
   → 相同文字合併成時間段（多幀投票洗掉誤讀）
@@ -81,6 +84,17 @@ YouTube 連結
 ```
 
 實測（範例影片前 180 秒，一般電腦 CPU）：總耗時約 177 秒，OCR 觸發跳過 34% 的幀；480p 與 720p 段落文字相似度 0.92，字幕小的頻道再切 720p。
+
+下載速度對照（2026-12-24，同一支 25 分鐘影片、≤480p/30fps 純影像、同一網路）：第一輪各成功跑次中位兩邊同為 82 秒（舊版 0.93 MB/s、v2 1.02 MB/s）；第二輪隨機交替各跑 5 次，成功跑次統計如下，失敗照實記錄不重跑：
+
+| 第二輪 | 成功率 | 中位耗時 | 平均耗時 | 中位速度 |
+|---|---|---|---|---|
+| 舊版 yt-dlp（76.0 MB AV1） | 3/5 | 51.3 秒 | 47.6 秒 | 1.48 MB/s |
+| v2 自寫下載器（83.5 MB VP9） | 3/5 | 46.8 秒 | 46.0 秒 | 1.79 MB/s |
+
+兩邊成功率相同、速度差距在網路波動誤差內，不分勝負；失敗多為 YouTube 間歇 403。v2 因此加備案鏈（主線失敗→yt-dlp 備案→headless browser 備案），把單案成功率換成整鏈成功率。
+
+下載備案鏈（主線偶發串流 HTTP 403，實測 5 跑成功 3，所以加備案）：① 自寫 Innertube 主線 → ② yt-dlp（只有機器上已裝才用，外部工具呼叫、不 import、不自動安裝、不在 requirements；格式條件同主線 ≤480p／fps≤30 優先／純影像／mp4）→ ③ 無頭瀏覽器＋ffmpeg（開 YouTube 頁攔播放器自己請求的 googlevideo 串流 URL，再下載並 remux 成 mp4；引擎用系統 Chromium/Chrome，控制層自寫 CDP，不依賴 Playwright/Puppeteer，系統沒裝瀏覽器時此備案不可用）。`doctor` 會顯示兩個備案有無，缺了不擋主線；成功時 `--json` 的 `method` 欄位講明用哪一案，全敗時錯誤與 `attempts` 逐案講失敗原因。
 
 全部步驟收在單一 CLI（`doctor` / `setup` / `calibrate` / `download` / `ocr` / `srt` / `glossary` / `mount` / `player` / `serve` / `oneclick` / `verify`），每支支援 `--json`，成功 exit 0、失敗講清楚原因。唯一手動步是 Tampermonkey 安裝（瀏覽器操作）與翻譯本身。
 
@@ -111,4 +125,4 @@ index.html   範例播放頁（佔位影片＋範例字幕，看介面用；真�
 
 ## 授權
 
-尚未定版。散布或商用前請先確認。
+MIT License，見 [LICENSE](LICENSE)。自由使用、修改、散布與商用，保留版權聲明即可。

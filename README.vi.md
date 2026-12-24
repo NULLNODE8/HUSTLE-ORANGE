@@ -1,4 +1,4 @@
-<p align="center">[繁體中文](README.md) | [English](README.en.md) | **Tiếng Việt**</p>
+<p align="center"><a href="README.md">繁體中文</a> | <a href="README.en.md">English</a> | <strong>Tiếng Việt</strong></p>
 
 <p align="center">
   <img src="icon/hustle-orange-128.png" width="128" alt="趕橘 Hustle Orange">
@@ -16,6 +16,9 @@
 </p>
 
 ---
+
+> **v2**: trình tải nay là mô-đun Innertube tự viết (chỉ dùng thư viện chuẩn) làm đường chính, không phụ thuộc công cụ tải bên thứ ba; đường chính thất bại thì tự đi chuỗi dự phòng (xem "Chuỗi dự phòng tải xuống" bên dưới). Phần còn lại giống v1.
+> Đã nối vào sổ đăng ký mô hình trắng VERI (candidate; xem `veri-manifest.json` và `veri-canvas.html`; trình phát tham chiếu `fx:subtitle-editorial-player`).
 
 Khi phụ đề chính thức chưa có, chỉ có CC tự động, thì phụ đề tiếng Hàn cháy cứng trên hình thật ra là bản gốc do người dựng video viết sẵn — đọc cái đó chuẩn hơn đọc nhận diện tự động nhiều.
 
@@ -69,7 +72,7 @@ Bảng thuật ngữ nằm ở `glossary/`: tên tướng Liên Minh Huyền Tho
 
 ```
 Link YouTube
-  → yt-dlp tải 480p chỉ hình (chỉ lấy mẫu 2fps, không cần âm thanh và 60fps)
+  → trình tải tự viết tải 480p chỉ hình (chỉ lấy mẫu 2fps, không cần âm thanh và 60fps)
   → ffmpeg mỗi 0.5 giây trích một khung hình, cắt hai dải phụ đề (dải hội thoại / dải [ghi chú trong ngoặc])
   → OCR tiếng Hàn trên máy (RapidOCR PP-OCRv5, chỉ nhận diện không dò tìm; khung hình không đổi thì bỏ qua)
   → chữ giống nhau gộp thành đoạn thời gian (bỏ phiếu nhiều khung hình để rửa lỗi đọc sai)
@@ -78,6 +81,17 @@ Link YouTube
 ```
 
 Đo thực tế (180 giây đầu của video mẫu, CPU máy thường): tổng thời gian khoảng 177 giây, cơ chế kích hoạt OCR bỏ qua 34% khung hình; độ giống nhau của chữ theo đoạn giữa 480p và 720p là 0.92, kênh phụ đề nhỏ thì chuyển 720p.
+
+Chuỗi dự phòng tải xuống (đường chính thỉnh thoảng bị HTTP 403 ở luồng — đo thực tế 5 lượt thành công 3 — nên mới thêm dự phòng): 1) Innertube tự viết (đường chính) → 2) yt-dlp (chỉ dùng khi máy đã cài sẵn; gọi như công cụ ngoài, không import, không tự cài, không nằm trong requirements; điều kiện định dạng như đường chính: ≤480p, ưu tiên fps≤30, chỉ hình, mp4) → 3) trình duyệt headless + ffmpeg (mở trang YouTube, chặn các URL luồng googlevideo mà chính trình phát yêu cầu, tải xuống rồi remux thành mp4; engine là Chromium/Chrome của hệ thống, lớp điều khiển là client CDP tự viết — không phụ thuộc Playwright/Puppeteer; máy không có trình duyệt thì dự phòng này không dùng được). `doctor` cho biết từng dự phòng có hay không; thiếu dự phòng không chặn đường chính. Thành công thì trường `method` trong `--json` nói rõ đã dùng cách nào; thất bại hết thì lỗi và `attempts` nêu lý do từng cách.
+
+So sánh tốc độ tải (2026-12-24, cùng một video 25 phút, ≤480p/30fps chỉ hình, cùng mạng): vòng 1 trung vị cả hai đều 82 giây (v1 0.93 MB/s, v2 1.02 MB/s); vòng 2 chạy 5 lượt xen kẽ ngẫu nhiên mỗi bên, thất bại ghi nguyên trạng:
+
+| Vòng 2 | Thành công | Trung vị | Trung bình | Tốc độ trung vị |
+|---|---|---|---|---|
+| v1 yt-dlp (76.0 MB AV1) | 3/5 | 51.3 giây | 47.6 giây | 1.48 MB/s |
+| v2 tự viết (83.5 MB VP9) | 3/5 | 46.8 giây | 46.0 giây | 1.79 MB/s |
+
+Tỷ lệ thành công như nhau, chênh lệch tốc độ trong sai số dao động mạng — không phân thắng bại; thất bại chủ yếu do YouTube trả 403 từng lúc. Vì vậy v2 thêm chuỗi dự phòng để biến tỷ lệ thành công của một cách thành của cả chuỗi.
 
 Mọi bước gom trong một CLI duy nhất (`doctor` / `setup` / `calibrate` / `download` / `ocr` / `srt` / `glossary` / `mount` / `player` / `serve` / `oneclick` / `verify`), lệnh nào cũng hỗ trợ `--json`, thành công exit 0, thất bại nói rõ lý do. Bước thủ công duy nhất là cài Tampermonkey (thao tác trình duyệt) và chính việc dịch.
 
@@ -108,4 +122,4 @@ index.html   trang phát mẫu (video giữ chỗ + phụ đề mẫu, để xem
 
 ## Giấy phép
 
-Chưa chốt bản cuối. Trước khi phát tán hoặc dùng thương mại xin xác nhận trước.
+Giấy phép MIT — xem [LICENSE](LICENSE). Tự do dùng, sửa, phát tán và dùng thương mại, chỉ cần giữ thông báo bản quyền.

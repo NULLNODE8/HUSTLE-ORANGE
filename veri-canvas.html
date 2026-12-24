@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8">
+<title>趕橘 v2 VERI 畫布</title>
+<style>body{font-family:system-ui,sans-serif;background:#FEF3E1;color:#23201E;margin:0;padding:32px}h1{font-size:28px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.card{background:#fff;border-radius:16px;padding:20px}.uid{font-family:ui-monospace,monospace;color:#B85A0E;font-size:13px}.tag{display:inline-block;background:rgba(232,147,65,.16);border-radius:999px;padding:2px 10px;font-size:12px}img{max-width:100%;border-radius:12px}a{color:#B85A0E}</style>
+<h1>🍊 趕橘 v2 × VERI</h1>
+<p>元件 candidate 登記（grade B、未判不進預設、容量 E4）。查詢：<code>node veri.mjs list hustle-orange</code></p>
+<div class="grid" id="g"></div>
+<h2>可播證明</h2>
+<p><a href="index.html">播放頁範例 index.html</a>（fx:subtitle-editorial-player，NEBULA A 級引用）</p>
+<img src="github-intro.webp" alt="趕橘介紹動畫">
+<script>
+const nodes=[
+["node:hustle-innertube-downloader","自寫 Innertube 下載器","≤480p 純影像，10MB Range 分段"],
+["node:hustle-ocr-pipeline","字幕帶 OCR 管線","2fps 抽幀、遮罩觸發、多幀投票"],
+["node:hustle-strip-calibrate","字幕帶校準","抽幀＋帶框 overlay"],
+["node:hustle-translation-align","翻譯對齊","段數相等擋錯位、詞彙庫 702 條"],
+["node:hustle-local-serve","本機播放頁伺服器","localhost 掛載防 153"],
+["node:hustle-intro-scenes","介紹動畫","三幕 24 秒 scenes 合約"],
+["fx:subtitle-editorial-player","播放頁 B 編輯直式","NEBULA A 級引用，不重複登記"]];
+document.getElementById('g').innerHTML=nodes.map(n=>
+'<div class="card"><div class="uid">'+n[0]+'</div><h3>'+n[1]+'</h3><p>'+n[2]+'</p><span class="tag">prepared stub</span></div>').join('');
+</script></html>

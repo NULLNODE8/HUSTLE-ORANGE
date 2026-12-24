@@ -28,7 +28,7 @@ Tampermonkey 用 Chrome／Edge，一樣要開「允許使用者指令碼」。
 
 ## 共同注意
 
-- Python 3.11+ 是唯一外部前提；ffmpeg／yt-dlp／OCR 套件由
+- Python 3.11+ 是唯一外部前提；ffmpeg／OCR 套件由
   `cli.py setup` 補齊，不在 zip 裡。
 - OCR 模型（約 13MB）第一次跑自動下載，需要網路；
   之後離線可跑。下載影片當然也要網路。

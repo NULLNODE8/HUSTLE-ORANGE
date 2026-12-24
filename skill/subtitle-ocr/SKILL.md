@@ -37,7 +37,7 @@ Windows 用 `.venv\Scripts\python app\cli.py ...`、`python3` 換 `py`。
    .venv/bin/python app/cli.py oneclick <YouTube連結> --json
    ```
 
-   下載 480p/30fps 純影像 → 雙字幕帶抽幀（2fps）→ 本機 OCR
+   下載 480p/30fps 純影像（備案鏈：Innertube 主線 → yt-dlp 已裝才用 → 無頭瀏覽器攔串流；`--json` 的 `method`/`attempts` 講明用哪案/各案失敗原因）→ 雙字幕帶抽幀（2fps）→ 本機 OCR
    → 合併時間段 → 韓文 `.user.js`＋韓文 `.srt`。
 
 3. 翻譯韓文 SRT 成繁中（先 `cli.py glossary list|search` 查詞彙，

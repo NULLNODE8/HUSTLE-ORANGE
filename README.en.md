@@ -1,4 +1,4 @@
-<p align="center">[繁體中文](README.md) | **English** | [Tiếng Việt](README.vi.md)</p>
+<p align="center"><a href="README.md">繁體中文</a> | <strong>English</strong> | <a href="README.vi.md">Tiếng Việt</a></p>
 
 <p align="center">
   <img src="icon/hustle-orange-128.png" width="128" alt="趕橘 Hustle Orange">
@@ -16,6 +16,9 @@
 </p>
 
 ---
+
+> **v2**: the downloader is now a self-written Innertube module (stdlib only) as the mainline, with no third-party downloader dependency; if the mainline fails it walks a fallback chain (see "Download fallback chain" below). Everything else matches v1.
+> Wired into the VERI white-model registry (candidate; see `veri-manifest.json` and `veri-canvas.html`; player references `fx:subtitle-editorial-player`).
 
 When official subtitles aren't up yet and only auto-CC exists, the Korean subtitles burned into the picture are actually the original text the editor wrote — reading those is more accurate than reading auto-recognition.
 
@@ -69,7 +72,7 @@ The glossary lives in `glossary/`: League of Legends champion names, LCK player 
 
 ```
 YouTube link
-  → yt-dlp downloads 480p video-only (samples only 2fps; no audio or 60fps needed)
+  → the built-in downloader fetches 480p video-only (samples only 2fps; no audio or 60fps needed)
   → ffmpeg extracts one frame every 0.5 seconds, crops two subtitle bands (dialogue band / [bracketed notes] band)
   → local Korean OCR (RapidOCR PP-OCRv5, recognition only, no detection; unchanged frames are skipped)
   → identical text merges into time segments (multi-frame voting washes out misreads)
@@ -78,6 +81,17 @@ YouTube link
 ```
 
 Measured (first 180 seconds of a sample video, ordinary desktop CPU): total time about 177 seconds, OCR trigger skipped 34% of frames; segment text similarity between 480p and 720p was 0.92 — switch to 720p for channels with small subtitles.
+
+Download speed comparison (2026-12-24, same 25-minute video, ≤480p/30fps video-only, same network): round 1 median was 82 s on both sides (v1 0.93 MB/s, v2 1.02 MB/s); round 2 ran 5 randomized interleaved runs each, failures recorded as-is:
+
+| Round 2 | Success | Median time | Mean time | Median speed |
+|---|---|---|---|---|
+| v1 yt-dlp (76.0 MB AV1) | 3/5 | 51.3 s | 47.6 s | 1.48 MB/s |
+| v2 self-written (83.5 MB VP9) | 3/5 | 46.8 s | 46.0 s | 1.79 MB/s |
+
+Same success rate, speed gap within network variance — no winner; failures were mostly intermittent YouTube 403s. v2 therefore adds a fallback chain (primary → yt-dlp → headless browser) to turn single-method success into chain success.
+
+Download fallback chain (the mainline occasionally gets stream HTTP 403 — 3 of 5 measured runs succeeded — hence the fallbacks): 1) self-written Innertube mainline → 2) yt-dlp (only if already installed on the machine; called as an external tool, never imported, never auto-installed, not in requirements; same format conditions: ≤480p, fps≤30 preferred, video-only, mp4) → 3) headless browser + ffmpeg (opens the YouTube page, intercepts the googlevideo stream URLs the player itself requests, downloads and remuxes to mp4; the engine is the system Chromium/Chrome, the control layer is a self-written CDP client — no Playwright/Puppeteer dependency; unavailable if no browser is installed). `doctor` reports whether each fallback is present; missing fallbacks never block the mainline. On success the `--json` `method` field says which method worked; on total failure the error and `attempts` give each method's reason.
 
 Every step lives in a single CLI (`doctor` / `setup` / `calibrate` / `download` / `ocr` / `srt` / `glossary` / `mount` / `player` / `serve` / `oneclick` / `verify`), each supporting `--json`, exit 0 on success, and a clear reason on failure. The only manual steps are installing Tampermonkey (a browser action) and the translation itself.
 
@@ -108,4 +122,4 @@ index.html   sample player page (placeholder video + sample subtitles, for viewi
 
 ## License
 
-Not finalized yet. Please check before redistributing or using commercially.
+MIT License — see [LICENSE](LICENSE). Use, modify, redistribute, and use commercially, as long as the copyright notice is kept.

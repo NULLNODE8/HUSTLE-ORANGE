@@ -2,11 +2,15 @@
 of hand-running brew/winget/venv/pip steps from the docs.
 
 ``cli.py doctor`` reports every requirement (python, .venv, ffmpeg,
-yt-dlp, OCR packages) with a fix hint. ``cli.py setup`` fixes what it can
-automatically: create .venv, pip install -r requirements.txt (+certifi),
-and when no system ffmpeg exists, install imageio-ffmpeg and link its
-bundled binary into .venv/bin/ffmpeg (the no-Homebrew workaround).
-What it cannot fix (no Python at all, no network) it says plainly.
+OCR packages) with a fix hint, plus the two optional download fallbacks
+(yt-dlp, system Chrome/Chromium for the headless-browser fallback):
+those are reported as ``optional`` and never block the mainline or
+setup. ``cli.py setup`` fixes what it can automatically: create .venv,
+pip install -r requirements.txt (+certifi), and when no system ffmpeg
+exists, install imageio-ffmpeg and link its bundled binary into
+.venv/bin/ffmpeg (the no-Homebrew workaround). What it cannot fix (no
+Python at all, no network) it says plainly. Setup never installs the
+optional fallbacks.
 
 Stdlib only: doctor/setup must work under the system python3 before
 .venv exists, so nothing here imports the heavy OCR stack.
@@ -18,6 +22,7 @@ import shutil
 import subprocess
 import sys
 
+from download import find_browser, find_ytdlp
 from i18n import t
 
 # import name -> pip package name (requirements.txt is the install source)
@@ -26,7 +31,6 @@ PACKAGES = {
     "onnxruntime": "onnxruntime",
     "PIL": "pillow",
     "numpy": "numpy",
-    "yt_dlp": "yt-dlp",
 }
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -87,15 +91,6 @@ def check(root: str = PROJECT_ROOT, lang: str = "zh") -> list[dict]:
         "fix": t(lang, "fix_ffmpeg"),
     })
 
-    ytdlp = shutil.which("yt-dlp") or (
-        venv_bin(root, "yt-dlp") if os.path.isfile(venv_bin(root, "yt-dlp"))
-        else None)
-    checks.append({
-        "name": "yt-dlp",
-        "ok": bool(ytdlp),
-        "detail": ytdlp or t(lang, "ytdlp_missing"),
-        "fix": t(lang, "fix_ytdlp"),
-    })
 
     for mod, pkg in PACKAGES.items():
         if not venv_ok:
@@ -110,6 +105,30 @@ def check(root: str = PROJECT_ROOT, lang: str = "zh") -> list[dict]:
             "detail": t(lang, "pkg_installed") if rc == 0 else t(lang, "pkg_missing"),
             "fix": t(lang, "fix_pkg"),
         })
+
+    # Optional download fallbacks: reported, never blocking. ok stays
+    # True so missing fallbacks cannot fail doctor/setup; "available"
+    # carries the real state.
+    ytdlp = find_ytdlp()
+    checks.append({
+        "name": "fallback:yt-dlp",
+        "ok": True,
+        "optional": True,
+        "available": bool(ytdlp),
+        "detail": (t(lang, "ytdlp_found", path=" ".join(ytdlp))
+                   if ytdlp else t(lang, "ytdlp_missing_optional")),
+        "fix": t(lang, "fix_ytdlp_optional"),
+    })
+    browser = find_browser()
+    checks.append({
+        "name": "fallback:browser",
+        "ok": True,
+        "optional": True,
+        "available": bool(browser),
+        "detail": (t(lang, "browser_found", path=browser)
+                   if browser else t(lang, "browser_missing_optional")),
+        "fix": t(lang, "fix_browser_optional"),
+    })
     return checks
 
 
@@ -174,4 +193,4 @@ def setup(root: str = PROJECT_ROOT, dry_run: bool = False,
 
     checks = check(root, lang)
     return {"actions": actions, "checks": checks,
-            "ok": all(c["ok"] for c in checks)}
+            "ok": all(c["ok"] for c in checks if not c.get("optional"))}
