@@ -6,6 +6,8 @@
 
 <h1 align="center">趕橘 Hustle Orange</h1>
 
+<p align="center"><strong>v2.1</strong> (2026-12-24)</p>
+
 <p align="center">
   <strong>Out before the subtitles.</strong><br>
   Reads the Korean subtitles burned into a YouTube video, translates them into Traditional Chinese, and mounts them back onto the player.
@@ -17,7 +19,7 @@
 
 ---
 
-> **v2**: the downloader is now a self-written Innertube module (stdlib only) as the mainline, with no third-party downloader dependency; if the mainline fails it walks a fallback chain (see "Download fallback chain" below). Everything else matches v1.
+> **v2.1**: the downloader is now a self-written Innertube module (stdlib only) as the mainline, with no third-party downloader dependency; if the mainline fails it walks a fallback chain (see "Download fallback chain" below). Everything else matches v1.
 > Wired into the VERI white-model registry (candidate; see `veri-manifest.json` and `veri-canvas.html`; player references `fx:subtitle-editorial-player`).
 
 When official subtitles aren't up yet and only auto-CC exists, the Korean subtitles burned into the picture are actually the original text the editor wrote — reading those is more accurate than reading auto-recognition.
@@ -25,6 +27,35 @@ When official subtitles aren't up yet and only auto-CC exists, the Korean subtit
 Hustle Orange runs a video offline, once: download → extract frames and crop the subtitle bands → local Korean OCR → merge into timed segments → translate → produce a Tampermonkey script or a custom player page. **No Live capture, no uploading the video, no waiting for official subtitles.**
 
 **New here? Start with [開始這裡.en.md](開始這裡.en.md)** — three paths, just pick one.
+
+## 🆕 First-time install: follow these steps in order
+
+Never installed it? No problem — walk through these six steps first:
+
+1. **Download**: open https://github.com/NULLNODE8/HUSTLE-ORANGE and click the green **Code** button → **Download ZIP**.
+2. **Unzip**: extract the ZIP into a folder (e.g. `hustle-orange`); don't open files inside the archive.
+3. **Open the right app**: on **Mac**, open **Gemini** (it can bind a folder); on **Windows**, open **Antigravity IDE** (https://antigravity.google/download — pick the IDE edition). ⚠️ **On Windows do not use the Gemini app — it has no folder-based task mode and cannot run this.**
+4. **Open the folder and paste the task brief**: Open Folder, select the extracted folder, type "start", or paste the whole [ANTIGRAVITY-任務書.en.md](ANTIGRAVITY-任務書.en.md), then send it your YouTube URL.
+5. **Lots of approval prompts the first time is normal**: the first run installs Python, builds the environment, and downloads the OCR model, asking for approval at each step — glance at it, and allow project-local installs. The first run is the painful one; afterwards everything is cached and you just paste a URL.
+6. **Motion is off by default on Windows**: the player starts with motion effects off on Windows (anti-jitter) — not a bug. Click the **Motion on/off** toolbar button to enable it; your choice is saved. Mac defaults to on.
+
+## Windows: use Antigravity IDE, not the Gemini app
+
+> ⚠️ **Gemini on Windows has no folder-based Task mode — it cannot be used for this.** The Windows Gemini app cannot open a project folder or run the CLI; on Windows open Antigravity IDE instead (first choice) or Muse.
+
+Be clear on this first: **the Windows Gemini app has no folder binding, cannot run the CLI, and pasting the task brief there does nothing — do not use it.** The Mac Gemini app can bind a folder, so on Mac keep using Gemini as before.
+
+- The Windows route: download the **Antigravity IDE** build from https://antigravity.google/download (pick the IDE, not the chat-only app) and sign in with the same Google account — same quota. The free plan already has Task mode; paying only changes quota and models, so no need to pay first.
+- Alternative if you do not want Antigravity IDE: open **Muse** instead (download the Windows build from https://claude.ai/download), open the Hustle Orange folder and paste [MUSE-任務書.en.md](MUSE-任務書.en.md); Antigravity IDE stays the first choice (Task mode is in the free plan).
+- Or use **ChatGPT (Codex)**: download the ChatGPT desktop app from https://chatgpt.com/download (Windows via Microsoft Store), sign in, pick **Codex** in the sidebar, open the Hustle Orange folder (Local mode), and paste [CHATGPT-任務書.en.md](CHATGPT-任務書.en.md); regular ChatGPT chat cannot open folders — do not use it. Free-plan quota follows OpenAI's terms (not measured here).
+- Open the project: **File → Open Folder**, pick the unzipped Hustle Orange folder, type "Start", or paste the whole [ANTIGRAVITY-任務書.en.md](ANTIGRAVITY-任務書.en.md).
+- Folder not recognized (the agent says it cannot find the workspace): open PowerShell inside the Hustle Orange folder, run `git init`, restart Antigravity IDE, and Open Folder again; if that still fails, turn on **Agent → Non-Workspace File Access** in settings. No Git yet? Install Git for Windows first (git-scm.com, Next all the way).
+- Too many consent dialogs: switch settings to auto-approve / sandbox mode so running the CLI does not ask every time; it still asks for big things like deleting files or network access.
+- Getting / updating the files: just downloading — open https://github.com/NULLNODE8/HUSTLE-ORANGE , click the green **Code** button → **Download ZIP**, unzip and use it. Staying in sync — paste `git clone https://github.com/NULLNODE8/HUSTLE-ORANGE.git` in PowerShell; after that, updates are just `git pull` inside the folder. Pushing your own update: `git add .`, `git commit -m "update"`, `git push`; the first push pops open a browser to sign in to GitHub — once is enough.
+
+### 🔕 Note: player motion is off by default on Windows (anti-jitter)
+
+> **On Windows the player page starts with motion effects off — on purpose, not a bug.** The subtitle line-change animation could jitter repeatedly on Windows, so motion defaults to off there for a steady picture. To turn it on, click the **Motion on/off** button in the player toolbar; your choice is saved in the browser (IndexedDB preference) and remembered across reloads and browser restarts. **Mac defaults to on** — nothing to change. The jitter itself is fixed: the line-change animation plays only once when the main segment actually switches, and a still screen runs zero animations.
 
 ## Two ways to use it
 
@@ -125,7 +156,7 @@ Every player page built with `cli.py player` is registered automatically in `lib
 - Korean spacing occasionally sticks together and speaker names are occasionally misread; multi-frame voting and translation correction handle it
 - Translation is not fully automatic: Chinese goes through one of the three paths above
 - Live streams don't work — wait until the video is up and downloadable; the upside is accurate timestamps and re-runnable runs
-- The native Mac version and the Windows flow are untested
+- The Windows Gemini app has no folder binding (tested 2026-12-24); on Windows use Antigravity IDE instead. The IDE route and the native Mac version are not yet fully tested
 
 
 ## License

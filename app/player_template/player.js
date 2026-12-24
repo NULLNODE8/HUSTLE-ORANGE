@@ -192,6 +192,11 @@ function bindNodeRefs(root) {
 
 const nodeRef = bindNodeRefs(document);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* 平台判定（boot.js 已同步寫入 data-platform/data-motion 防閃爍）：
+   Windows 首次預設動效關，使用者手動切換後照偏好。 */
+const isWindows = document.documentElement.dataset.platform === 'windows' ||
+  /win/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '') ||
+  /Windows/i.test(navigator.userAgent || '');
 const canHover = window.matchMedia('(hover: hover)').matches;
 const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
@@ -289,6 +294,7 @@ const DEFAULT_PREFS = Object.freeze({
   accOpen: false,
   manualFocus: false,
   lastTime: 0,
+  motion: 'auto', /* auto = Windows 關、其他開；on/off = 使用者手動 */
 });
 
 const HustleOrangeDB = (() => {
@@ -496,6 +502,12 @@ const state = {
   scrollSnapTimer: null,
   isAutoScrolling: false,
   toastTimer: null,
+  motion: 'auto',
+  motionOn: document.documentElement.dataset.motion !== 'off',
+  lastCaptionKey: '',
+  lastCaptionAnimAt: 0,
+  shelfEntered: false,
+  lastCenterAt: 0,
 };
 
 function showSwitchToast(msg) {
@@ -514,7 +526,7 @@ function formatClock(sec) {
 }
 
 function triggerEcho(el) {
-  if (!el || reducedMotion) return;
+  if (!el || reducedMotion || !state.motionOn) return;
   el.classList.remove('echo-confirm');
   void el.offsetWidth;
   el.classList.add('echo-confirm');
@@ -583,6 +595,19 @@ function applySubTheme(subthemeVal, keepAuto = false) {
   nodeRef.subThemeToggle.setAttribute('aria-pressed', String(isDark));
 }
 
+function applyMotion(pref) {
+  const valid = (pref === 'on' || pref === 'off' || pref === 'auto') ? pref : 'auto';
+  state.motion = valid;
+  state.motionOn = valid === 'on' || (valid === 'auto' && !isWindows);
+  document.documentElement.dataset.motion = state.motionOn ? 'on' : 'off';
+  if (nodeRef.motionLabel) nodeRef.motionLabel.textContent = state.motionOn ? '動效開' : '動效關';
+  if (nodeRef.motionToggle) nodeRef.motionToggle.setAttribute('aria-pressed', String(state.motionOn));
+  if (!state.motionOn) {
+    nodeRef.playerFrame.style.transform = '';
+    nodeRef.subtitleText.classList.remove('sub-enter');
+  }
+}
+
 function fitSubtitleSize() {
   const stageW = nodeRef.stage.clientWidth || 720;
   const maxBase = state.manualFocus ? 42 : 30;
@@ -620,11 +645,17 @@ function syncVerticalCenterPadding() {
 function centerPlayerSmoothly(instant = false) {
   syncVerticalCenterPadding();
   const rect = nodeRef.playerFrame.getBoundingClientRect();
+  /* 防抖：已置中不動；自動置中冷卻 1.5 秒，避免捲動→置中→捲動迴圈 */
+  const delta = Math.abs((rect.top + rect.height / 2) - window.innerHeight / 2);
+  const now = performance.now();
+  if (delta < 12) return;
+  if (!instant && now - state.lastCenterAt < 1500) return;
+  state.lastCenterAt = now;
   const targetTop = window.scrollY + rect.top - Math.max(12, (window.innerHeight - rect.height) / 2);
   state.isAutoScrolling = true;
   window.scrollTo({
     top: Math.max(0, Math.round(targetTop)),
-    behavior: (instant || reducedMotion) ? 'auto' : 'smooth',
+    behavior: (instant || reducedMotion || !state.motionOn) ? 'auto' : 'smooth',
   });
   nodeRef.playerFrame.classList.add('is-snapped');
   clearTimeout(state.snapGlowTimer);
@@ -654,7 +685,7 @@ function syncCinemaPillUI() {
 }
 
 function enterCinemaIdle(manual = false) {
-  if (!manual && (!state.autoFade || (!state.isPlaying && !state.isDemoPlaying))) return;
+  if (!manual && (!state.motionOn || !state.autoFade || (!state.isPlaying && !state.isDemoPlaying))) return;
   if (manual) {
     state.manualFocus = true;
     savePref('manualFocus', true);
@@ -815,6 +846,14 @@ function rebuildTranscript() {
 
 function renderArchiveShelf() {
   if (!nodeRef.archiveList) return;
+  /* 進場動畫只播首次渲染，之後重渲染不重播（防抖） */
+  if (!state.shelfEntered) {
+    state.shelfEntered = true;
+    if (state.motionOn) {
+      nodeRef.archiveList.classList.add('shelf-enter');
+      setTimeout(() => nodeRef.archiveList.classList.remove('shelf-enter'), 700);
+    }
+  }
   nodeRef.archiveCount.textContent = ARCHIVE_WORKS.length + ' 部';
   nodeRef.archiveList.innerHTML = '';
   ARCHIVE_WORKS.forEach((work) => {
@@ -976,11 +1015,19 @@ function renderAt(t) {
   if (text !== state.lastText) {
     state.lastText = text;
     nodeRef.subtitleText.textContent = text;
-    if (text && !reducedMotion) {
+    /* 防抖：只在主段落真的切換時播一次；重疊段落進出造成文字變化、
+       邊界來回跳、800ms 內連續切換都不重播（文字照常即時更新）。 */
+    const primary = t !== null ? activeSegmentsAt(t)[0] : null;
+    const key = primary ? (primary.start + '|' + primary.end + '|' + primary.kind) : '';
+    const now = performance.now();
+    if (text && state.motionOn && key && key !== state.lastCaptionKey &&
+        now - state.lastCaptionAnimAt >= 800) {
+      state.lastCaptionAnimAt = now;
       nodeRef.subtitleText.classList.remove('sub-enter');
       void nodeRef.subtitleText.offsetWidth;
       nodeRef.subtitleText.classList.add('sub-enter');
     }
+    state.lastCaptionKey = key;
   }
   if (t !== null) nodeRef.demoClock.textContent = formatClock(t);
   syncTranscript(t);
@@ -1015,6 +1062,10 @@ function startLoop() {
 }
 
 window.__setFakeTime = (t) => { state.fakeTime = t; renderAt(t); };
+/* 字幕進場播完就移除 class，不留 fill 狀態、不被重排重觸發 */
+nodeRef.subtitleText.addEventListener('animationend', () => {
+  nodeRef.subtitleText.classList.remove('sub-enter');
+});
 
 function setDemoPlayVisual(playing) {
   if (nodeRef.demoPlayIcon) {
@@ -1092,6 +1143,13 @@ nodeRef.subThemeToggle.addEventListener('click', () => {
   applySubTheme(next);
   savePref('subtheme', next);
   triggerEcho(nodeRef.subThemeToggle);
+});
+
+nodeRef.motionToggle.addEventListener('click', () => {
+  const next = state.motionOn ? 'off' : 'on';
+  applyMotion(next);
+  savePref('motion', next); /* 手動選擇存 IndexedDB，覆寫平台預設 */
+  showSwitchToast(state.motionOn ? '動效已開啟' : '動效已關閉');
 });
 
 nodeRef.smallerBtn.addEventListener('click', () => {
@@ -1247,6 +1305,7 @@ nodeRef.resetDbBtn.addEventListener('click', async () => {
   applyPalette(DEFAULT_PREFS.palette);
   applySubfont(DEFAULT_PREFS.subfont);
   applySubTheme(DEFAULT_PREFS.subtheme, true);
+  applyMotion(DEFAULT_PREFS.motion); /* 回平台預設：Windows 關、其他開 */
   state.scale = DEFAULT_PREFS.scale;
   fitSubtitleSize();
   applyAccordionState(DEFAULT_PREFS.accOpen);
@@ -1293,7 +1352,7 @@ if (canHover && !reducedMotion) {
   }
 
   nodeRef.playerFrame.addEventListener('pointerenter', () => {
-    if (state.manualFocus) return;
+    if (state.manualFocus || !state.motionOn) return;
     hoverActive = true;
     tTy = -5;
     nodeRef.playerFrame.classList.add('is-hovered');
@@ -1301,15 +1360,19 @@ if (canHover && !reducedMotion) {
   });
 
   nodeRef.playerFrame.addEventListener('pointermove', (e) => {
-    if (state.manualFocus) return;
+    if (state.manualFocus || !state.motionOn) return;
     const r = nodeRef.playerFrame.getBoundingClientRect();
     const nx = Math.max(-0.5, Math.min(0.5, (e.clientX - r.left) / r.width - 0.5));
     const ny = Math.max(-0.5, Math.min(0.5, (e.clientY - r.top) / r.height - 0.5));
+    /* 防抖：目標量化＋死區，框移動回饋滑鼠座標不再追著抖 */
+    const nTx = Math.round(nx * 8 * 2) / 2;
+    const nTy = Math.round((-5 + ny * 5) * 2) / 2;
+    const nRy = Math.round(nx * 3.2 * 4) / 4;
+    const nRx = Math.round(-ny * 2.2 * 4) / 4;
+    if (Math.abs(nTx - tTx) < 0.5 && Math.abs(nTy - tTy) < 0.5 &&
+        Math.abs(nRy - tRy) < 0.25 && Math.abs(nRx - tRx) < 0.25) return;
     hoverActive = true;
-    tTx = nx * 8;
-    tTy = -5 + ny * 5;
-    tRy = nx * 3.2;
-    tRx = -ny * 2.2;
+    tTx = nTx; tTy = nTy; tRy = nRy; tRx = nRx;
     kickPlayerHover();
   });
 
@@ -1347,6 +1410,8 @@ window.addEventListener('scroll', () => {
     scrollDirty = true;
     requestAnimationFrame(updateScrollProgress);
   }
+  /* 自己置中捲動觸發的 scroll 不算使用者活動，不再排磁吸（防迴圈抖） */
+  if (state.isAutoScrolling) return;
   onUserActivity();
   clearTimeout(state.scrollSnapTimer);
   state.scrollSnapTimer = setTimeout(() => {
@@ -1445,6 +1510,7 @@ if (VIDEO_ID !== 'VIDEO_ID') {
   state.scale = typeof prefs.scale === 'number' ? prefs.scale : 1;
   fitSubtitleSize();
   applyAccordionState(prefs.accOpen);
+  applyMotion(urlParams.get('motion') || prefs.motion);
   if (prefs.manualFocus) enterCinemaIdle(true);
 
   const initialTime = urlParams.has('fake')

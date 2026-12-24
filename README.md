@@ -6,6 +6,8 @@
 
 <h1 align="center">趕橘 Hustle Orange</h1>
 
+<p align="center"><strong>v2.1</strong>（2026-12-24）｜現行狀況見 [狀態.md](狀態.md)</p>
+
 <p align="center">
   <strong>趕在字幕之前出來。</strong><br>
   把 YouTube 影片裡燒錄的韓文字幕讀出來、翻成繁體中文，再掛回播放器。
@@ -20,7 +22,7 @@
 
 ---
 
-> **v2**：下載器改為自寫 Innertube 模組（純標準庫）當主線，不依賴第三方下載工具；主線失敗時自動走備案鏈（見下「下載備案鏈」）。其餘功能與舊版相同。
+> **v2.1**：下載器改為自寫 Innertube 模組（純標準庫）當主線，不依賴第三方下載工具；主線失敗時自動走備案鏈（見下「下載備案鏈」）。其餘功能與舊版相同。
 > 已接 VERI 白模型登記（candidate，`veri-manifest.json`＋`veri-canvas.html`；播放頁引用 `fx:subtitle-editorial-player`）。
 
 官方字幕還沒上、只有自動 CC 的時候，燒錄在畫面上的韓文字幕其實是剪輯寫好的原文——讀它，比讀自動辨識準。
@@ -28,6 +30,35 @@
 趕橘離線跑一次影片：下載 → 抽幀裁字幕帶 → 本機韓文 OCR → 合併成有時間軸的段落 → 翻譯 → 產出 Tampermonkey 腳本或自製播放頁。**不用 Live、不用上傳影片、不用等官方字幕。**
 
 **第一次來先看 [開始這裡.md](開始這裡.md)**，三條路用選的。
+
+## 🆕 第一次安裝：照這個順序走
+
+沒裝過也沒關係，照下面六步走，不用先懂其他段落：
+
+1. **下載**：開 https://github.com/NULLNODE8/HUSTLE-ORANGE ，按綠色 **Code** → **Download ZIP**。
+2. **解壓**：把 ZIP 解壓成資料夾（例如 `hustle-orange`），不要在壓縮檔裡面直接開。
+3. **開對程式**：**Mac** 開 **Gemini**（可以綁資料夾）；**Windows** 開 **Antigravity IDE**（https://antigravity.google/download 選 IDE 版）。⚠️ **Windows 不要開 Gemini App——它沒有資料夾的任務模式，不能用。**
+4. **開資料夾、貼任務書**：在程式裡 Open Folder 選剛解壓的資料夾，輸入「開始」，或整段貼 [ANTIGRAVITY-任務書.md](ANTIGRAVITY-任務書.md)，再把 YouTube 網址傳給它。
+5. **第一次同意很多，是正常的**：第一次會裝 Python、建環境、下載 OCR 模型，每步跳同意彈窗，瞄一眼是專案內的安裝就按允許。第一次最痛，之後環境和模型都在，貼網址就直接跑。
+6. **Windows 動效預設關**：Windows 第一次開播放頁，動效預設關閉（防抖動），不是壞掉；想開點工具列「動效開/關」，選擇會保存。Mac 預設開。
+
+## Windows：用 Antigravity IDE，不要用 Gemini App
+
+> ⚠️ **Gemini Windows 沒有資料夾的任務模式，不能用。** Windows 版 Gemini App 開不了專案資料夾、跑不了 CLI；Windows 請改開 Antigravity IDE（首選）或 Muse。
+
+先講清楚：**Windows 版 Gemini App 沒有綁資料夾功能，跑不了 CLI，任務書貼了也沒用，不要用它。** Mac 版 Gemini 可以綁資料夾，Mac 照舊用 Gemini 就好。
+
+- Windows 路線：到 https://antigravity.google/download 下載 **Antigravity IDE** 版（選 IDE，不要選只有聊天的 App），用同一個 Google 帳號登入、同額度。免費版就有任務模式，付費只是額度與模型差別，不用先付費。
+- 不想用 Antigravity IDE 的替代：改開 **Muse**（https://claude.ai/download 下載 Windows 版），開趕橘資料夾貼 [MUSE-任務書.md](MUSE-任務書.md)；首選仍是 Antigravity IDE（免費版就有任務模式）。
+- 也可以用 **ChatGPT（Codex）**：到 https://chatgpt.com/download 下載 ChatGPT 桌面版（Windows 走 Microsoft Store），登入後側欄選 **Codex**、開趕橘資料夾（Local 模式），貼 [CHATGPT-任務書.md](CHATGPT-任務書.md)；一般 ChatGPT 聊天開不了資料夾，不要用。免費版額度以 OpenAI 公告為準（未實測）。
+- 開專案：**File → Open Folder** 選解壓好的趕橘資料夾，輸入「開始」，或整段貼 [ANTIGRAVITY-任務書.md](ANTIGRAVITY-任務書.md)。
+- 認不到資料夾（代理說找不到工作區）：先在趕橘資料夾開 PowerShell 貼 `git init`，重開 Antigravity IDE 再 Open Folder；還不行，開設定 **Agent → Non-Workspace File Access**。沒裝 Git 的話，先裝 Git for Windows（git-scm.com 下載，一路下一步）。
+- 同意彈窗太多：設定改自動核准／沙箱模式，跑 CLI 就不用一直按同意；刪檔、連外這種大事它還是會問。
+- 拿檔案／更新：只想下載，開 https://github.com/NULLNODE8/HUSTLE-ORANGE 按綠色 **Code** → **Download ZIP**，解壓就能用。想同步更新，PowerShell 貼 `git clone https://github.com/NULLNODE8/HUSTLE-ORANGE.git`，之後更新進資料夾貼 `git pull`。想推更新上去：`git add .`、`git commit -m "更新"`、`git push`，第一次 push 會跳瀏覽器登入 GitHub，登入一次就好。
+
+### 🔕 標記：Windows 播放頁動效預設關閉（防抖動）
+
+> **Windows 第一次開播放頁，動效預設是關的，這是故意的，不是壞掉。** Windows 上字幕換句動畫曾出現一直抖動，所以 Windows 預設關閉播放頁動效，先求畫面穩。想開動效：點播放頁工具列的「**動效開/關**」按鍵手動開啟，選擇會存進瀏覽器（IndexedDB 偏好），之後重整、重開瀏覽器都記得，不用每次重按。**Mac 預設開**，不用改。抖動本身已修好：字幕換句動畫只在主段落真的切換時播一次，靜止時零動畫、畫面完全不動。
 
 ## 兩種用法
 
@@ -128,7 +159,7 @@ index.html   範例播放頁（佔位影片＋範例字幕，看介面用；真�
 - 韓文空格偶爾黏連、說話者名字偶爾誤讀，靠多幀投票與翻譯校正
 - 翻譯不是全自動：中文要走上面三條路之一
 - 直播不行——要等影片上架能下載；好處是時間軸算得準、可以重跑
-- Mac 原生版與 Windows 流程未實測
+- Windows 版 Gemini App 無綁資料夾功能（2026-12-24 實測），Windows 改走 Antigravity IDE；IDE 路線與 Mac 原生版尚未完整實測
 
 
 ## 授權

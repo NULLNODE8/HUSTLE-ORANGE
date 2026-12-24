@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>趕橘 Hustle Orange 播放頁範本｜趕橘 Hustle Orange 中文字幕播放頁</title>
+<title>範例播放頁｜趕橘 Hustle Orange 中文字幕播放頁</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
@@ -37,6 +37,22 @@
     if (bq) bgTheme = bq;
     else if (bSaved) bgTheme = bSaved;
   } catch (e) {}
+  /* 動效預設：Windows 首次關閉（2026-12-24 使用者定），Mac/其他開；
+     手動切換後存偏好（on/off）覆寫預設，auto = 照平台預設。 */
+  var motionPref = 'auto';
+  try {
+    var mq = new URLSearchParams(location.search).get('motion');
+    var mSaved = localStorage.getItem('hustle-orange-motion');
+    if (mq === 'on' || mq === 'off' || mq === 'auto') motionPref = mq;
+    else if (mSaved === 'on' || mSaved === 'off' || mSaved === 'auto') motionPref = mSaved;
+  } catch (e) {}
+  var platform = (navigator.userAgentData && navigator.userAgentData.platform) ||
+    navigator.platform || '';
+  var isWindows = /win/i.test(platform) || /Windows/i.test(navigator.userAgent || '');
+  var motionOn = motionPref === 'on' || (motionPref === 'auto' && !isWindows);
+  document.documentElement.dataset.motion = motionOn ? 'on' : 'off';
+  document.documentElement.dataset.platform = isWindows ? 'windows' : 'other';
+
   var dark = pref === 'dark' || (pref === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
   var resolvedSub = (subPref === 'dark' || subPref === 'light') ? subPref : (dark ? 'dark' : 'light');
   document.documentElement.dataset.theme = pref;
@@ -854,7 +870,8 @@
   }
 
   .subtitle-bar {
-    min-height: 92px;
+    /* 高度鎖兩行：換句行數變化不推版面，避免播放框上下抖 */
+    min-height: calc(2.88em + 32px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -917,7 +934,7 @@
     will-change: transform, opacity;
   }
   .subtitle-bar .sub-enter {
-    animation: fxCaptionRise 200ms var(--ease-paper) both;
+    animation: fxCaptionRise 240ms cubic-bezier(0.33, 1, 0.68, 1) both;
   }
 
   /* ==========================================================================
@@ -1258,6 +1275,13 @@
   :root[data-mode="dark"] .archive-card {
     background: rgba(33, 26, 22, 0.56);
   }
+  /* 歷史卡只在首次渲染進場一次，之後重渲染（library.json 對接/切換）不重播 */
+  .archive-list.shelf-enter .archive-card { animation: fxGlassRise 240ms cubic-bezier(0.33, 1, 0.68, 1) both; }
+  .archive-list.shelf-enter .archive-card:nth-child(2) { animation-delay: 35ms; }
+  .archive-list.shelf-enter .archive-card:nth-child(3) { animation-delay: 70ms; }
+  .archive-list.shelf-enter .archive-card:nth-child(4) { animation-delay: 105ms; }
+  .archive-list.shelf-enter .archive-card:nth-child(5) { animation-delay: 140ms; }
+  .archive-list.shelf-enter .archive-card:nth-child(6) { animation-delay: 175ms; }
   .archive-card:hover:not(:disabled) {
     background: var(--card);
     border-color: var(--riso-accent);
@@ -1607,8 +1631,12 @@
     to { opacity: 1; transform: translateY(0); }
   }
   @keyframes fxCaptionRise {
-    from { opacity: 0; transform: translateY(7px); }
+    from { opacity: 0; transform: translateY(14px); }
     to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fxCaptionFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
   @keyframes fxClickEcho {
     0%   { transform: scale(1, 1); }
@@ -1649,6 +1677,13 @@
     }
   }
 
+  /* 動效關閉（Windows 預設／手動關）：全部動畫與過渡停掉，靜止畫面完全靜止 */
+  :root[data-motion="off"] *, :root[data-motion="off"] *::before, :root[data-motion="off"] *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  :root[data-motion="off"] { scroll-behavior: auto !important; }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after {
@@ -1656,6 +1691,12 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
+    /* 減少動態：位移全關，但字幕換句保留純淡入，看得出換句又不晃 */
+    .subtitle-bar .sub-enter {
+      animation: fxCaptionFade 160ms ease-out both !important;
+      animation-duration: 160ms !important;
+    }
+    .transcript li { transition-duration: 160ms !important; }
   }
 
   @media print {
@@ -1754,7 +1795,7 @@
     </div>
 
     <div class="masthead-title-row">
-      <h1 id="pageTitle" data-nodref="pageTitle" data-veri-slot="typography.heading">趕橘 Hustle Orange 播放頁範本</h1>
+      <h1 id="pageTitle" data-nodref="pageTitle" data-veri-slot="typography.heading">範例播放頁</h1>
       <a class="orig-link" id="origLink" data-nodref="origLink" data-veri-slot="nav.item" href="https://youtu.be/VIDEO_ID" target="_blank" rel="noopener">原片 YouTube ↗</a>
     </div>
   </header>
@@ -1796,6 +1837,10 @@
       <button id="subThemeToggle" data-nodref="subThemeToggle" type="button" aria-pressed="true" aria-label="切換字幕底色">
         <span class="status-dot" aria-hidden="true"></span>
         <span data-nodref="subThemeLabel">深底</span>
+      </button>
+      <button id="motionToggle" data-nodref="motionToggle" type="button" aria-pressed="true" aria-label="切換動效" title="動效開關（Windows 預設關閉，可手動開啟）">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span data-nodref="motionLabel">動效開</span>
       </button>
     </div>
 
@@ -1879,8 +1924,8 @@
    ========================================================================== */
 /* __HUSTLE_DATA__ 由產生器注入：VIDEO_ID / SEGMENTS / ARCHIVE_WORKS */
 const VIDEO_ID = "VIDEO_ID";
-const SEGMENTS = [{"start": 0.0, "end": 2.5, "kind": "dialogue", "text": "範例字幕 1 — 開場準備就緒！"}, {"start": 2.5, "end": 5.5, "kind": "dialogue", "text": "範例字幕 2 — 這一波團戰節奏拉滿，RISO 橘應援啟動。"}, {"start": 5.5, "end": 8.5, "kind": "dialogue", "text": "範例字幕 3 — 點擊任一句字幕都能直接跳轉時間軸。"}, {"start": 8.5, "end": 11.5, "kind": "dialogue", "text": "範例字幕 4 — 播放 3.5 秒無操作，周圍元件會柔和淡出。"}, {"start": 11.5, "end": 14.5, "kind": "dialogue", "text": "範例字幕 5 — 所有字體、模式與開關都會自動寫入本機 DB。"}];
-let ARCHIVE_WORKS = [{"id": "example-template-demo", "title": "趕橘 Hustle Orange 播放頁範本", "date": "2026-01-03", "videoId": "VIDEO_ID", "url": "https://youtu.be/VIDEO_ID", "subUrl": "", "segments": [{"start": 0.0, "end": 2.5, "kind": "dialogue", "text": "範例字幕 1 — 開場準備就緒！"}, {"start": 2.5, "end": 5.5, "kind": "dialogue", "text": "範例字幕 2 — 這一波團戰節奏拉滿，RISO 橘應援啟動。"}, {"start": 5.5, "end": 8.5, "kind": "dialogue", "text": "範例字幕 3 — 點擊任一句字幕都能直接跳轉時間軸。"}, {"start": 8.5, "end": 11.5, "kind": "dialogue", "text": "範例字幕 4 — 播放 3.5 秒無操作，周圍元件會柔和淡出。"}, {"start": 11.5, "end": 14.5, "kind": "dialogue", "text": "範例字幕 5 — 所有字體、模式與開關都會自動寫入本機 DB。"}]}, {"id": "example-history-a", "title": "範例歷史作品 A（歷史槽位 A）", "date": "2026-01-02", "videoId": "VIDEO_ID", "url": "https://youtu.be/VIDEO_ID", "subUrl": "", "segments": [{"start": 0.0, "end": 3.0, "kind": "dialog", "text": "【歷史字幕 A】這波視野先搶下來，巴龍團我們先開！"}, {"start": 3.0, "end": 6.2, "kind": "dialog", "text": "【歷史字幕 A】對面閃現都交了，直接往後排追擊！"}, {"start": 6.2, "end": 9.5, "kind": "dialog", "text": "【歷史字幕 A】漂亮！中路一波推平，辛苦啦大家！"}]}, {"id": "example-history-b", "title": "範例歷史作品 B（歷史槽位 B）", "date": "2026-01-01", "videoId": "VIDEO_ID", "url": "https://youtu.be/VIDEO_ID", "subUrl": "", "segments": [{"start": 0.0, "end": 3.2, "kind": "dialog", "text": "【歷史字幕 B】早安！今天準備出發前往比賽場館。"}, {"start": 3.2, "end": 6.5, "kind": "dialog", "text": "【歷史字幕 B】點擊右上角「原片 YouTube」就會直接連到這部作品對應網址。"}, {"start": 6.5, "end": 10.0, "kind": "dialog", "text": "【歷史字幕 B】也可以點上方「＋ 載入字幕」直接匯入本機 .srt / .vtt 檔！"}]}];
+const SEGMENTS = [{"start": 0.0, "end": 2.0, "kind": "dialogue", "text": "範例字幕 1 — 開場準備就緒！"}, {"start": 2.0, "end": 5.0, "kind": "dialogue", "text": "範例字幕 2 — 這一波團戰節奏拉滿，RISO 橘應援啟動。"}, {"start": 5.0, "end": 8.0, "kind": "dialogue", "text": "範例字幕 3 — 點擊任一句字幕都能直接跳轉時間軸。"}, {"start": 8.0, "end": 11.0, "kind": "dialogue", "text": "範例字幕 4 — 播放 3.5 秒無操作，周圍元件會柔和淡出。"}, {"start": 11.0, "end": 14.0, "kind": "dialogue", "text": "範例字幕 5 — 所有字體、模式與開關都會自動寫入本機 DB。"}];
+let ARCHIVE_WORKS = [{"id": "example-template-demo", "title": "範例播放頁", "date": "2026-01-03", "videoId": "VIDEO_ID", "url": "https://youtu.be/VIDEO_ID", "subUrl": "", "segments": [{"start": 0.0, "end": 2.0, "kind": "dialogue", "text": "範例字幕 1 — 開場準備就緒！"}, {"start": 2.0, "end": 5.0, "kind": "dialogue", "text": "範例字幕 2 — 這一波團戰節奏拉滿，RISO 橘應援啟動。"}, {"start": 5.0, "end": 8.0, "kind": "dialogue", "text": "範例字幕 3 — 點擊任一句字幕都能直接跳轉時間軸。"}, {"start": 8.0, "end": 11.0, "kind": "dialogue", "text": "範例字幕 4 — 播放 3.5 秒無操作，周圍元件會柔和淡出。"}, {"start": 11.0, "end": 14.0, "kind": "dialogue", "text": "範例字幕 5 — 所有字體、模式與開關都會自動寫入本機 DB。"}]}, {"id": "example-history-a", "title": "範例歷史作品 A（歷史槽位 A）", "date": "2026-01-02", "videoId": "VIDEO_ID", "url": "https://youtu.be/VIDEO_ID", "subUrl": "", "segments": [{"start": 0.0, "end": 3.0, "kind": "dialog", "text": "【歷史字幕 A】這波視野先搶下來，巴龍團我們先開！"}, {"start": 3.0, "end": 6.2, "kind": "dialog", "text": "【歷史字幕 A】對面閃現都交了，直接往後排追擊！"}, {"start": 6.2, "end": 9.5, "kind": "dialog", "text": "【歷史字幕 A】漂亮！中路一波推平，辛苦啦大家！"}]}, {"id": "example-history-b", "title": "範例歷史作品 B（歷史槽位 B）", "date": "2026-01-01", "videoId": "VIDEO_ID", "url": "https://youtu.be/VIDEO_ID", "subUrl": "", "segments": [{"start": 0.0, "end": 3.2, "kind": "dialog", "text": "【歷史字幕 B】早安！今天準備出發前往比賽場館。"}, {"start": 3.2, "end": 6.5, "kind": "dialog", "text": "【歷史字幕 B】點擊右上角「原片 YouTube」就會直接連到這部作品對應網址。"}, {"start": 6.5, "end": 10.0, "kind": "dialog", "text": "【歷史字幕 B】也可以點上方「＋ 載入字幕」直接匯入本機 .srt / .vtt 檔！"}]}];
 let activeVideoId = VIDEO_ID;
 let activeSegments = SEGMENTS.slice();
 let activeWorkId = ARCHIVE_WORKS.length ? ARCHIVE_WORKS[0].id : '';
@@ -2066,6 +2111,11 @@ function bindNodeRefs(root) {
 
 const nodeRef = bindNodeRefs(document);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* 平台判定（boot.js 已同步寫入 data-platform/data-motion 防閃爍）：
+   Windows 首次預設動效關，使用者手動切換後照偏好。 */
+const isWindows = document.documentElement.dataset.platform === 'windows' ||
+  /win/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '') ||
+  /Windows/i.test(navigator.userAgent || '');
 const canHover = window.matchMedia('(hover: hover)').matches;
 const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
@@ -2163,6 +2213,7 @@ const DEFAULT_PREFS = Object.freeze({
   accOpen: false,
   manualFocus: false,
   lastTime: 0,
+  motion: 'auto', /* auto = Windows 關、其他開；on/off = 使用者手動 */
 });
 
 const HustleOrangeDB = (() => {
@@ -2370,6 +2421,12 @@ const state = {
   scrollSnapTimer: null,
   isAutoScrolling: false,
   toastTimer: null,
+  motion: 'auto',
+  motionOn: document.documentElement.dataset.motion !== 'off',
+  lastCaptionKey: '',
+  lastCaptionAnimAt: 0,
+  shelfEntered: false,
+  lastCenterAt: 0,
 };
 
 function showSwitchToast(msg) {
@@ -2388,7 +2445,7 @@ function formatClock(sec) {
 }
 
 function triggerEcho(el) {
-  if (!el || reducedMotion) return;
+  if (!el || reducedMotion || !state.motionOn) return;
   el.classList.remove('echo-confirm');
   void el.offsetWidth;
   el.classList.add('echo-confirm');
@@ -2457,6 +2514,19 @@ function applySubTheme(subthemeVal, keepAuto = false) {
   nodeRef.subThemeToggle.setAttribute('aria-pressed', String(isDark));
 }
 
+function applyMotion(pref) {
+  const valid = (pref === 'on' || pref === 'off' || pref === 'auto') ? pref : 'auto';
+  state.motion = valid;
+  state.motionOn = valid === 'on' || (valid === 'auto' && !isWindows);
+  document.documentElement.dataset.motion = state.motionOn ? 'on' : 'off';
+  if (nodeRef.motionLabel) nodeRef.motionLabel.textContent = state.motionOn ? '動效開' : '動效關';
+  if (nodeRef.motionToggle) nodeRef.motionToggle.setAttribute('aria-pressed', String(state.motionOn));
+  if (!state.motionOn) {
+    nodeRef.playerFrame.style.transform = '';
+    nodeRef.subtitleText.classList.remove('sub-enter');
+  }
+}
+
 function fitSubtitleSize() {
   const stageW = nodeRef.stage.clientWidth || 720;
   const maxBase = state.manualFocus ? 42 : 30;
@@ -2494,11 +2564,17 @@ function syncVerticalCenterPadding() {
 function centerPlayerSmoothly(instant = false) {
   syncVerticalCenterPadding();
   const rect = nodeRef.playerFrame.getBoundingClientRect();
+  /* 防抖：已置中不動；自動置中冷卻 1.5 秒，避免捲動→置中→捲動迴圈 */
+  const delta = Math.abs((rect.top + rect.height / 2) - window.innerHeight / 2);
+  const now = performance.now();
+  if (delta < 12) return;
+  if (!instant && now - state.lastCenterAt < 1500) return;
+  state.lastCenterAt = now;
   const targetTop = window.scrollY + rect.top - Math.max(12, (window.innerHeight - rect.height) / 2);
   state.isAutoScrolling = true;
   window.scrollTo({
     top: Math.max(0, Math.round(targetTop)),
-    behavior: (instant || reducedMotion) ? 'auto' : 'smooth',
+    behavior: (instant || reducedMotion || !state.motionOn) ? 'auto' : 'smooth',
   });
   nodeRef.playerFrame.classList.add('is-snapped');
   clearTimeout(state.snapGlowTimer);
@@ -2528,7 +2604,7 @@ function syncCinemaPillUI() {
 }
 
 function enterCinemaIdle(manual = false) {
-  if (!manual && (!state.autoFade || (!state.isPlaying && !state.isDemoPlaying))) return;
+  if (!manual && (!state.motionOn || !state.autoFade || (!state.isPlaying && !state.isDemoPlaying))) return;
   if (manual) {
     state.manualFocus = true;
     savePref('manualFocus', true);
@@ -2689,6 +2765,14 @@ function rebuildTranscript() {
 
 function renderArchiveShelf() {
   if (!nodeRef.archiveList) return;
+  /* 進場動畫只播首次渲染，之後重渲染不重播（防抖） */
+  if (!state.shelfEntered) {
+    state.shelfEntered = true;
+    if (state.motionOn) {
+      nodeRef.archiveList.classList.add('shelf-enter');
+      setTimeout(() => nodeRef.archiveList.classList.remove('shelf-enter'), 700);
+    }
+  }
   nodeRef.archiveCount.textContent = ARCHIVE_WORKS.length + ' 部';
   nodeRef.archiveList.innerHTML = '';
   ARCHIVE_WORKS.forEach((work) => {
@@ -2850,11 +2934,19 @@ function renderAt(t) {
   if (text !== state.lastText) {
     state.lastText = text;
     nodeRef.subtitleText.textContent = text;
-    if (text && !reducedMotion) {
+    /* 防抖：只在主段落真的切換時播一次；重疊段落進出造成文字變化、
+       邊界來回跳、800ms 內連續切換都不重播（文字照常即時更新）。 */
+    const primary = t !== null ? activeSegmentsAt(t)[0] : null;
+    const key = primary ? (primary.start + '|' + primary.end + '|' + primary.kind) : '';
+    const now = performance.now();
+    if (text && state.motionOn && key && key !== state.lastCaptionKey &&
+        now - state.lastCaptionAnimAt >= 800) {
+      state.lastCaptionAnimAt = now;
       nodeRef.subtitleText.classList.remove('sub-enter');
       void nodeRef.subtitleText.offsetWidth;
       nodeRef.subtitleText.classList.add('sub-enter');
     }
+    state.lastCaptionKey = key;
   }
   if (t !== null) nodeRef.demoClock.textContent = formatClock(t);
   syncTranscript(t);
@@ -2889,6 +2981,10 @@ function startLoop() {
 }
 
 window.__setFakeTime = (t) => { state.fakeTime = t; renderAt(t); };
+/* 字幕進場播完就移除 class，不留 fill 狀態、不被重排重觸發 */
+nodeRef.subtitleText.addEventListener('animationend', () => {
+  nodeRef.subtitleText.classList.remove('sub-enter');
+});
 
 function setDemoPlayVisual(playing) {
   if (nodeRef.demoPlayIcon) {
@@ -2966,6 +3062,13 @@ nodeRef.subThemeToggle.addEventListener('click', () => {
   applySubTheme(next);
   savePref('subtheme', next);
   triggerEcho(nodeRef.subThemeToggle);
+});
+
+nodeRef.motionToggle.addEventListener('click', () => {
+  const next = state.motionOn ? 'off' : 'on';
+  applyMotion(next);
+  savePref('motion', next); /* 手動選擇存 IndexedDB，覆寫平台預設 */
+  showSwitchToast(state.motionOn ? '動效已開啟' : '動效已關閉');
 });
 
 nodeRef.smallerBtn.addEventListener('click', () => {
@@ -3121,6 +3224,7 @@ nodeRef.resetDbBtn.addEventListener('click', async () => {
   applyPalette(DEFAULT_PREFS.palette);
   applySubfont(DEFAULT_PREFS.subfont);
   applySubTheme(DEFAULT_PREFS.subtheme, true);
+  applyMotion(DEFAULT_PREFS.motion); /* 回平台預設：Windows 關、其他開 */
   state.scale = DEFAULT_PREFS.scale;
   fitSubtitleSize();
   applyAccordionState(DEFAULT_PREFS.accOpen);
@@ -3167,7 +3271,7 @@ if (canHover && !reducedMotion) {
   }
 
   nodeRef.playerFrame.addEventListener('pointerenter', () => {
-    if (state.manualFocus) return;
+    if (state.manualFocus || !state.motionOn) return;
     hoverActive = true;
     tTy = -5;
     nodeRef.playerFrame.classList.add('is-hovered');
@@ -3175,15 +3279,19 @@ if (canHover && !reducedMotion) {
   });
 
   nodeRef.playerFrame.addEventListener('pointermove', (e) => {
-    if (state.manualFocus) return;
+    if (state.manualFocus || !state.motionOn) return;
     const r = nodeRef.playerFrame.getBoundingClientRect();
     const nx = Math.max(-0.5, Math.min(0.5, (e.clientX - r.left) / r.width - 0.5));
     const ny = Math.max(-0.5, Math.min(0.5, (e.clientY - r.top) / r.height - 0.5));
+    /* 防抖：目標量化＋死區，框移動回饋滑鼠座標不再追著抖 */
+    const nTx = Math.round(nx * 8 * 2) / 2;
+    const nTy = Math.round((-5 + ny * 5) * 2) / 2;
+    const nRy = Math.round(nx * 3.2 * 4) / 4;
+    const nRx = Math.round(-ny * 2.2 * 4) / 4;
+    if (Math.abs(nTx - tTx) < 0.5 && Math.abs(nTy - tTy) < 0.5 &&
+        Math.abs(nRy - tRy) < 0.25 && Math.abs(nRx - tRx) < 0.25) return;
     hoverActive = true;
-    tTx = nx * 8;
-    tTy = -5 + ny * 5;
-    tRy = nx * 3.2;
-    tRx = -ny * 2.2;
+    tTx = nTx; tTy = nTy; tRy = nRy; tRx = nRx;
     kickPlayerHover();
   });
 
@@ -3221,6 +3329,8 @@ window.addEventListener('scroll', () => {
     scrollDirty = true;
     requestAnimationFrame(updateScrollProgress);
   }
+  /* 自己置中捲動觸發的 scroll 不算使用者活動，不再排磁吸（防迴圈抖） */
+  if (state.isAutoScrolling) return;
   onUserActivity();
   clearTimeout(state.scrollSnapTimer);
   state.scrollSnapTimer = setTimeout(() => {
@@ -3319,6 +3429,7 @@ if (VIDEO_ID !== 'VIDEO_ID') {
   state.scale = typeof prefs.scale === 'number' ? prefs.scale : 1;
   fitSubtitleSize();
   applyAccordionState(prefs.accOpen);
+  applyMotion(urlParams.get('motion') || prefs.motion);
   if (prefs.manualFocus) enterCinemaIdle(true);
 
   const initialTime = urlParams.has('fake')

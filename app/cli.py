@@ -49,6 +49,8 @@ from mount import AlignmentError, validate_alignment, write_userscript  # noqa: 
 from i18n import LANGS, normalize, t  # noqa: E402
 from pipeline import load_segments, run, save_segments  # noqa: E402
 
+VERSION = "2.1"
+
 
 def emit(args, result: dict, human: str):
     if getattr(args, "json", False):
@@ -688,6 +690,8 @@ def build_parser(lang: str = "zh") -> argparse.ArgumentParser:
         prog="subtitle-ocr", description=t(lang, "prog_desc"))
     ap.add_argument("--lang", choices=LANGS, default=None,
                     help=t(lang, "lang_help"))
+    ap.add_argument("--version", action="version",
+                    version=f"趕橘 Hustle Orange {VERSION}")
     sub = ap.add_subparsers(dest="command", required=True)
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--json", action="store_true",

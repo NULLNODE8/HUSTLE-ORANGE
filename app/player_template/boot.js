@@ -26,6 +26,22 @@
     if (bq) bgTheme = bq;
     else if (bSaved) bgTheme = bSaved;
   } catch (e) {}
+  /* 動效預設：Windows 首次關閉（2026-12-24 使用者定），Mac/其他開；
+     手動切換後存偏好（on/off）覆寫預設，auto = 照平台預設。 */
+  var motionPref = 'auto';
+  try {
+    var mq = new URLSearchParams(location.search).get('motion');
+    var mSaved = localStorage.getItem('hustle-orange-motion');
+    if (mq === 'on' || mq === 'off' || mq === 'auto') motionPref = mq;
+    else if (mSaved === 'on' || mSaved === 'off' || mSaved === 'auto') motionPref = mSaved;
+  } catch (e) {}
+  var platform = (navigator.userAgentData && navigator.userAgentData.platform) ||
+    navigator.platform || '';
+  var isWindows = /win/i.test(platform) || /Windows/i.test(navigator.userAgent || '');
+  var motionOn = motionPref === 'on' || (motionPref === 'auto' && !isWindows);
+  document.documentElement.dataset.motion = motionOn ? 'on' : 'off';
+  document.documentElement.dataset.platform = isWindows ? 'windows' : 'other';
+
   var dark = pref === 'dark' || (pref === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
   var resolvedSub = (subPref === 'dark' || subPref === 'light') ? subPref : (dark ? 'dark' : 'light');
   document.documentElement.dataset.theme = pref;

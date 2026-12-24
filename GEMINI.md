@@ -1,4 +1,6 @@
-# GEMINI.md — 趕橘 Hustle Orange 專案 context
+# GEMINI.md — 趕橘 Hustle Orange v2.1 專案 context
+
+版本 2.1（2026-12-24）。Windows 不要用 Gemini App（無綁資料夾），改開 Antigravity IDE（首選）或 Muse；Mac Gemini 可綁資料夾照舊。現行狀況見 `狀態.md`。
 
 Gemini／Antigravity 開這個專案時自動讀入。跑管線前先切「任務模式」。
 
