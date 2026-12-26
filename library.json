@@ -1,0 +1,13 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "video_id": "VIDEO_ID",
+   "title": "範例播放頁",
+   "date": "2026-12-26",
+   "segments": 5,
+   "path": "index.html",
+   "thumb": "https://i.ytimg.com/vi/VIDEO_ID/hqdefault.jpg"
+  }
+ ]
+}

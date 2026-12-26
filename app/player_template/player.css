@@ -264,11 +264,11 @@
     z-index: 1;
     max-width: 780px;
     margin: 0 auto;
-    padding-top: var(--stage-top-pad, clamp(22px, 8svh, 120px));
+    /* 2026-12-26 使用者定：垂直置中停掉，固定上距，不隨視窗/捲動變（防抖） */
+    padding-top: 22px;
     padding-left: clamp(16px, 4vw, 28px);
     padding-right: clamp(16px, 4vw, 28px);
     padding-bottom: calc(max(140px, 32svh) + env(safe-area-inset-bottom, 0px));
-    transition: padding-top 240ms var(--ease-paper);
   }
   body.is-cinema-idle main {
     padding-bottom: calc(max(260px, 45svh) + env(safe-area-inset-bottom, 0px));
@@ -1387,12 +1387,24 @@
 
   .transcript {
     margin: 0;
-    padding: 0;
+    padding: 0 6px 0 0;
     list-style: none;
     display: flex;
     flex-direction: column;
     gap: 4px;
+    /* 字幕總覽固定高度內捲，不隨段數拉長整頁 */
+    height: min(420px, 55dvh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ink1-muted) transparent;
   }
+  .transcript::-webkit-scrollbar { width: 6px; }
+  .transcript::-webkit-scrollbar-thumb {
+    background: var(--ink1-muted);
+    border-radius: var(--r-pill);
+  }
+  .transcript::-webkit-scrollbar-track { background: transparent; }
   .transcript li {
     display: flex;
     gap: 14px;
@@ -1604,6 +1616,9 @@
       min-height: 78px;
       padding: 12px 14px;
     }
+    .transcript {
+      height: min(360px, 50dvh);
+    }
     .transcript li {
       padding: 10px 10px;
       gap: 10px;
@@ -1636,4 +1651,5 @@
     .ambient-bg, .scroll-progress, .utility-cluster, .toolbar, .cinema-pill { display: none !important; }
     body { background: #fff; color: #000; }
     .archive-section::before, .transcript-section::before { backdrop-filter: none; box-shadow: none; border: 1px solid #ccc; transform: none; }
+    .transcript { height: auto; overflow: visible; }
   }

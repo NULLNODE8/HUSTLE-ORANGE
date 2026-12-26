@@ -227,3 +227,33 @@ def test_doctor_fallbacks_optional_and_not_in_setup_plan():
             assert isinstance(checks[name]["available"], bool)
         plan = " ".join(doctor_mod.setup_plan(d))
         assert "yt-dlp" not in plan and "browser" not in plan.lower()
+
+
+def test_innertube_stream_403_falls_to_next_client():
+    # Regression 2026-12-26: ANDROID/IOS list formats but their
+    # stream URLs 403 on deep ranges (PO-token gate); method 1 must
+    # try the next client instead of failing outright.
+    tried = []
+    orig_candidates, orig_stream = dl.resolve_candidates, dl._stream
+    dl.resolve_candidates = lambda *a, **k: ([
+        (_fmt(397, 480, url="https://example.invalid/a"), "ANDROID", "t"),
+        (_fmt(244, 480, mime="video/webm",
+              url="https://example.invalid/v"), "VISIONOS", "t"),
+    ], [])
+    def fake_stream(url, out, ua, no_check, expected):
+        tried.append(url)
+        if url.endswith("/a"):
+            raise dl.DownloadError("stream download HTTP 403")
+        with open(out, "wb") as f:
+            f.write(b"video")
+    dl._stream = fake_stream
+    dl._remux_to_mp4 = lambda path: None
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "v.mp4")
+            assert dl._download_innertube(URL, out) == out
+            assert os.path.getsize(out) == 5
+    finally:
+        dl.resolve_candidates, dl._stream = orig_candidates, orig_stream
+    assert tried == ["https://example.invalid/a",
+                     "https://example.invalid/v"]

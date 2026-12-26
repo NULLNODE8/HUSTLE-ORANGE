@@ -482,7 +482,7 @@ const state = {
   subfont: 'round',
   subtheme: 'dark',
   scale: 1,
-  magneticSnap: true,
+  magneticSnap: false, /* 2026-12-26 使用者定：垂直置中停掉，固定位置（磁吸捲動是抖動來源） */
   autoFade: true,
   accOpen: false,
   lastTime: 0,
@@ -629,51 +629,15 @@ function applyAccordionState(open) {
 }
 
 /* ==========================================================================
-   9. NEBULA fx-magnetic-snap（磁吸置中）
+   9. 垂直置中已停用（2026-12-26 使用者定）
+   磁吸置中（syncVerticalCenterPadding 改 --stage-top-pad＋centerPlayerSmoothly
+   自動捲動）是播放頁抖動來源：ResizeObserver／捲動／cinema idle 多處觸發，
+   padding 變→版面移→再觸發，形成迴圈。改固定位置：上距由 CSS 固定值決定，
+   以下函數保留簽名但不做事，靜止完全靜止。
    ========================================================================== */
-function syncVerticalCenterPadding() {
-  const vh = window.innerHeight || 800;
-  const pfH = nodeRef.playerFrame.offsetHeight || 480;
-  const mhH = nodeRef.masthead.offsetHeight || 92;
-  const arH = nodeRef.archiveSection ? (nodeRef.archiveSection.offsetHeight + 22) : 0;
-  const gap = parseFloat(getComputedStyle(nodeRef.playerFrame).marginTop) || 18;
-  const idealTop = Math.round((vh - pfH) / 2 - mhH - arH - gap);
-  const clampedTop = Math.max(18, idealTop);
-  nodeRef.mainContainer.style.setProperty('--stage-top-pad', clampedTop + 'px');
-}
-
-function centerPlayerSmoothly(instant = false) {
-  syncVerticalCenterPadding();
-  const rect = nodeRef.playerFrame.getBoundingClientRect();
-  /* 防抖：已置中不動；自動置中冷卻 1.5 秒，避免捲動→置中→捲動迴圈 */
-  const delta = Math.abs((rect.top + rect.height / 2) - window.innerHeight / 2);
-  const now = performance.now();
-  if (delta < 12) return;
-  if (!instant && now - state.lastCenterAt < 1500) return;
-  state.lastCenterAt = now;
-  const targetTop = window.scrollY + rect.top - Math.max(12, (window.innerHeight - rect.height) / 2);
-  state.isAutoScrolling = true;
-  window.scrollTo({
-    top: Math.max(0, Math.round(targetTop)),
-    behavior: (instant || reducedMotion || !state.motionOn) ? 'auto' : 'smooth',
-  });
-  nodeRef.playerFrame.classList.add('is-snapped');
-  clearTimeout(state.snapGlowTimer);
-  state.snapGlowTimer = setTimeout(() => {
-    state.isAutoScrolling = false;
-    nodeRef.playerFrame.classList.remove('is-snapped');
-  }, 620);
-}
-
-function checkMagneticSnapOnScrollStop() {
-  if (!state.magneticSnap || state.isAutoScrolling) return;
-  const rect = nodeRef.playerFrame.getBoundingClientRect();
-  const delta = Math.abs((rect.top + rect.height / 2) - window.innerHeight / 2);
-  const visibleEnough = rect.bottom > window.innerHeight * 0.30 && rect.top < window.innerHeight * 0.70;
-  if (visibleEnough && delta > 12 && delta < 280) {
-    centerPlayerSmoothly();
-  }
-}
+function syncVerticalCenterPadding() { /* 固定位置：不改 padding */ }
+function centerPlayerSmoothly(instant = false) { /* 固定位置：不自動捲動 */ }
+function checkMagneticSnapOnScrollStop() { /* 磁吸已停用 */ }
 
 /* ==========================================================================
    10. NEBULA fx-cinema-crossfade（播放後自動淡出）

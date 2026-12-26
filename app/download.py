@@ -165,11 +165,20 @@ def pick_format(formats, height=480, max_fps=30):
     return max(pool, key=score)
 
 
-def resolve(url, height=480, no_check=False):
-    """Return (format, client_name, title) or raise with reasons."""
+def resolve_candidates(url, height=480, no_check=False):
+    """Return ([(format, client_name, title), ...], reasons).
+
+    Every client that yields a plain-URL format is a candidate, in
+    preference order (VISIONOS first: measured 2026-12-26 it is the
+    client whose stream URLs still honour deep Range requests;
+    ANDROID/IOS URLs answer 403 beyond the first chunk, ANDROID_VR
+    may return no format at all). The caller must try streaming each
+    candidate: a format listing OK does not mean the stream works.
+    """
     vid = video_id_from_url(url)
     visitor = fetch_visitor_data(no_check)
     reasons = []
+    candidates = []
     for client in sorted(CLIENTS, key=lambda c: c[0] != "VISIONOS"):
         try:
             data = _player(vid, client, visitor, no_check)
@@ -184,14 +193,22 @@ def resolve(url, height=480, no_check=False):
         formats = sd.get("adaptiveFormats", []) + sd.get("formats", [])
         fmt = pick_format(formats, height)
         if fmt:
-            return fmt, client[0], data.get(
-                "videoDetails", {}).get("title", "")
-        if formats and all(not f.get("url") for f in formats):
+            candidates.append((fmt, client[0], data.get(
+                "videoDetails", {}).get("title", "")))
+        elif formats and all(not f.get("url") for f in formats):
             reasons.append(f"{client[0]}: formats need signature "
                            "descrambling (no plain URL)")
         else:
             reasons.append(f"{client[0]}: {status.get('status', '?')} "
                            f"{status.get('reason', '')}".strip())
+    return candidates, reasons
+
+
+def resolve(url, height=480, no_check=False):
+    """Return (format, client_name, title) or raise with reasons."""
+    candidates, reasons = resolve_candidates(url, height, no_check)
+    if candidates:
+        return candidates[0]
     raise DownloadError(
         "no downloadable format (bot gate / age or region gate / "
         "signature-only formats). Per client: " + "; ".join(reasons))
@@ -260,20 +277,43 @@ def _remux_to_mp4(path):
 
 def _download_innertube(url, out, height=480, section=None,
                         no_check_certificates=False):
-    fmt, client_name, _title = resolve(url, height, no_check_certificates)
-    ua = next(c[3] for c in CLIENTS if c[0] == client_name)
-    expected = None
-    if fmt.get("contentLength"):
+    # Try every client candidate: listing a format is not proof the
+    # stream works (ANDROID/IOS URLs 403 on deep ranges since the
+    # PO-token gate; VISIONOS still honours them). A failed stream
+    # must fall through to the next client, not fail method 1.
+    candidates, reasons = resolve_candidates(
+        url, height, no_check_certificates)
+    if not candidates:
+        raise DownloadError(
+            "no downloadable format (bot gate / age or region gate / "
+            "signature-only formats). Per client: " + "; ".join(reasons))
+    errors = list(reasons)
+    for fmt, client_name, _title in candidates:
+        ua = next(c[3] for c in CLIENTS if c[0] == client_name)
+        expected = None
+        if fmt.get("contentLength"):
+            try:
+                expected = int(fmt["contentLength"])
+            except ValueError:
+                pass
+        # .part belongs to the previous candidate's itag/size; a
+        # different client means a different stream, never resume it.
+        part = out + ".part"
+        if os.path.exists(part):
+            os.remove(part)
         try:
-            expected = int(fmt["contentLength"])
-        except ValueError:
-            pass
-    _stream(fmt["url"], out, ua, no_check_certificates, expected)
-    if "webm" in str(fmt.get("mimeType", "")):
-        _remux_to_mp4(out)
-    if section:
-        _trim_section(out, section)
-    return out
+            _stream(fmt["url"], out, ua, no_check_certificates, expected)
+        except Exception as e:
+            errors.append(f"{client_name}: stream {e}")
+            continue
+        if "webm" in str(fmt.get("mimeType", "")):
+            _remux_to_mp4(out)
+        if section:
+            _trim_section(out, section)
+        return out
+    raise DownloadError(
+        "all innertube clients failed to stream. Per client: "
+        + "; ".join(errors))
 
 
 # ---------------------------------------------------------- method 2: yt-dlp

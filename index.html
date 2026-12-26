@@ -331,11 +331,11 @@
     z-index: 1;
     max-width: 780px;
     margin: 0 auto;
-    padding-top: var(--stage-top-pad, clamp(22px, 8svh, 120px));
+    /* 2026-12-26 使用者定：垂直置中停掉，固定上距，不隨視窗/捲動變（防抖） */
+    padding-top: 22px;
     padding-left: clamp(16px, 4vw, 28px);
     padding-right: clamp(16px, 4vw, 28px);
     padding-bottom: calc(max(140px, 32svh) + env(safe-area-inset-bottom, 0px));
-    transition: padding-top 240ms var(--ease-paper);
   }
   body.is-cinema-idle main {
     padding-bottom: calc(max(260px, 45svh) + env(safe-area-inset-bottom, 0px));
@@ -1454,12 +1454,24 @@
 
   .transcript {
     margin: 0;
-    padding: 0;
+    padding: 0 6px 0 0;
     list-style: none;
     display: flex;
     flex-direction: column;
     gap: 4px;
+    /* 字幕總覽固定高度內捲，不隨段數拉長整頁 */
+    height: min(420px, 55dvh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ink1-muted) transparent;
   }
+  .transcript::-webkit-scrollbar { width: 6px; }
+  .transcript::-webkit-scrollbar-thumb {
+    background: var(--ink1-muted);
+    border-radius: var(--r-pill);
+  }
+  .transcript::-webkit-scrollbar-track { background: transparent; }
   .transcript li {
     display: flex;
     gap: 14px;
@@ -1671,6 +1683,9 @@
       min-height: 78px;
       padding: 12px 14px;
     }
+    .transcript {
+      height: min(360px, 50dvh);
+    }
     .transcript li {
       padding: 10px 10px;
       gap: 10px;
@@ -1703,6 +1718,7 @@
     .ambient-bg, .scroll-progress, .utility-cluster, .toolbar, .cinema-pill { display: none !important; }
     body { background: #fff; color: #000; }
     .archive-section::before, .transcript-section::before { backdrop-filter: none; box-shadow: none; border: 1px solid #ccc; transform: none; }
+    .transcript { height: auto; overflow: visible; }
   }
 
 </style>
@@ -1924,8 +1940,8 @@
    ========================================================================== */
 /* __HUSTLE_DATA__ 由產生器注入：VIDEO_ID / SEGMENTS / ARCHIVE_WORKS */
 const VIDEO_ID = "VIDEO_ID";
-const SEGMENTS = [{"start": 0.0, "end": 2.0, "kind": "dialogue", "text": "範例字幕 1 — 開場準備就緒！"}, {"start": 2.0, "end": 5.0, "kind": "dialogue", "text": "範例字幕 2 — 這一波團戰節奏拉滿，RISO 橘應援啟動。"}, {"start": 5.0, "end": 8.0, "kind": "dialogue", "text": "範例字幕 3 — 點擊任一句字幕都能直接跳轉時間軸。"}, {"start": 8.0, "end": 11.0, "kind": "dialogue", "text": "範例字幕 4 — 播放 3.5 秒無操作，周圍元件會柔和淡出。"}, {"start": 11.0, "end": 14.0, "kind": "dialogue", "text": "範例字幕 5 — 所有字體、模式與開關都會自動寫入本機 DB。"}];
-let ARCHIVE_WORKS = [{"id": "example-template-demo", "title": "範例播放頁", "date": "2026-01-03", "videoId": "VIDEO_ID", "url": "https://youtu.be/VIDEO_ID", "subUrl": "", "segments": [{"start": 0.0, "end": 2.0, "kind": "dialogue", "text": "範例字幕 1 — 開場準備就緒！"}, {"start": 2.0, "end": 5.0, "kind": "dialogue", "text": "範例字幕 2 — 這一波團戰節奏拉滿，RISO 橘應援啟動。"}, {"start": 5.0, "end": 8.0, "kind": "dialogue", "text": "範例字幕 3 — 點擊任一句字幕都能直接跳轉時間軸。"}, {"start": 8.0, "end": 11.0, "kind": "dialogue", "text": "範例字幕 4 — 播放 3.5 秒無操作，周圍元件會柔和淡出。"}, {"start": 11.0, "end": 14.0, "kind": "dialogue", "text": "範例字幕 5 — 所有字體、模式與開關都會自動寫入本機 DB。"}]}, {"id": "example-history-a", "title": "範例歷史作品 A（歷史槽位 A）", "date": "2026-01-02", "videoId": "VIDEO_ID", "url": "https://youtu.be/VIDEO_ID", "subUrl": "", "segments": [{"start": 0.0, "end": 3.0, "kind": "dialog", "text": "【歷史字幕 A】這波視野先搶下來，巴龍團我們先開！"}, {"start": 3.0, "end": 6.2, "kind": "dialog", "text": "【歷史字幕 A】對面閃現都交了，直接往後排追擊！"}, {"start": 6.2, "end": 9.5, "kind": "dialog", "text": "【歷史字幕 A】漂亮！中路一波推平，辛苦啦大家！"}]}, {"id": "example-history-b", "title": "範例歷史作品 B（歷史槽位 B）", "date": "2026-01-01", "videoId": "VIDEO_ID", "url": "https://youtu.be/VIDEO_ID", "subUrl": "", "segments": [{"start": 0.0, "end": 3.2, "kind": "dialog", "text": "【歷史字幕 B】早安！今天準備出發前往比賽場館。"}, {"start": 3.2, "end": 6.5, "kind": "dialog", "text": "【歷史字幕 B】點擊右上角「原片 YouTube」就會直接連到這部作品對應網址。"}, {"start": 6.5, "end": 10.0, "kind": "dialog", "text": "【歷史字幕 B】也可以點上方「＋ 載入字幕」直接匯入本機 .srt / .vtt 檔！"}]}];
+const SEGMENTS = [{"start": 0.0, "end": 3.0, "kind": "dialogue", "text": "範例字幕1"}, {"start": 3.0, "end": 6.0, "kind": "dialogue", "text": "範例字幕2"}, {"start": 6.0, "end": 9.0, "kind": "dialogue", "text": "範例字幕3"}, {"start": 9.0, "end": 12.0, "kind": "dialogue", "text": "範例字幕4"}, {"start": 12.0, "end": 15.0, "kind": "dialogue", "text": "範例字幕5"}];
+let ARCHIVE_WORKS = [{"id": "example-template-demo", "title": "範例播放頁", "date": "2026-01-03", "videoId": "VIDEO_ID", "url": "https://youtu.be/VIDEO_ID", "subUrl": "", "segments": [{"start": 0.0, "end": 3.0, "kind": "dialogue", "text": "範例字幕1"}, {"start": 3.0, "end": 6.0, "kind": "dialogue", "text": "範例字幕2"}, {"start": 6.0, "end": 9.0, "kind": "dialogue", "text": "範例字幕3"}, {"start": 9.0, "end": 12.0, "kind": "dialogue", "text": "範例字幕4"}, {"start": 12.0, "end": 15.0, "kind": "dialogue", "text": "範例字幕5"}]}, {"id": "example-history-a", "title": "範例歷史作品 A（歷史槽位 A）", "date": "2026-01-02", "videoId": "VIDEO_ID", "url": "https://youtu.be/VIDEO_ID", "subUrl": "", "segments": [{"start": 0.0, "end": 3.0, "kind": "dialog", "text": "【歷史字幕 A】這波視野先搶下來，巴龍團我們先開！"}, {"start": 3.0, "end": 6.2, "kind": "dialog", "text": "【歷史字幕 A】對面閃現都交了，直接往後排追擊！"}, {"start": 6.2, "end": 9.5, "kind": "dialog", "text": "【歷史字幕 A】漂亮！中路一波推平，辛苦啦大家！"}]}, {"id": "example-history-b", "title": "範例歷史作品 B（歷史槽位 B）", "date": "2026-01-01", "videoId": "VIDEO_ID", "url": "https://youtu.be/VIDEO_ID", "subUrl": "", "segments": [{"start": 0.0, "end": 3.2, "kind": "dialog", "text": "【歷史字幕 B】早安！今天準備出發前往比賽場館。"}, {"start": 3.2, "end": 6.5, "kind": "dialog", "text": "【歷史字幕 B】點擊右上角「原片 YouTube」就會直接連到這部作品對應網址。"}, {"start": 6.5, "end": 10.0, "kind": "dialog", "text": "【歷史字幕 B】也可以點上方「＋ 載入字幕」直接匯入本機 .srt / .vtt 檔！"}]}];
 let activeVideoId = VIDEO_ID;
 let activeSegments = SEGMENTS.slice();
 let activeWorkId = ARCHIVE_WORKS.length ? ARCHIVE_WORKS[0].id : '';
@@ -2401,7 +2417,7 @@ const state = {
   subfont: 'round',
   subtheme: 'dark',
   scale: 1,
-  magneticSnap: true,
+  magneticSnap: false, /* 2026-12-26 使用者定：垂直置中停掉，固定位置（磁吸捲動是抖動來源） */
   autoFade: true,
   accOpen: false,
   lastTime: 0,
@@ -2548,51 +2564,15 @@ function applyAccordionState(open) {
 }
 
 /* ==========================================================================
-   9. NEBULA fx-magnetic-snap（磁吸置中）
+   9. 垂直置中已停用（2026-12-26 使用者定）
+   磁吸置中（syncVerticalCenterPadding 改 --stage-top-pad＋centerPlayerSmoothly
+   自動捲動）是播放頁抖動來源：ResizeObserver／捲動／cinema idle 多處觸發，
+   padding 變→版面移→再觸發，形成迴圈。改固定位置：上距由 CSS 固定值決定，
+   以下函數保留簽名但不做事，靜止完全靜止。
    ========================================================================== */
-function syncVerticalCenterPadding() {
-  const vh = window.innerHeight || 800;
-  const pfH = nodeRef.playerFrame.offsetHeight || 480;
-  const mhH = nodeRef.masthead.offsetHeight || 92;
-  const arH = nodeRef.archiveSection ? (nodeRef.archiveSection.offsetHeight + 22) : 0;
-  const gap = parseFloat(getComputedStyle(nodeRef.playerFrame).marginTop) || 18;
-  const idealTop = Math.round((vh - pfH) / 2 - mhH - arH - gap);
-  const clampedTop = Math.max(18, idealTop);
-  nodeRef.mainContainer.style.setProperty('--stage-top-pad', clampedTop + 'px');
-}
-
-function centerPlayerSmoothly(instant = false) {
-  syncVerticalCenterPadding();
-  const rect = nodeRef.playerFrame.getBoundingClientRect();
-  /* 防抖：已置中不動；自動置中冷卻 1.5 秒，避免捲動→置中→捲動迴圈 */
-  const delta = Math.abs((rect.top + rect.height / 2) - window.innerHeight / 2);
-  const now = performance.now();
-  if (delta < 12) return;
-  if (!instant && now - state.lastCenterAt < 1500) return;
-  state.lastCenterAt = now;
-  const targetTop = window.scrollY + rect.top - Math.max(12, (window.innerHeight - rect.height) / 2);
-  state.isAutoScrolling = true;
-  window.scrollTo({
-    top: Math.max(0, Math.round(targetTop)),
-    behavior: (instant || reducedMotion || !state.motionOn) ? 'auto' : 'smooth',
-  });
-  nodeRef.playerFrame.classList.add('is-snapped');
-  clearTimeout(state.snapGlowTimer);
-  state.snapGlowTimer = setTimeout(() => {
-    state.isAutoScrolling = false;
-    nodeRef.playerFrame.classList.remove('is-snapped');
-  }, 620);
-}
-
-function checkMagneticSnapOnScrollStop() {
-  if (!state.magneticSnap || state.isAutoScrolling) return;
-  const rect = nodeRef.playerFrame.getBoundingClientRect();
-  const delta = Math.abs((rect.top + rect.height / 2) - window.innerHeight / 2);
-  const visibleEnough = rect.bottom > window.innerHeight * 0.30 && rect.top < window.innerHeight * 0.70;
-  if (visibleEnough && delta > 12 && delta < 280) {
-    centerPlayerSmoothly();
-  }
-}
+function syncVerticalCenterPadding() { /* 固定位置：不改 padding */ }
+function centerPlayerSmoothly(instant = false) { /* 固定位置：不自動捲動 */ }
+function checkMagneticSnapOnScrollStop() { /* 磁吸已停用 */ }
 
 /* ==========================================================================
    10. NEBULA fx-cinema-crossfade（播放後自動淡出）
