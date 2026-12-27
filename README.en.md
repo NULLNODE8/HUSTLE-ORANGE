@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img src="github-intro.en.webp" width="960" alt="Hustle Orange intro animation: send a YouTube URL, it reads the burned-in Korean subtitles, translates and aligns them, and mounts them back onto the player">
+  <img src="assets/intro/github-intro.en.webp" width="960" alt="Hustle Orange intro animation: send a YouTube URL, it reads the burned-in Korean subtitles, translates and aligns them, and mounts them back onto the player">
 </p>
 
 ---
@@ -25,7 +25,7 @@ When official subtitles aren't up yet and only auto-CC exists, the Korean subtit
 
 Hustle Orange runs a video offline, once: download → extract frames and crop the subtitle bands → local Korean OCR → merge into timed segments → translate → produce a Tampermonkey script or a custom player page. **No Live capture, no uploading the video, no waiting for official subtitles.**
 
-**New here? Start with [開始這裡.en.md](開始這裡.en.md)** — three paths, just pick one.
+**New here? Start with [開始這裡.en.md](docs/開始這裡.en.md)** — three paths, just pick one.
 
 ## 🆕 First-time install: follow these steps in order
 

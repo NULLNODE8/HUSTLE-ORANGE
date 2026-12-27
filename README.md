@@ -6,7 +6,7 @@
 
 <h1 align="center">趕橘 Hustle Orange</h1>
 
-<p align="center"><strong>v2.1</strong>（2026-12-24）｜現行狀況見 [狀態.md](狀態.md)</p>
+<p align="center"><strong>v2.1</strong>（2026-12-24）</p>
 
 <p align="center">
   <strong>趕在字幕之前出來。</strong><br>
@@ -17,7 +17,8 @@
 > 它把影片上燒好的韓文字幕一顆顆讀下來、翻成中文，再掛回播放器——你只要丟一個 YouTube 網址，剩下的交給這顆趕路的橘子。
 
 <p align="center">
-  <img src="assets/intro/</p>
+  <img src="assets/intro/github-intro.webp" width="960" alt="趕橘介紹動畫：傳 YouTube 網址，讀燒錄韓文字幕、翻譯對齊、掛回播放器">
+</p>
 
 ---
 
@@ -27,7 +28,7 @@
 
 趕橘離線跑一次影片：下載 → 抽幀裁字幕帶 → 本機韓文 OCR → 合併成有時間軸的段落 → 翻譯 → 產出 Tampermonkey 腳本或自製播放頁。**不用 Live、不用上傳影片、不用等官方字幕。**
 
-**第一次來先看 [開始這裡.md](開始這裡.md)**，三條路用選的。
+**第一次來先看 [開始這裡.md](docs/開始這裡.md)**，三條路用選的。
 
 ## 🆕 第一次安裝：照這個順序走
 

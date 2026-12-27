@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img src="github-intro.vi.webp" width="960" alt="Hoạt hình giới thiệu Hustle Orange: gửi link YouTube, đọc phụ đề tiếng Hàn cháy cứng, dịch và căn chỉnh, rồi gắn lại vào trình phát">
+  <img src="assets/intro/github-intro.vi.webp" width="960" alt="Hoạt hình giới thiệu Hustle Orange: gửi link YouTube, đọc phụ đề tiếng Hàn cháy cứng, dịch và căn chỉnh, rồi gắn lại vào trình phát">
 </p>
 
 ---
@@ -25,7 +25,7 @@ Khi phụ đề chính thức chưa có, chỉ có CC tự động, thì phụ �
 
 Hustle Orange chạy offline một lượt qua video: tải xuống → trích khung hình, cắt dải phụ đề → OCR tiếng Hàn ngay trên máy → gộp thành các đoạn có mốc thời gian → dịch → xuất ra script Tampermonkey hoặc trang phát tự làm. **Không cần Live, không cần tải video lên đâu, không cần chờ phụ đề chính thức.**
 
-**Mới tới lần đầu thì xem [開始這裡.vi.md](開始這裡.vi.md) trước**, ba đường, cứ chọn một.
+**Mới tới lần đầu thì xem [開始這裡.vi.md](docs/開始這裡.vi.md) trước**, ba đường, cứ chọn một.
 
 ## 🆕 Cài lần đầu: làm theo thứ tự này
 
