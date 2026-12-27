@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/intro/github-intro.vi.webp" width="960" alt="Hoạt hình giới thiệu Hustle Orange: gửi link YouTube, đọc phụ đề tiếng Hàn cháy cứng, dịch và căn chỉnh, rồi gắn lại vào trình phát">
+  <img src="github-intro.vi.webp" width="960" alt="Hoạt hình giới thiệu Hustle Orange: gửi link YouTube, đọc phụ đề tiếng Hàn cháy cứng, dịch và căn chỉnh, rồi gắn lại vào trình phát">
 </p>
 
 ---

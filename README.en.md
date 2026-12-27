@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/intro/github-intro.en.webp" width="960" alt="Hustle Orange intro animation: send a YouTube URL, it reads the burned-in Korean subtitles, translates and aligns them, and mounts them back onto the player">
+  <img src="github-intro.en.webp" width="960" alt="Hustle Orange intro animation: send a YouTube URL, it reads the burned-in Korean subtitles, translates and aligns them, and mounts them back onto the player">
 </p>
 
 ---
