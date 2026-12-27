@@ -1392,8 +1392,8 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
-    /* 字幕總覽固定高度內捲，不隨段數拉長整頁 */
-    height: min(420px, 55dvh);
+    /* 字幕總覽固定高度內捲（原 420px 的 1/3，使用者 2026-12-28 定），不隨段數拉長整頁 */
+    height: min(140px, 18dvh);
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
@@ -1617,7 +1617,7 @@
       padding: 12px 14px;
     }
     .transcript {
-      height: min(360px, 50dvh);
+      height: min(120px, 17dvh);
     }
     .transcript li {
       padding: 10px 10px;
@@ -1647,9 +1647,325 @@
     .transcript li { transition-duration: 160ms !important; }
   }
 
+
+  /* ==========================================================================
+     固定整體長度（2026-12-28 使用者定：歷史 20／播放器 50／字幕總覽 20）
+     整頁鎖 100dvh 不捲動；標題列／字幕條／控制列扣固定高度，
+     剩下空間三區照 20:50:20 分。視窗矮於 640px 才放行捲動防壓爛。
+     ========================================================================== */
+  main {
+    height: 100dvh;
+    min-height: 640px;
+    display: grid;
+    grid-template-rows: 20fr auto 50fr auto 20fr auto;
+    row-gap: 8px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .archive-section {
+    min-height: 0;
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .archive-collapse { flex: 1 1 auto; min-height: 0; }
+  .archive-collapse-inner {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .archive-list { flex: 1 1 auto; min-height: 0; }
+  .archive-list li { height: 100%; }
+  .archive-card { height: 100%; min-height: 0; }
+  .player-frame {
+    min-height: 0;
+    margin-top: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .stage {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    aspect-ratio: auto;
+  }
+  .subtitle-bar { flex: none; }
+  .toolbar { margin-top: 0; }
+  .transcript-section {
+    min-height: 0;
+    margin-top: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .transcript-collapse { flex: 1 1 auto; min-height: 0; }
+  .transcript-collapse-inner { height: 100%; }
+  .transcript { height: 100%; }
+  /* 專注觀看收折時兩區讓出空間，不占比例 */
+  body.is-cinema-idle main { grid-template-rows: auto auto 1fr auto auto auto; padding-bottom: 12px; }
+  body.is-cinema-idle .archive-collapse,
+  body.is-cinema-idle .transcript-collapse { display: none; }
+  /* 專注劇院展開維持原本滿版算法 */
+  body.is-cinema-expanded .player-frame { display: block; }
+  body.is-cinema-expanded .stage { aspect-ratio: 16 / 9; }
+
+
+  /* 加寬播放器（2026-12-28 使用者判專注前太窄）：欄寬 980、品牌標題併一列、
+     字幕條疊到影片下緣，舞台吃滿播放器高度，整頁仍不捲 */
+  main { max-width: 980px; }
+  .masthead {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+  }
+  .masthead-top { display: contents; }
+  .brandrow { grid-column: 1; grid-row: 1; }
+  .masthead-title-row {
+    grid-column: 2; grid-row: 1;
+    min-width: 0;
+    flex-wrap: nowrap;
+  }
+  .masthead-title-row h1 {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .utility-cluster { grid-column: 3; grid-row: 1; }
+  .subtitle-bar {
+    position: absolute;
+    left: 12px; right: 12px; bottom: 12px;
+    z-index: 5;
+    min-height: 56px;
+    padding: 8px 18px;
+    border-radius: 14px;
+    box-shadow: var(--shadow-pill);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+  }
+  @media (max-width: 640px) {
+    .orig-link { display: none; }
+    .subtitle-bar { left: 8px; right: 8px; bottom: 8px; min-height: 48px; }
+  }
+
+
+  /* 播放器固定尺寸＋垂直置中（2026-12-28 使用者定）：
+     舞台固定 16:9，寬度由視窗高預算決定（保證歷史/字幕總覽各至少約 140px），
+     不再被 grid 列拉伸、無黑邊；歷史與字幕總覽平分上下剩餘空間 */
+  main { grid-template-rows: minmax(0, 1fr) auto auto auto minmax(0, 1fr) auto; }
+  .player-frame {
+    width: min(100%, calc((100dvh - 460px) * 16 / 9));
+    margin-inline: auto;
+    aspect-ratio: 16 / 9;
+    display: block;
+  }
+  .stage { height: 100%; }
+  body.is-cinema-idle main { grid-template-rows: auto auto 1fr auto auto auto; }
+  body.is-cinema-idle .player-frame { width: min(100%, calc((100dvh - 300px) * 16 / 9)); }
+
+
+  /* 專注模式不移動（2026-12-28 使用者定）：進專注只淡出周邊，
+     播放器尺寸/位置、歷史與字幕總覽高度全部不變 */
+  body.is-cinema-idle main {
+    grid-template-rows: minmax(0, 1fr) auto auto auto minmax(0, 1fr) auto;
+    padding-bottom: 12px;
+  }
+  body.is-cinema-idle .archive-collapse,
+  body.is-cinema-idle .transcript-collapse {
+    display: grid;
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  body.is-cinema-idle .archive-section .archive-head,
+  body.is-cinema-idle .transcript-section .section-head { margin-bottom: 10px; }
+  body.is-cinema-idle .player-frame,
+  body.is-cinema-expanded .player-frame {
+    position: relative;
+    inset: auto;
+    margin-inline: auto;
+    width: min(100%, calc((100dvh - 460px) * 16 / 9));
+    max-width: none;
+    height: auto;
+    transform: none !important;
+  }
+
+
+  /* 字幕區往下貼齊播放器底邊（2026-12-28 使用者定） */
+  .subtitle-bar {
+    left: 0; right: 0; bottom: 0;
+    border-radius: 0 0 var(--r-lg) var(--r-lg);
+  }
+  @media (max-width: 640px) {
+    .subtitle-bar { left: 0; right: 0; bottom: 0; }
+  }
+
+
+  /* 字幕區銜接媒體（2026-12-28 使用者定）：字幕條接在舞台下方連成一體，不浮疊；
+     播放器寬度預算含字幕條高度，舞台仍固定 16:9 */
+  .player-frame {
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: auto;
+    width: min(100%, calc((100dvh - 516px) * 16 / 9));
+    animation: none;
+  }
+  .stage {
+    flex: none;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .subtitle-bar {
+    position: static;
+    flex: none;
+    left: auto; right: auto; bottom: auto;
+    min-height: 56px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  body.is-cinema-idle .player-frame,
+  body.is-cinema-expanded .player-frame {
+    width: min(100%, calc((100dvh - 516px) * 16 / 9));
+  }
+  body.is-cinema-expanded .subtitle-bar { min-height: 56px; padding: 8px 18px; }
+
+
+  /* 字幕區固定高度（2026-12-28 使用者定）：一行兩行都一樣高，不推擠播放器 */
+  .subtitle-bar {
+    height: 88px;
+    min-height: 88px;
+    max-height: 88px;
+    overflow: hidden;
+    align-items: center;
+  }
+  body.is-cinema-expanded .subtitle-bar {
+    height: 88px;
+    min-height: 88px;
+    max-height: 88px;
+    padding: 8px 18px;
+  }
+  .player-frame,
+  body.is-cinema-idle .player-frame,
+  body.is-cinema-expanded .player-frame {
+    width: min(100%, calc((100dvh - 532px) * 16 / 9));
+  }
+
+
+  /* 字幕往上長（2026-12-28）：槽位 88px 固定預留，字幕條絕對定位貼底，
+     長句往上蓋影片底邊，版面永遠不動、文字不裁 */
+  .player-frame { position: relative; padding-bottom: 88px; }
+  .subtitle-bar {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: auto;
+    min-height: 88px;
+    max-height: none;
+    overflow: visible;
+    z-index: 5;
+  }
+  body.is-cinema-expanded .subtitle-bar {
+    height: auto;
+    min-height: 88px;
+    max-height: none;
+  }
+
+
+  /* 專注觀看按鍵取消（2026-12-28 使用者定）：按鍵與劇院遮罩一併移除，
+     播放中自動淡出周邊保留，滑鼠動一下就回來 */
+  .cinema-pill { display: none !important; }
+  .cinema-backdrop { display: none !important; }
+
+
+  /* 自動淡出取消（2026-12-28 使用者定）：播放中周邊不淡出、不模糊 */
+  body.is-cinema-idle .fadeable-chrome {
+    opacity: 1;
+    filter: none;
+    transition: none;
+  }
+  body.is-cinema-idle .ambient-orb { opacity: 0.4; }
+  body.is-cinema-idle .ambient-pattern { opacity: 1; }
+
+
+  /* 自動淡出全黑（2026-12-28 使用者定）：淡出後背景全黑，只剩播放器＋字幕 */
+  body { transition: background-color 600ms var(--ease-paper); }
+  body.is-cinema-idle { background: #000; }
+  body.is-cinema-idle .fadeable-chrome {
+    opacity: 0;
+    filter: none;
+    pointer-events: none;
+    transition: opacity 600ms var(--ease-paper);
+  }
+  body.is-cinema-idle .ambient-orb,
+  body.is-cinema-idle .ambient-pattern { opacity: 0; }
+  body.is-cinema-idle .scroll-progress { opacity: 0 !important; }
+
+
+  /* 淡出全黑全白看主題（2026-12-28 使用者定） */
+  body.is-cinema-idle { background: #fff; }
+  :root[data-mode="dark"] body.is-cinema-idle { background: #000; }
+  @media (prefers-color-scheme: dark) {
+    :root[data-mode="auto"] body.is-cinema-idle { background: #000; }
+  }
+
+
+  /* 淡出跟著背景走（2026-12-28 使用者定）：背景保留主題底色與氛圍層，
+     只隱藏周邊介面，不全黑不全白 */
+  body.is-cinema-idle,
+  :root[data-mode="dark"] body.is-cinema-idle,
+  :root[data-mode="auto"] body.is-cinema-idle { background: var(--paper); }
+  body.is-cinema-idle .ambient-orb { opacity: 0.4; }
+  body.is-cinema-idle .ambient-pattern { opacity: 1; }
+
+
+  /* 字幕總覽標題取消（2026-12-28 使用者定）：只留字幕列表 */
+  .transcript-section .section-head { display: none; }
+
+
+  /* 字幕總覽只留前後三行（2026-12-28 使用者選 E）：像歌詞捲動，點開浮層看全表 */
+  .transcript-section { padding: 12px 18px; cursor: pointer; }
+  .transcript li { min-height: 36px; padding: 6px 14px; }
+  .transcript-section.is-expanded {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    width: min(924px, 94vw);
+    height: min(60dvh, 560px);
+    z-index: 70;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    background: var(--paper);
+    box-shadow: var(--shadow-stage-hover);
+    cursor: default;
+  }
+
+
+  /* 字幕三行完整顯示＋拖曳捲動（2026-12-28） */
+  .transcript li { min-height: 28px; padding: 4px 14px; }
+  .transcript { cursor: grab; }
+  .transcript.is-dragging { cursor: grabbing; user-select: none; }
+
+
+  /* 淡出後不顯現（2026-12-28 使用者定）：hover 不還原，展開浮層也一起淡出 */
+  body.is-cinema-idle .fadeable-chrome:hover { opacity: 0; filter: none; }
+  body.is-cinema-idle .transcript-section.is-expanded { opacity: 0 !important; pointer-events: none !important; }
+
+
+  /* 淡出直接隱藏（2026-12-28 使用者定）：進場動畫 fill 蓋掉透明度是歷史/總覽只暗不消失的原因 */
+  body.is-cinema-idle .fadeable-chrome {
+    animation: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 600ms var(--ease-paper), visibility 0s 600ms;
+  }
+  .fadeable-chrome { visibility: visible; }
+
   @media print {
     .ambient-bg, .scroll-progress, .utility-cluster, .toolbar, .cinema-pill { display: none !important; }
     body { background: #fff; color: #000; }
     .archive-section::before, .transcript-section::before { backdrop-filter: none; box-shadow: none; border: 1px solid #ccc; transform: none; }
     .transcript { height: auto; overflow: visible; }
+    main { height: auto; min-height: 0; display: block; }
+
   }

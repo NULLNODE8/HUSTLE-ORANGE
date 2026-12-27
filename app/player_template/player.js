@@ -1497,3 +1497,59 @@ if (VIDEO_ID !== 'VIDEO_ID') {
   window.__THETA_DECISIONS = THETA_DECISIONS;
   window.__nodeRefKeys = Object.keys(nodeRef);
 })();
+
+/* 字幕總覽三行模式（2026-12-28）：點開全表浮層，選段後自動收 */
+(function () {
+  var sec = document.querySelector('.transcript-section');
+  if (!sec || sec.dataset.threeLine) return;
+  sec.dataset.threeLine = '1';
+  sec.title = '點開看全部字幕';
+  sec.addEventListener('click', function (e) {
+    if (!sec.classList.contains('is-expanded')) {
+      e.preventDefault();
+      e.stopPropagation();
+      sec.classList.add('is-expanded');
+      var now = sec.querySelector('li.now');
+      if (now) now.scrollIntoView({ block: 'center' });
+    } else {
+      setTimeout(function () { sec.classList.remove('is-expanded'); }, 0);
+    }
+  }, true);
+  document.addEventListener('click', function (e) {
+    if (sec.classList.contains('is-expanded') && !sec.contains(e.target)) {
+      sec.classList.remove('is-expanded');
+    }
+  });
+})();
+
+/* 字幕總覽拖曳捲動（2026-12-28）：滑鼠拖動捲動，拖過不誤觸點開/跳段 */
+(function () {
+  var list = document.querySelector('.transcript');
+  if (!list || list.dataset.dragScroll) return;
+  list.dataset.dragScroll = '1';
+  var down = false, startY = 0, startTop = 0, moved = 0;
+  list.addEventListener('pointerdown', function (e) {
+    down = true; moved = 0;
+    startY = e.clientY; startTop = list.scrollTop;
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!down) return;
+    var dy = e.clientY - startY;
+    if (Math.abs(dy) > 4) {
+      moved = Math.abs(dy);
+      list.classList.add('is-dragging');
+      list.scrollTop = startTop - dy;
+    }
+  });
+  window.addEventListener('pointerup', function () {
+    down = false;
+    list.classList.remove('is-dragging');
+  });
+  list.addEventListener('click', function (e) {
+    if (moved > 6) {
+      e.preventDefault();
+      e.stopPropagation();
+      moved = 0;
+    }
+  }, true);
+})();
