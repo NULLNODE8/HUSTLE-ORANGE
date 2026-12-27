@@ -14,13 +14,12 @@
 </p>
 
 <p align="center">
-  <img src="github-intro.vi.webp" width="960" alt="Hoạt hình giới thiệu Hustle Orange: gửi link YouTube, đọc phụ đề tiếng Hàn cháy cứng, dịch và căn chỉnh, rồi gắn lại vào trình phát">
+  <img src="assets/intro/github-intro.vi.webp" width="960" alt="Hoạt hình giới thiệu Hustle Orange: gửi link YouTube, đọc phụ đề tiếng Hàn cháy cứng, dịch và căn chỉnh, rồi gắn lại vào trình phát">
 </p>
 
 ---
 
 > **v2.1**: trình tải nay là mô-đun Innertube tự viết (chỉ dùng thư viện chuẩn) làm đường chính, không phụ thuộc công cụ tải bên thứ ba; đường chính thất bại thì tự đi chuỗi dự phòng (xem "Chuỗi dự phòng tải xuống" bên dưới). Phần còn lại giống v1.
-> Đã nối vào sổ đăng ký mô hình trắng VERI (candidate; xem `veri-manifest.json` và `veri-canvas.html`; trình phát tham chiếu `fx:subtitle-editorial-player`).
 
 Khi phụ đề chính thức chưa có, chỉ có CC tự động, thì phụ đề tiếng Hàn cháy cứng trên hình thật ra là bản gốc do người dựng video viết sẵn — đọc cái đó chuẩn hơn đọc nhận diện tự động nhiều.
 
@@ -35,7 +34,7 @@ Chưa cài bao giờ cũng không sao — cứ đi qua sáu bước này trướ
 1. **Tải về**: mở https://github.com/NULLNODE8/HUSTLE-ORANGE , bấm nút xanh **Code** → **Download ZIP**.
 2. **Giải nén**: giải nén ZIP thành thư mục (ví dụ `hustle-orange`), đừng mở file ngay trong file nén.
 3. **Mở đúng chương trình**: **Mac** mở **Gemini** (gắn được thư mục); **Windows** mở **Antigravity IDE** (https://antigravity.google/download — chọn bản IDE). ⚠️ **Windows đừng mở app Gemini — nó không có chế độ tác vụ theo thư mục, không dùng được.**
-4. **Mở thư mục, dán bản nhiệm vụ**: Open Folder chọn thư mục vừa giải nén, gõ "bắt đầu", hoặc dán toàn bộ [ANTIGRAVITY-任務書.vi.md](ANTIGRAVITY-任務書.vi.md), rồi gửi link YouTube cho nó.
+4. **Mở thư mục, dán bản nhiệm vụ**: Open Folder chọn thư mục vừa giải nén, gõ "bắt đầu", hoặc dán toàn bộ [ANTIGRAVITY-任務書.vi.md](docs/任務書/ANTIGRAVITY-任務書.vi.md), rồi gửi link YouTube cho nó.
 5. **Lần đầu nhiều hộp đồng ý là bình thường**: lần đầu sẽ cài Python, dựng môi trường, tải mô hình OCR, mỗi bước đều hỏi đồng ý — liếc qua, là cài đặt trong dự án thì bấm cho phép. Lần đầu là đau nhất, sau đó mọi thứ đã có sẵn, dán link là chạy.
 6. **Hiệu ứng mặc định tắt trên Windows**: trang phát trên Windows mở lần đầu sẽ tắt hiệu ứng chuyển động (chống rung) — không phải lỗi. Muốn bật thì bấm nút **Bật/tắt hiệu ứng** trên thanh công cụ, lựa chọn sẽ được lưu. Mac mặc định bật.
 
@@ -46,9 +45,9 @@ Chưa cài bao giờ cũng không sao — cứ đi qua sáu bước này trướ
 Nói rõ trước: **app Gemini bản Windows không có tính năng gắn thư mục, không chạy được CLI, dán bản giao việc vào cũng vô ích — đừng dùng nó.** App Gemini bản Mac gắn được thư mục, nên trên Mac cứ dùng Gemini như cũ.
 
 - Đường đi trên Windows: tải bản **Antigravity IDE** ở https://antigravity.google/download (chọn bản IDE, đừng chọn app chỉ để trò chuyện), đăng nhập cùng tài khoản Google, cùng hạn mức. Bản miễn phí đã có Chế độ tác vụ; trả phí chỉ khác hạn mức và mô hình, không cần trả trước.
-- Phương án thay thế nếu không muốn dùng Antigravity IDE: mở **Muse** (tải bản Windows tại https://claude.ai/download), mở thư mục Hustle Orange và dán [MUSE-任務書.vi.md](MUSE-任務書.vi.md); lựa chọn đầu tiên vẫn là Antigravity IDE (bản miễn phí đã có chế độ tác vụ).
-- Hoặc dùng **ChatGPT (Codex)**: tải app ChatGPT tại https://chatgpt.com/download (Windows qua Microsoft Store), đăng nhập, chọn **Codex** ở thanh bên, mở thư mục Hustle Orange (chế độ Local) và dán [CHATGPT-任務書.vi.md](CHATGPT-任務書.vi.md); chat ChatGPT thường không mở được thư mục — đừng dùng. Hạn mức bản miễn phí theo thông báo của OpenAI (chưa đo thực tế).
-- Mở dự án: **File → Open Folder**, chọn thư mục Hustle Orange đã giải nén, gõ "Bắt đầu", hoặc dán toàn bộ [ANTIGRAVITY-任務書.vi.md](ANTIGRAVITY-任務書.vi.md).
+- Phương án thay thế nếu không muốn dùng Antigravity IDE: mở **Muse** (tải bản Windows tại https://claude.ai/download), mở thư mục Hustle Orange và dán [MUSE-任務書.vi.md](docs/任務書/MUSE-任務書.vi.md); lựa chọn đầu tiên vẫn là Antigravity IDE (bản miễn phí đã có chế độ tác vụ).
+- Hoặc dùng **ChatGPT (Codex)**: tải app ChatGPT tại https://chatgpt.com/download (Windows qua Microsoft Store), đăng nhập, chọn **Codex** ở thanh bên, mở thư mục Hustle Orange (chế độ Local) và dán [CHATGPT-任務書.vi.md](docs/任務書/CHATGPT-任務書.vi.md); chat ChatGPT thường không mở được thư mục — đừng dùng. Hạn mức bản miễn phí theo thông báo của OpenAI (chưa đo thực tế).
+- Mở dự án: **File → Open Folder**, chọn thư mục Hustle Orange đã giải nén, gõ "Bắt đầu", hoặc dán toàn bộ [ANTIGRAVITY-任務書.vi.md](docs/任務書/ANTIGRAVITY-任務書.vi.md).
 - Không nhận thư mục (agent nói không tìm thấy workspace): mở PowerShell trong thư mục Hustle Orange, gõ `git init`, khởi động lại Antigravity IDE rồi Open Folder lại; vẫn không được thì bật **Agent → Non-Workspace File Access** trong cài đặt. Chưa có Git thì cài Git for Windows trước (git-scm.com, bấm Next suốt).
 - Quá nhiều hộp thoại đồng ý: đổi cài đặt sang tự động phê duyệt / chế độ sandbox để chạy CLI không hỏi liên tục; việc lớn như xóa file hay truy cập mạng nó vẫn hỏi.
 - Lấy file / cập nhật: chỉ tải về thì mở https://github.com/NULLNODE8/HUSTLE-ORANGE , bấm nút **Code** màu xanh → **Download ZIP**, giải nén là dùng được. Muốn đồng bộ cập nhật: dán `git clone https://github.com/NULLNODE8/HUSTLE-ORANGE.git` vào PowerShell; sau đó cập nhật chỉ cần vào thư mục gõ `git pull`. Muốn đẩy bản cập nhật của mình lên: `git add .`, `git commit -m "update"`, `git push`; lần push đầu tiên sẽ bật trình duyệt đăng nhập GitHub, đăng nhập một lần là xong.
@@ -85,7 +84,7 @@ python3 app/cli.py doctor --json    # kiểm tra lại môi trường
 .venv/bin/python app/cli.py oneclick https://youtu.be/VIDEO_ID --json
 ```
 
-Model OCR (khoảng 13 MB) lần chạy đầu tự tải về, sau đó chạy offline được. Lệnh cho Windows xem [bản hướng dẫn chi tiết](詳細說明.vi.md) (chưa kiểm chứng).
+Model OCR (khoảng 13 MB) lần chạy đầu tự tải về, sau đó chạy offline được. Lệnh cho Windows xem [bản hướng dẫn chi tiết](docs/詳細說明.vi.md) (chưa kiểm chứng).
 
 ## Dịch sang tiếng Trung
 
@@ -138,11 +137,9 @@ mac/          bản Mac gốc (Vision OCR + Apple Translation, chưa kiểm ch�
 glossary/     bảng thuật ngữ (tướng, tuyển thủ, từ hằng ngày)
 skill/        gói kỹ năng cho AI thao tác
 icon/         icon quả cam đang chạy (màu chủ đạo #E89341 lấy mẫu từ icon)
-*-任務書.md   bản nhiệm vụ đầy đủ để dán cho Gemini / Grok / Muse
-*-教學.html   hướng dẫn có hình (mở bằng trình duyệt)
-github-intro.html        hoạt hình giới thiệu (một file, mở trình duyệt là phát)
-github-intro.webp        hoạt hình giới thiệu WebP (bản ở đầu trang GitHub)
-github-intro-scenes.json bản gốc lời thoại hoạt hình giới thiệu (sửa lời ở đây)
+docs/任務書/  貼給各 AI 的完整任務書   bản nhiệm vụ đầy đủ để dán cho Gemini / Grok / Muse
+docs/教學/    圖文教學（瀏覽器打開）   hướng dẫn có hình (mở bằng trình duyệt)
+assets/intro/ 介紹動畫（html/webp/文案 json）        hoạt hình giới thiệu (một file, mở trình duyệt là phát)
 index.html   trang phát mẫu (video giữ chỗ + phụ đề mẫu, để xem giao diện; video thật dùng cli.py player sinh)
 ```
 

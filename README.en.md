@@ -14,13 +14,12 @@
 </p>
 
 <p align="center">
-  <img src="github-intro.en.webp" width="960" alt="Hustle Orange intro animation: send a YouTube URL, it reads the burned-in Korean subtitles, translates and aligns them, and mounts them back onto the player">
+  <img src="assets/intro/github-intro.en.webp" width="960" alt="Hustle Orange intro animation: send a YouTube URL, it reads the burned-in Korean subtitles, translates and aligns them, and mounts them back onto the player">
 </p>
 
 ---
 
 > **v2.1**: the downloader is now a self-written Innertube module (stdlib only) as the mainline, with no third-party downloader dependency; if the mainline fails it walks a fallback chain (see "Download fallback chain" below). Everything else matches v1.
-> Wired into the VERI white-model registry (candidate; see `veri-manifest.json` and `veri-canvas.html`; player references `fx:subtitle-editorial-player`).
 
 When official subtitles aren't up yet and only auto-CC exists, the Korean subtitles burned into the picture are actually the original text the editor wrote — reading those is more accurate than reading auto-recognition.
 
@@ -35,7 +34,7 @@ Never installed it? No problem — walk through these six steps first:
 1. **Download**: open https://github.com/NULLNODE8/HUSTLE-ORANGE and click the green **Code** button → **Download ZIP**.
 2. **Unzip**: extract the ZIP into a folder (e.g. `hustle-orange`); don't open files inside the archive.
 3. **Open the right app**: on **Mac**, open **Gemini** (it can bind a folder); on **Windows**, open **Antigravity IDE** (https://antigravity.google/download — pick the IDE edition). ⚠️ **On Windows do not use the Gemini app — it has no folder-based task mode and cannot run this.**
-4. **Open the folder and paste the task brief**: Open Folder, select the extracted folder, type "start", or paste the whole [ANTIGRAVITY-任務書.en.md](ANTIGRAVITY-任務書.en.md), then send it your YouTube URL.
+4. **Open the folder and paste the task brief**: Open Folder, select the extracted folder, type "start", or paste the whole [ANTIGRAVITY-任務書.en.md](docs/任務書/ANTIGRAVITY-任務書.en.md), then send it your YouTube URL.
 5. **Lots of approval prompts the first time is normal**: the first run installs Python, builds the environment, and downloads the OCR model, asking for approval at each step — glance at it, and allow project-local installs. The first run is the painful one; afterwards everything is cached and you just paste a URL.
 6. **Motion is off by default on Windows**: the player starts with motion effects off on Windows (anti-jitter) — not a bug. Click the **Motion on/off** toolbar button to enable it; your choice is saved. Mac defaults to on.
 
@@ -46,9 +45,9 @@ Never installed it? No problem — walk through these six steps first:
 Be clear on this first: **the Windows Gemini app has no folder binding, cannot run the CLI, and pasting the task brief there does nothing — do not use it.** The Mac Gemini app can bind a folder, so on Mac keep using Gemini as before.
 
 - The Windows route: download the **Antigravity IDE** build from https://antigravity.google/download (pick the IDE, not the chat-only app) and sign in with the same Google account — same quota. The free plan already has Task mode; paying only changes quota and models, so no need to pay first.
-- Alternative if you do not want Antigravity IDE: open **Muse** instead (download the Windows build from https://claude.ai/download), open the Hustle Orange folder and paste [MUSE-任務書.en.md](MUSE-任務書.en.md); Antigravity IDE stays the first choice (Task mode is in the free plan).
-- Or use **ChatGPT (Codex)**: download the ChatGPT desktop app from https://chatgpt.com/download (Windows via Microsoft Store), sign in, pick **Codex** in the sidebar, open the Hustle Orange folder (Local mode), and paste [CHATGPT-任務書.en.md](CHATGPT-任務書.en.md); regular ChatGPT chat cannot open folders — do not use it. Free-plan quota follows OpenAI's terms (not measured here).
-- Open the project: **File → Open Folder**, pick the unzipped Hustle Orange folder, type "Start", or paste the whole [ANTIGRAVITY-任務書.en.md](ANTIGRAVITY-任務書.en.md).
+- Alternative if you do not want Antigravity IDE: open **Muse** instead (download the Windows build from https://claude.ai/download), open the Hustle Orange folder and paste [MUSE-任務書.en.md](docs/任務書/MUSE-任務書.en.md); Antigravity IDE stays the first choice (Task mode is in the free plan).
+- Or use **ChatGPT (Codex)**: download the ChatGPT desktop app from https://chatgpt.com/download (Windows via Microsoft Store), sign in, pick **Codex** in the sidebar, open the Hustle Orange folder (Local mode), and paste [CHATGPT-任務書.en.md](docs/任務書/CHATGPT-任務書.en.md); regular ChatGPT chat cannot open folders — do not use it. Free-plan quota follows OpenAI's terms (not measured here).
+- Open the project: **File → Open Folder**, pick the unzipped Hustle Orange folder, type "Start", or paste the whole [ANTIGRAVITY-任務書.en.md](docs/任務書/ANTIGRAVITY-任務書.en.md).
 - Folder not recognized (the agent says it cannot find the workspace): open PowerShell inside the Hustle Orange folder, run `git init`, restart Antigravity IDE, and Open Folder again; if that still fails, turn on **Agent → Non-Workspace File Access** in settings. No Git yet? Install Git for Windows first (git-scm.com, Next all the way).
 - Too many consent dialogs: switch settings to auto-approve / sandbox mode so running the CLI does not ask every time; it still asks for big things like deleting files or network access.
 - Getting / updating the files: just downloading — open https://github.com/NULLNODE8/HUSTLE-ORANGE , click the green **Code** button → **Download ZIP**, unzip and use it. Staying in sync — paste `git clone https://github.com/NULLNODE8/HUSTLE-ORANGE.git` in PowerShell; after that, updates are just `git pull` inside the folder. Pushing your own update: `git add .`, `git commit -m "update"`, `git push`; the first push pops open a browser to sign in to GitHub — once is enough.
@@ -85,7 +84,7 @@ python3 app/cli.py doctor --json    # re-checks the environment
 .venv/bin/python app/cli.py oneclick https://youtu.be/VIDEO_ID --json
 ```
 
-The OCR model (about 13 MB) downloads automatically on the first run; after that it runs offline. For Windows commands, see the [detailed guide](詳細說明.en.md) (untested).
+The OCR model (about 13 MB) downloads automatically on the first run; after that it runs offline. For Windows commands, see the [detailed guide](docs/詳細說明.en.md) (untested).
 
 ## Translating into Chinese
 
@@ -138,11 +137,9 @@ mac/          native Mac version (Vision OCR + Apple Translation, untested)
 glossary/     glossary (champions, players, everyday terms)
 skill/        skill pack for AI operation
 icon/         running-orange icon (theme color #E89341 sampled from the icon)
-*-任務書.md   complete task briefs to paste into Gemini / Grok / Muse
-*-教學.html   illustrated tutorials (open in a browser)
-github-intro.html        intro animation (single file, plays when opened in a browser)
-github-intro.webp        intro animation WebP (the one at the top of the GitHub readme)
-github-intro-scenes.json intro animation copy source (edit copy here)
+docs/任務書/  貼給各 AI 的完整任務書   complete task briefs to paste into Gemini / Grok / Muse
+docs/教學/    圖文教學（瀏覽器打開）   illustrated tutorials (open in a browser)
+assets/intro/ 介紹動畫（html/webp/文案 json）        intro animation (single file, plays when opened in a browser)
 index.html   sample player page (placeholder video + sample subtitles, for viewing the interface; use cli.py player for a real video)
 ```
 
